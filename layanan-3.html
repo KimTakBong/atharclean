@@ -305,7 +305,7 @@ button.add,.add{background:#eaf3fd!important;color:#1565c0!important;border:0!im
 <span>© 2023 CV Atharklin Indonesia. All rights reserved.</span>
 <span><a href="index-3.html">Beranda</a> · <a href="https://www.instagram.com/atharclean.id/" target="_blank" rel="noopener">@atharclean.id</a></span>
 </div></footer>
-<a class="wa-float" href="https://wa.me/6285351242936?text=Hallo%20Admin%20Website%20saya%20mau%20informasi%20pricelist" target="_blank" rel="noopener" aria-label="Chat WhatsApp AtharClean"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.5L4 29l7.8-2c1.3.7 2.7 1 4.2 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.1C7.5 10.4 11.3 6.6 16 6.6s8.5 3.8 8.5 8.5-3.8 9.6-8.5 9.6zm4.7-7.1c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.8 7.8 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg><span>Chat Admin</span></a>
+<a class="wa-float" href="https://wa.me/6285351242936?text=Hallo%20Admin%20Website%2C%0A%0ASaya%20mau%20informasi%20pricelist%20AtharClean.%0AMohon%20info%20layanan%20dan%20jadwalnya%20ya.%0A%0ATerima%20kasih." target="_blank" rel="noopener" aria-label="Chat WhatsApp AtharClean"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.5L4 29l7.8-2c1.3.7 2.7 1 4.2 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.1C7.5 10.4 11.3 6.6 16 6.6s8.5 3.8 8.5 8.5-3.8 9.6-8.5 9.6zm4.7-7.1c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.8 7.8 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg><span>Chat Admin</span></a>
 <button class="cart-float" id="openCartFloat" type="button">Keranjang<span class="count" id="cartCountFloat">0</span></button>
 <div class="drawer-bg" id="drawerBg"></div>
 <aside class="drawer" id="drawer" aria-label="Keranjang belanja">
@@ -348,7 +348,7 @@ function render(){
   var co=document.getElementById('checkout');
   if(names.length){
     var lines=names.map(function(n){return cart[n].qty+'x '+n+' ('+rupiah(cart[n].qty*cart[n].price)+')';});
-    co.href=WA+encodeURIComponent('Hallo Admin Website, saya mau order: '+lines.join('; ')+'. Total '+rupiah(total)+', mohon info jadwalnya.');
+    co.href=WA+encodeURIComponent('Hallo Admin Website,\n\nSaya mau order:\n'+lines.map(function(l){return '• '+l;}).join('\n')+'\n\nTotal: '+rupiah(total)+'\n\nMohon info jadwalnya ya.\n\nTerima kasih.');
     co.removeAttribute('aria-disabled');
   }else co.setAttribute('aria-disabled','true');
   try{localStorage.setItem('atharclean-cart',JSON.stringify(cart));}catch(e){}
@@ -371,20 +371,20 @@ function openModal(gi,mode){
     [['Hydrovacuum',v.h],['Ultimate Wash',v.u]].forEach(function(o){
       if(!o[1])return;
       var nm=o[0]+' — '+g.cat.split(' (')[0]+' '+v.name;
-      var msg='Hallo Admin Website, saya mau order 1x '+nm+' ('+rupiah(o[1]*1000)+'), mohon info jadwalnya.';
+      var msg='Hallo Admin Website,\n\nSaya mau order:\n• 1x '+nm+'\n• Harga: '+rupiah(o[1]*1000)+'\n\nMohon info jadwalnya ya.\n\nTerima kasih.';
       btns+=mode==='order'
         ?'<a class="order" target="_blank" rel="noopener" href="'+WA+encodeURIComponent(msg)+'">'+o[0]+' · '+rupiah(o[1]*1000)+'</a>'
         :'<button type="button" class="add" data-layanan="'+o[0]+'" data-price="'+(o[1]*1000)+'">'+o[0]+' · '+rupiah(o[1]*1000)+'</button>';
     });
-    if(!btns){var nm2=g.cat.split(' (')[0]+' '+v.name;btns='<a class="order" target="_blank" rel="noopener" href="'+WA+encodeURIComponent('Hallo Admin Website, saya mau tanya layanan '+nm2+', mohon info harganya.')+'">Tanya via WA</a>';}
+    if(!btns){var nm2=g.cat.split(' (')[0]+' '+v.name;btns='<a class="order" target="_blank" rel="noopener" href="'+WA+encodeURIComponent('Hallo Admin Website,\n\nSaya mau tanya layanan:\n• '+nm2+'\n\nMohon info harganya ya.\n\nTerima kasih.')+'">Tanya via WA</a>';}
     d.innerHTML='<b></b><div class="opt-btns">'+btns+'</div>';
     d.querySelector('b').textContent=v.name;
     d.querySelectorAll('button,a').forEach(function(b){b.addEventListener('click',function(){
       var layanan=b.dataset.layanan,price=+b.dataset.price;
       var name=(layanan?layanan+' — ':'')+g.cat.split(' (')[0]+' '+v.name;
       if(mode==='order'){
-        var msg=price?'Hallo Admin Website, saya mau order 1x '+name+' ('+rupiah(price)+'), mohon info jadwalnya.'
-                     :'Hallo Admin Website, saya mau tanya layanan '+name+', mohon info harganya.';
+        var msg=price?'Hallo Admin Website,\n\nSaya mau order:\n• 1x '+name+'\n• Harga: '+rupiah(price)+'\n\nMohon info jadwalnya ya.\n\nTerima kasih.'
+                     :'Hallo Admin Website,\n\nSaya mau tanya layanan:\n• '+name+'\n\nMohon info harganya ya.\n\nTerima kasih.';
         closeModal();
       }else{
         if(!cart[name])cart[name]={price:price,qty:0};
