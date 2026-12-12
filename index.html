@@ -390,7 +390,7 @@ function marquee(el,speed){
   el.addEventListener('pointerdown',function(e){
     dragging=true;moved=false;sx=lx=e.clientX;so=offset;vel=0;lt=performance.now();slow();
     downSlide=e.target.closest?e.target.closest('.slide'):null;
-    downLink=!!(e.target.closest&&e.target.closest('a'));
+    downLink=!!(e.target.closest&&e.target.closest('.slide-overlay a'));
     downTime=performance.now();
     el.dataset.moved='';
   });
@@ -406,7 +406,7 @@ function marquee(el,speed){
   function release(){
     if(!dragging)return;dragging=false;
     el.dataset.moved=moved?'1':'';
-    if(!moved&&!downLink&&downSlide&&performance.now()-downTime<600){
+    if(!moved&&!downLink&&downSlide&&performance.now()-downTime<1000){
       var sl=downSlide;
       el.querySelectorAll('.slide.active').forEach(function(o){if(o!==sl)o.classList.remove('active');});
       sl.classList.toggle('active');
