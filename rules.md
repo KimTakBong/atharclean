@@ -98,3 +98,8 @@ Urutan section:
 - UI: aksesibilitas dulu, lalu touch/interaction, performa, gaya, layout, tipografi/warna, animasi, form, navigasi, chart.
 - Setelah build: grep output untuk memastikan rule yang diminta benar-benar ada, dan tes interaksi kunci (klik galeri, hamburger, floating button, modal, keranjang) di browser sebelum lapor beres.
 - Lapor ke Alfan: singkat, Bahasa Indonesia informal gw/lo, sebut commit, lampirkan file hasil, sebut yang di-skip dan risikonya. Jangan panjang lebar.
+
+## 9. Pemeliharaan rules ini
+
+- Setiap Alfan minta fitur baru / perubahan gaya di landing page, agent WAJIB update file rules.md ini DAN halaman Notion "Rules Landing Page — Gaya Alfan" di turn yang sama, supaya base knowledge selalu terbaru untuk semua agent.
+- Alternatif desain boleh beda bahasa desain (warna, tipografi, bentuk), tapi semua fitur dan perilaku di rules ini tetap wajib ada.
