@@ -50,18 +50,17 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdro
 @media(max-width:820px){.nav nav{display:none}.nav .btn{margin-left:auto}}
 
 /* Hero */
-.hero{background:linear-gradient(90deg,rgba(255,255,255,.94) 30%,rgba(255,255,255,.72)),url("https://atharclean.id/wp-content/uploads/2026/10/file_00000000927c82079e2839dbd4e7829c.png") center/cover no-repeat;padding:64px 0 72px}
-@media(max-width:767px){.hero{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.82)),url("https://atharclean.id/wp-content/uploads/2026/10/header.jpg") center/cover no-repeat}}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2)),url("https://atharclean.id/wp-content/uploads/2026/10/file_00000000927c82079e2839dbd4e7829c.png") center/cover no-repeat;padding:64px 0 72px}
+@media(max-width:767px){.hero{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2)),url("https://atharclean.id/wp-content/uploads/2026/10/header.jpg") center/cover no-repeat}}
+.hero-grid{display:flex;justify-content:flex-end}
+.hero-copy{max-width:560px;text-shadow:0 1px 12px rgba(255,255,255,.85)}
+
 .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
 .hero h1 em{font-style:normal;color:var(--blue)}
 .hero p{color:var(--muted);margin:18px 0 26px;max-width:520px}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
 .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:.9rem;color:var(--muted)}
 .trust b{color:var(--blue-dark);font-family:Poppins}
-.hero-photo{border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 50px rgba(13,63,125,.18)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
 .badge{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--blue-dark);font-weight:700;font-size:.82rem;padding:6px 14px;border-radius:999px;margin-bottom:16px}
 
 /* Stats */
@@ -151,7 +150,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <!-- HERO -->
   <div class="hero">
     <div class="wrap hero-grid">
-      <div>
+      <div class="hero-copy">
         <span class="badge">Jasa Vakum Tungau &amp; Debu Profesional</span>
         <h1>Kasur terlihat bersih, <em>tungaunya belum tentu pergi.</em></h1>
         <p>Debu dan tungau tidak selalu terlihat. Kasur, sofa, karpet, dan gorden bisa jadi tempat berkumpulnya tungau dan alergen yang memicu alergi, bersin, dan gangguan pernapasan — terutama pada anak-anak. AtharClean membersihkannya sampai ke lapisan dalam, tanpa bahan kimia berbahaya.</p>
@@ -165,9 +164,6 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
           <span><b>Bayar setelah selesai</b></span>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img src="https://atharclean.id/wp-content/uploads/2025/08/e622db4d6b-1-300x225.jpg" alt="Teknisi AtharClean membersihkan kasur pelanggan" width="600" height="450">
-      </figure>
     </div>
   </div>
 
