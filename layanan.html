@@ -23,7 +23,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdro
 .nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--blue)}
 .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-family:Poppins;font-weight:600;padding:11px 22px;border-radius:999px;white-space:nowrap}
-.cart-btn{position:relative;background:#fff;color:var(--blue);border:2px solid var(--blue);cursor:pointer;font-family:Poppins;font-weight:600;font-size:.9rem;padding:8px 16px;border-radius:999px;white-space:nowrap;text-decoration:none}
+.cart-btn{background:#fff;color:var(--blue);border:2px solid var(--blue);cursor:pointer;font-family:Poppins;font-weight:600;font-size:.9rem;padding:8px 16px;border-radius:999px;white-space:nowrap}
 .cart-btn .count{background:var(--orange);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:.8rem}
 .burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;padding:10px}
 .burger span{display:block;width:26px;height:3px;background:var(--blue-dark);border-radius:2px;margin:5px 0}
@@ -42,9 +42,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdro
 .search{margin:26px auto 4px;max-width:540px}
 .search input{width:100%;padding:13px 18px;border:2px solid var(--line);border-radius:999px;font:inherit;background:#fff}
 .search input:focus{outline:none;border-color:var(--blue)}
-main{padding:14px 0 70px}
-.cat-sec{margin-top:38px}
-.cat-sec h2{font-size:1.45rem;margin-bottom:16px}
+main{padding:26px 0 70px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(13,63,125,.12)}
@@ -57,7 +55,7 @@ main{padding:14px 0 70px}
 .opt-head{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem;color:var(--muted)}
 .opt-head b{color:var(--blue-dark);font-family:Poppins;font-size:.98rem}
 .opt-btns{display:flex;gap:8px;margin-top:8px}
-.order,.add{flex:1;text-align:center;font-family:Poppins;font-weight:600;font-size:.83rem;padding:9px 6px;border-radius:999px;cursor:pointer;text-decoration:none;transition:background .2s;border:0}
+.order,.add{flex:1;text-align:center;font-family:Poppins;font-weight:600;font-size:.83rem;padding:9px 6px;border-radius:999px;cursor:pointer;transition:background .2s;border:0}
 .order{background:var(--green);color:#fff}
 .order:hover{background:#1da851}
 .add{background:#fff;color:var(--blue);border:2px solid var(--blue)}
@@ -95,7 +93,6 @@ footer a{color:var(--blue)}
 .modal p.sub{color:var(--muted);font-size:.92rem;margin-bottom:14px}
 .variant{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .variant b{color:var(--blue-dark);font-size:.95rem;display:block;margin-bottom:8px}
-.variant .opt-btns button{flex:1}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--blue-dark);color:#fff;font-weight:600;font-size:.9rem;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -112,7 +109,6 @@ footer a{color:var(--blue)}
 <a href="index.html#galeri">Galeri</a>
 <a href="index.html#instagram">Instagram</a>
 <button class="cart-btn" id="openCart" type="button">Keranjang<span class="count" id="cartCount">0</span></button>
-<a class="btn" href="https://wa.me/6285351242936?text=Hallo%20Admin%20Website%20saya%20mau%20informasi%20pricelist" target="_blank" rel="noopener">Pesan Sekarang</a>
 </nav></div></header>
 <div class="hero"><div class="wrap">
 <h1>Daftar Layanan &amp; Harga</h1>
@@ -120,210 +116,152 @@ footer a{color:var(--blue)}
 <div class="search"><input id="cari" type="search" placeholder="Cari layanan… mis. sofa, matras queen, stroller" aria-label="Cari layanan"></div>
 </div></div>
 <main><div class="wrap">
-<section class="cat-sec"><h2>Matras</h2><div class="grid"><article class="card" data-search="matras matras super king (200x200) (incl 2 bantal/2 guling) king (180x200) (incl 2 bantal/2 guling) queen (160x200) (incl 2 bantal/2 guling) single (120x200) (incl 1 bantal/1 guling) single (100x200) (incl 1 bantal/1 guling)">
+<div class="grid"><article class="card" data-search="matras matras super king (200x200) (incl 2 bantal/2 guling) king (180x200) (incl 2 bantal/2 guling) queen (160x200) (incl 2 bantal/2 guling) single (120x200) (incl 1 bantal/1 guling) single (100x200) (incl 1 bantal/1 guling)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-matras)" role="img" aria-label="Matras"></div><span class="badge">5 varian</span></div>
-<div class="card-body"><small>Matras</small><h3>Matras</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Matras</small><h3>Matras</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp90.000 – Rp190.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp180.000 – Rp380.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="0" data-mode="order">Order</button>
 <button class="add" type="button" data-group="0" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section><section class="cat-sec"><h2>Kasur Lipat / Kasur Tipis Pelapis</h2><div class="grid"><article class="card" data-search="kasur lipat / kasur tipis pelapis kasur lipat / kasur tipis pelapis super king (200x200) king (180x200) queen (160x200) single (120x200) single (100x200)">
+</div></article><article class="card" data-search="kasur lipat / kasur tipis pelapis kasur lipat / kasur tipis pelapis super king (200x200) king (180x200) queen (160x200) single (120x200) single (100x200)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-kasur-lipat)" role="img" aria-label="Kasur Lipat / Kasur Tipis Pelapis"></div><span class="badge">5 varian</span></div>
-<div class="card-body"><small>Kasur Lipat / Kasur Tipis Pelapis</small><h3>Kasur Lipat / Kasur Tipis Pelapis</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kasur Lipat / Kasur Tipis Pelapis</small><h3>Kasur Lipat / Kasur Tipis Pelapis</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp90.000 – Rp165.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp180.000 – Rp330.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="1" data-mode="order">Order</button>
 <button class="add" type="button" data-group="1" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section><section class="cat-sec"><h2>Matras Protector / Bed Cover / Blanket</h2><div class="grid"><article class="card" data-search="matras protector / bed cover / blanket matras protector / bed cover / blanket super king (200x200) king (180x200) queen (160x200) single (120x200) single (100x200)">
+</div></article><article class="card" data-search="matras protector / bed cover / blanket matras protector / bed cover / blanket super king (200x200) king (180x200) queen (160x200) single (120x200) single (100x200)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-protector)" role="img" aria-label="Matras Protector / Bed Cover / Blanket"></div><span class="badge">5 varian</span></div>
-<div class="card-body"><small>Matras Protector / Bed Cover / Blanket</small><h3>Matras Protector / Bed Cover / Blanket</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Matras Protector / Bed Cover / Blanket</small><h3>Matras Protector / Bed Cover / Blanket</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp40.000 – Rp115.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp80.000 – Rp230.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="2" data-mode="order">Order</button>
 <button class="add" type="button" data-group="2" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section><section class="cat-sec"><h2>Baby Stuff &amp; Bantal</h2><div class="grid"><article class="card" data-search="baby stuff &amp; bantal bantal / guling bantal / guling bantal panjang non reguler size">
+</div></article><article class="card" data-search="baby stuff &amp; bantal bantal / guling bantal / guling bantal panjang non reguler size">
 <div class="card-img"><div class="ph" style="background-image:var(--img-pillow)" role="img" aria-label="Bantal / Guling"></div><span class="badge">2 varian</span></div>
-<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Bantal / Guling</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Bantal / Guling</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp10.000 – Rp20.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp20.000 – Rp40.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="3" data-mode="order">Order</button>
 <button class="add" type="button" data-group="3" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="baby stuff &amp; bantal baby box baby box">
 <div class="card-img"><div class="ph" style="background-image:var(--img-babybox)" role="img" aria-label="Baby Box"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Baby Box</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Baby Box</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp60.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp120.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="4" data-mode="order">Order</button>
 <button class="add" type="button" data-group="4" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="baby stuff &amp; bantal baby matras baby matras">
 <div class="card-img"><div class="ph" style="background-image:var(--img-babymatras)" role="img" aria-label="Baby Matras"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Baby Matras</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Baby Matras</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp60.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp120.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="5" data-mode="order">Order</button>
 <button class="add" type="button" data-group="5" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="baby stuff &amp; bantal baby car seat baby car seat">
 <div class="card-img"><div class="ph" style="background-image:var(--img-carseat)" role="img" aria-label="Baby Car Seat"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Baby Car Seat</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Baby Car Seat</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp40.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp80.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="6" data-mode="order">Order</button>
 <button class="add" type="button" data-group="6" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="baby stuff &amp; bantal stroller stroller">
 <div class="card-img"><div class="ph" style="background-image:var(--img-baby)" role="img" aria-label="Stroller"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Stroller</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Stroller</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp40.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp80.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="7" data-mode="order">Order</button>
 <button class="add" type="button" data-group="7" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="baby stuff &amp; bantal bantal sofa bantal sofa besar (&gt; 45cm) bantal sofa medium (&lt; 45cm) bantal sofa kecil (&lt; 30cm)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-pillow)" role="img" aria-label="Bantal Sofa"></div><span class="badge">3 varian</span></div>
-<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Bantal Sofa</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Bantal Sofa</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp10.000 – Rp20.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp20.000 – Rp40.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="8" data-mode="order">Order</button>
 <button class="add" type="button" data-group="8" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="baby stuff &amp; bantal bantal baby bantal baby">
 <div class="card-img"><div class="ph" style="background-image:var(--img-pillow)" role="img" aria-label="Bantal Baby"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Bantal Baby</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Bantal Baby</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp10.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp20.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="9" data-mode="order">Order</button>
 <button class="add" type="button" data-group="9" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="baby stuff &amp; bantal boneka boneka kecil boneka medium (&lt; 50cm) boneka besar (&gt; 80cm)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-boneka)" role="img" aria-label="Boneka"></div><span class="badge">3 varian</span></div>
-<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Boneka</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Baby Stuff &amp; Bantal</small><h3>Boneka</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp7.000 – Rp50.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp14.000 – Rp100.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="10" data-mode="order">Order</button>
 <button class="add" type="button" data-group="10" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section><section class="cat-sec"><h2>Headboard &amp; Divan</h2><div class="grid"><article class="card" data-search="headboard &amp; divan headboard super king (200x200) king (180x200) queen (160x200) single (120x200) (100x200)">
+</div></article><article class="card" data-search="headboard &amp; divan headboard super king (200x200) king (180x200) queen (160x200) single (120x200) (100x200)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-headboard)" role="img" aria-label="Headboard"></div><span class="badge">4 varian</span></div>
-<div class="card-body"><small>Headboard &amp; Divan</small><h3>Headboard</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Headboard &amp; Divan</small><h3>Headboard</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp45.000 – Rp115.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp90.000 – Rp230.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="11" data-mode="order">Order</button>
 <button class="add" type="button" data-group="11" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="headboard &amp; divan headboard + divan headboard+divan super king (200x200) headboard+divan king (180x200) headboard+divan queen (160x200) headboard+divan single (120x200)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-headboard)" role="img" aria-label="Headboard + Divan"></div><span class="badge">4 varian</span></div>
-<div class="card-body"><small>Headboard &amp; Divan</small><h3>Headboard + Divan</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Headboard &amp; Divan</small><h3>Headboard + Divan</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp100.000 – Rp190.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp200.000 – Rp380.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="12" data-mode="order">Order</button>
 <button class="add" type="button" data-group="12" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section><section class="cat-sec"><h2>Kursi &amp; Sofa</h2><div class="grid"><article class="card" data-search="kursi &amp; sofa kursi makan kursi makan sandaran kayu + dudukan sofa kursi makan sandaran busa/kain + dudukan sofa">
+</div></article><article class="card" data-search="kursi &amp; sofa kursi makan kursi makan sandaran kayu + dudukan sofa kursi makan sandaran busa/kain + dudukan sofa">
 <div class="card-img"><div class="ph" style="background-image:var(--img-kursimakan)" role="img" aria-label="Kursi Makan"></div><span class="badge">2 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Kursi Makan</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Kursi Makan</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp15.000 – Rp40.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp30.000 – Rp80.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="13" data-mode="order">Order</button>
 <button class="add" type="button" data-group="13" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="kursi &amp; sofa kursi kantor kursi kantor">
 <div class="card-img"><div class="ph" style="background-image:var(--img-kursikantor)" role="img" aria-label="Kursi Kantor"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Kursi Kantor</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Kursi Kantor</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp40.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp80.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="14" data-mode="order">Order</button>
 <button class="add" type="button" data-group="14" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="kursi &amp; sofa sofa panjang sofa panjang &lt; 100cm sofa panjang 101-170 cm sofa panjang 171-240 cm sofa panjang 241-300 cm">
 <div class="card-img"><div class="ph" style="background-image:var(--img-sofa)" role="img" aria-label="Sofa Panjang"></div><span class="badge">4 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa Panjang</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa Panjang</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp90.000 – Rp280.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp180.000 – Rp560.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="15" data-mode="order">Order</button>
 <button class="add" type="button" data-group="15" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="kursi &amp; sofa sofa l panjang sofa l panjang 171-240 cm sofa l panjang 241-300 cm">
 <div class="card-img"><div class="ph" style="background-image:var(--img-sofal)" role="img" aria-label="Sofa L Panjang"></div><span class="badge">2 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa L Panjang</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa L Panjang</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp280.000 – Rp360.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp560.000 – Rp720.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="16" data-mode="order">Order</button>
 <button class="add" type="button" data-group="16" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="kursi &amp; sofa sofa lepasan dudukan sofa lepasan dudukan panjang &lt; 100cm sofa lepasan dudukan panjang 101-170 cm sofa lepasan dudukan panjang 171-240 cm sofa lepasan dudukan panjang 241-300 cm">
 <div class="card-img"><div class="ph" style="background-image:var(--img-sofa)" role="img" aria-label="Sofa Lepasan Dudukan"></div><span class="badge">4 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa Lepasan Dudukan</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa Lepasan Dudukan</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp115.000 – Rp390.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp230.000 – Rp780.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="17" data-mode="order">Order</button>
 <button class="add" type="button" data-group="17" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="kursi &amp; sofa sofa l lepasan dudukan sofa l lepasan dudukan panjang 171-240 cm sofa l lepasan dudukan panjang 241-300 cm">
 <div class="card-img"><div class="ph" style="background-image:var(--img-sofal)" role="img" aria-label="Sofa L Lepasan Dudukan"></div><span class="badge">2 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa L Lepasan Dudukan</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa L Lepasan Dudukan</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp390.000 – Rp480.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp780.000 – Rp960.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="18" data-mode="order">Order</button>
 <button class="add" type="button" data-group="18" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="kursi &amp; sofa sofabed reguler sofabed reguler size 1.8 (2 lipatan dengan 2 kaki besi)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-sofabed)" role="img" aria-label="Sofabed Reguler"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofabed Reguler</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofabed Reguler</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp150.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp300.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="19" data-mode="order">Order</button>
 <button class="add" type="button" data-group="19" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="kursi &amp; sofa sofa kayu sofa kayu per 50cm">
 <div class="card-img"><div class="ph" style="background-image:var(--img-sofa)" role="img" aria-label="Sofa Kayu"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa Kayu</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa Kayu</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp40.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp80.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="20" data-mode="order">Order</button>
 <button class="add" type="button" data-group="20" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="kursi &amp; sofa sofabed lipatan sofabed 2/3 lipatan (bentuk seperti matras)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-sofabed)" role="img" aria-label="Sofabed Lipatan"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofabed Lipatan</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofabed Lipatan</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp250.000</b></div><div class="opt-head"><span>Ultimate Wash</span><b>Rp500.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="21" data-mode="order">Order</button>
 <button class="add" type="button" data-group="21" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="kursi &amp; sofa sofa custom sofa di luar ukuran dan bentuk / custom — konfirmasi via wa">
 <div class="card-img"><div class="ph" style="background-image:var(--img-sofa)" role="img" aria-label="Sofa Custom"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa Custom</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Kursi &amp; Sofa</small><h3>Sofa Custom</h3><div class="opt-head"><span>Harga</span><b>Via WA</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="22" data-mode="order">Order</button>
 <button class="add" type="button" data-group="22" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section><section class="cat-sec"><h2>Gorden (Per M²)</h2><div class="grid"><article class="card" data-search="gorden (per m²) gorden lurus gorden lurus termasuk vitrase gorden lurus tanpa vitrase">
+</div></article><article class="card" data-search="gorden (per m²) gorden lurus gorden lurus termasuk vitrase gorden lurus tanpa vitrase">
 <div class="card-img"><div class="ph" style="background-image:var(--img-gorden)" role="img" aria-label="Gorden Lurus"></div><span class="badge">2 varian</span></div>
-<div class="card-body"><small>Gorden (Per M²)</small><h3>Gorden Lurus</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Gorden (Per M²)</small><h3>Gorden Lurus</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp25.000 – Rp40.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="23" data-mode="order">Order</button>
 <button class="add" type="button" data-group="23" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="gorden (per m²) gorden lipatan gorden lipatan termasuk vitrase gorden lipatan tanpa vitrase">
 <div class="card-img"><div class="ph" style="background-image:var(--img-gorden)" role="img" aria-label="Gorden Lipatan"></div><span class="badge">2 varian</span></div>
-<div class="card-body"><small>Gorden (Per M²)</small><h3>Gorden Lipatan</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Gorden (Per M²)</small><h3>Gorden Lipatan</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp25.000 – Rp45.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="24" data-mode="order">Order</button>
 <button class="add" type="button" data-group="24" data-mode="add">+ Keranjang</button></div>
 </div></article><article class="card" data-search="gorden (per m²) vitrase vitrase">
 <div class="card-img"><div class="ph" style="background-image:var(--img-vitrase)" role="img" aria-label="Vitrase"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Gorden (Per M²)</small><h3>Vitrase</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Gorden (Per M²)</small><h3>Vitrase</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp20.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="25" data-mode="order">Order</button>
 <button class="add" type="button" data-group="25" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section><section class="cat-sec"><h2>Karpet (Per M²)</h2><div class="grid"><article class="card" data-search="karpet (per m²) karpet karpet">
+</div></article><article class="card" data-search="karpet (per m²) karpet karpet">
 <div class="card-img"><div class="ph" style="background-image:var(--img-karpet)" role="img" aria-label="Karpet"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Karpet (Per M²)</small><h3>Karpet</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Karpet (Per M²)</small><h3>Karpet</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp40.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="26" data-mode="order">Order</button>
 <button class="add" type="button" data-group="26" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section><section class="cat-sec"><h2>Air Purifier</h2><div class="grid"><article class="card" data-search="air purifier air purifier per bed room — konfirmasi via wa">
+</div></article><article class="card" data-search="air purifier air purifier air purifier per bed room">
 <div class="card-img"><div class="ph" style="background-image:var(--img-air)" role="img" aria-label="Air Purifier"></div><span class="badge">1 varian</span></div>
-<div class="card-body"><small>Air Purifier</small><h3>Air Purifier</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>Air Purifier</small><h3>Air Purifier</h3><div class="opt-head"><span>Harga</span><b>Via WA</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="27" data-mode="order">Order</button>
 <button class="add" type="button" data-group="27" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section><section class="cat-sec"><h2>UV C + Ozone</h2><div class="grid"><article class="card" data-search="uv c + ozone uv c + ozone waktu 30 menit (ukuran ruangan &lt; 12 m²) waktu 60 menit (ukuran ruangan &lt; 30 m²) waktu 90 menit (ukuran ruangan &lt; 50 m²)">
+</div></article><article class="card" data-search="uv c + ozone uv c + ozone waktu 30 menit (ukuran ruangan &lt; 12 m²) waktu 60 menit (ukuran ruangan &lt; 30 m²) waktu 90 menit (ukuran ruangan &lt; 50 m²)">
 <div class="card-img"><div class="ph" style="background-image:var(--img-uv)" role="img" aria-label="UV C + Ozone"></div><span class="badge">3 varian</span></div>
-<div class="card-body"><small>UV C + Ozone</small><h3>UV C + Ozone</h3>
-<div class="opt-head"><span>Hydrovacuum</span><b>Via WA</b></div>
-<div class="opt-head"><span>Ultimate Wash</span><b>Via WA</b></div>
+<div class="card-body"><small>UV C + Ozone</small><h3>UV C + Ozone</h3><div class="opt-head"><span>Hydrovacuum</span><b>Rp150.000 – Rp450.000</b></div>
 <div class="opt-btns"><button class="order" type="button" data-group="28" data-mode="order">Order</button>
 <button class="add" type="button" data-group="28" data-mode="add">+ Keranjang</button></div>
-</div></article></div></section>
+</div></article></div>
 <p class="empty-msg" id="kosong">Tidak ada layanan yang cocok. Coba kata kunci lain, atau tanya admin via WhatsApp.</p>
 <div class="notes">
 <p>* Untuk matras, bagian yang divakum sisi atas dan 4 sisi samping.</p>
@@ -350,7 +288,7 @@ footer a{color:var(--blue)}
 <div class="toast" id="toast"></div>
 <script>
 var WA='https://wa.me/6285351242936?text=';
-var GROUPS=[{"title": "Matras", "cat": "Matras", "variants": [{"name": "Super King (200x200) (Incl 2 bantal/2 guling)", "h": null, "u": null}, {"name": "King (180x200) (Incl 2 bantal/2 guling)", "h": null, "u": null}, {"name": "Queen (160x200) (Incl 2 bantal/2 guling)", "h": null, "u": null}, {"name": "Single (120x200) (Incl 1 bantal/1 guling)", "h": null, "u": null}, {"name": "Single (100x200) (Incl 1 bantal/1 guling)", "h": null, "u": null}]}, {"title": "Kasur Lipat / Kasur Tipis Pelapis", "cat": "Kasur Lipat / Kasur Tipis Pelapis", "variants": [{"name": "Super King (200x200)", "h": null, "u": null}, {"name": "King (180x200)", "h": null, "u": null}, {"name": "Queen (160x200)", "h": null, "u": null}, {"name": "Single (120x200)", "h": null, "u": null}, {"name": "Single (100x200)", "h": null, "u": null}]}, {"title": "Matras Protector / Bed Cover / Blanket", "cat": "Matras Protector / Bed Cover / Blanket", "variants": [{"name": "Super King (200x200)", "h": null, "u": null}, {"name": "King (180x200)", "h": null, "u": null}, {"name": "Queen (160x200)", "h": null, "u": null}, {"name": "Single (120x200)", "h": null, "u": null}, {"name": "Single (100x200)", "h": null, "u": null}]}, {"title": "Bantal / Guling", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Bantal / Guling", "h": null, "u": null}, {"name": "Bantal Panjang non Reguler Size", "h": null, "u": null}]}, {"title": "Baby Box", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Baby Box", "h": null, "u": null}]}, {"title": "Baby Matras", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Baby Matras", "h": null, "u": null}]}, {"title": "Baby Car Seat", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Baby Car Seat", "h": null, "u": null}]}, {"title": "Stroller", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Stroller", "h": null, "u": null}]}, {"title": "Bantal Sofa", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Bantal Sofa Besar (> 45cm)", "h": null, "u": null}, {"name": "Bantal Sofa Medium (< 45cm)", "h": null, "u": null}, {"name": "Bantal Sofa Kecil (< 30cm)", "h": null, "u": null}]}, {"title": "Bantal Baby", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Bantal Baby", "h": null, "u": null}]}, {"title": "Boneka", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Boneka Kecil", "h": null, "u": null}, {"name": "Boneka Medium (< 50cm)", "h": null, "u": null}, {"name": "Boneka Besar (> 80cm)", "h": null, "u": null}]}, {"title": "Headboard", "cat": "Headboard & Divan", "variants": [{"name": "Super King (200x200)", "h": null, "u": null}, {"name": "King (180x200)", "h": null, "u": null}, {"name": "Queen (160x200)", "h": null, "u": null}, {"name": "Single (120x200) (100x200)", "h": null, "u": null}]}, {"title": "Headboard + Divan", "cat": "Headboard & Divan", "variants": [{"name": "Headboard+Divan Super King (200x200)", "h": null, "u": null}, {"name": "Headboard+Divan King (180x200)", "h": null, "u": null}, {"name": "Headboard+Divan Queen (160x200)", "h": null, "u": null}, {"name": "Headboard+Divan Single (120x200)", "h": null, "u": null}]}, {"title": "Kursi Makan", "cat": "Kursi & Sofa", "variants": [{"name": "Kursi Makan Sandaran Kayu + Dudukan Sofa", "h": null, "u": null}, {"name": "Kursi Makan Sandaran Busa/Kain + Dudukan Sofa", "h": null, "u": null}]}, {"title": "Kursi Kantor", "cat": "Kursi & Sofa", "variants": [{"name": "Kursi Kantor", "h": null, "u": null}]}, {"title": "Sofa Panjang", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa Panjang < 100cm", "h": null, "u": null}, {"name": "Sofa Panjang 101-170 cm", "h": null, "u": null}, {"name": "Sofa Panjang 171-240 cm", "h": null, "u": null}, {"name": "Sofa Panjang 241-300 cm", "h": null, "u": null}]}, {"title": "Sofa L Panjang", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa L Panjang 171-240 cm", "h": null, "u": null}, {"name": "Sofa L Panjang 241-300 cm", "h": null, "u": null}]}, {"title": "Sofa Lepasan Dudukan", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa Lepasan Dudukan Panjang < 100cm", "h": null, "u": null}, {"name": "Sofa Lepasan Dudukan Panjang 101-170 cm", "h": null, "u": null}, {"name": "Sofa Lepasan Dudukan Panjang 171-240 cm", "h": null, "u": null}, {"name": "Sofa Lepasan Dudukan Panjang 241-300 cm", "h": null, "u": null}]}, {"title": "Sofa L Lepasan Dudukan", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa L Lepasan Dudukan Panjang 171-240 cm", "h": null, "u": null}, {"name": "Sofa L Lepasan Dudukan Panjang 241-300 cm", "h": null, "u": null}]}, {"title": "Sofabed Reguler", "cat": "Kursi & Sofa", "variants": [{"name": "Sofabed Reguler Size 1.8 (2 lipatan dengan 2 kaki besi)", "h": null, "u": null}]}, {"title": "Sofa Kayu", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa Kayu per 50cm", "h": null, "u": null}]}, {"title": "Sofabed Lipatan", "cat": "Kursi & Sofa", "variants": [{"name": "Sofabed 2/3 lipatan (bentuk seperti matras)", "h": null, "u": null}]}, {"title": "Sofa Custom", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa di luar ukuran dan bentuk / custom \u2014 konfirmasi via WA", "h": null, "u": null}]}, {"title": "Gorden Lurus", "cat": "Gorden (Per M\u00b2)", "variants": [{"name": "Gorden Lurus termasuk vitrase", "h": null, "u": null}, {"name": "Gorden Lurus tanpa vitrase", "h": null, "u": null}]}, {"title": "Gorden Lipatan", "cat": "Gorden (Per M\u00b2)", "variants": [{"name": "Gorden Lipatan termasuk vitrase", "h": null, "u": null}, {"name": "Gorden Lipatan tanpa vitrase", "h": null, "u": null}]}, {"title": "Vitrase", "cat": "Gorden (Per M\u00b2)", "variants": [{"name": "Vitrase", "h": null, "u": null}]}, {"title": "Karpet", "cat": "Karpet (Per M\u00b2)", "variants": [{"name": "Karpet", "h": null, "u": null}]}, {"title": "Air Purifier", "cat": "Air Purifier", "variants": [{"name": "Per Bed Room \u2014 konfirmasi via WA", "h": null, "u": null}]}, {"title": "UV C + Ozone", "cat": "UV C + Ozone", "variants": [{"name": "Waktu 30 Menit (Ukuran Ruangan < 12 M\u00b2)", "h": null, "u": null}, {"name": "Waktu 60 Menit (Ukuran Ruangan < 30 M\u00b2)", "h": null, "u": null}, {"name": "Waktu 90 Menit (Ukuran Ruangan < 50 M\u00b2)", "h": null, "u": null}]}];
+var GROUPS=[{"title": "Matras", "cat": "Matras", "variants": [{"name": "Super King (200x200) (Incl 2 bantal/2 guling)", "h": 190, "u": 380}, {"name": "King (180x200) (Incl 2 bantal/2 guling)", "h": 165, "u": 330}, {"name": "Queen (160x200) (Incl 2 bantal/2 guling)", "h": 140, "u": 280}, {"name": "Single (120x200) (Incl 1 bantal/1 guling)", "h": 115, "u": 230}, {"name": "Single (100x200) (Incl 1 bantal/1 guling)", "h": 90, "u": 180}]}, {"title": "Kasur Lipat / Kasur Tipis Pelapis", "cat": "Kasur Lipat / Kasur Tipis Pelapis", "variants": [{"name": "Super King (200x200)", "h": 165, "u": 330}, {"name": "King (180x200)", "h": 140, "u": 280}, {"name": "Queen (160x200)", "h": 115, "u": 230}, {"name": "Single (120x200)", "h": 90, "u": 180}, {"name": "Single (100x200)", "h": 90, "u": 180}]}, {"title": "Matras Protector / Bed Cover / Blanket", "cat": "Matras Protector / Bed Cover / Blanket", "variants": [{"name": "Super King (200x200)", "h": 115, "u": 230}, {"name": "King (180x200)", "h": 90, "u": 180}, {"name": "Queen (160x200)", "h": 65, "u": 130}, {"name": "Single (120x200)", "h": 40, "u": 80}, {"name": "Single (100x200)", "h": 40, "u": 80}]}, {"title": "Bantal / Guling", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Bantal / Guling", "h": 10, "u": 20}, {"name": "Bantal Panjang non Reguler Size", "h": 20, "u": 40}]}, {"title": "Baby Box", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Baby Box", "h": 60, "u": 120}]}, {"title": "Baby Matras", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Baby Matras", "h": 60, "u": 120}]}, {"title": "Baby Car Seat", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Baby Car Seat", "h": 40, "u": 80}]}, {"title": "Stroller", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Stroller", "h": 40, "u": 80}]}, {"title": "Bantal Sofa", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Bantal Sofa Besar (> 45cm)", "h": 20, "u": 40}, {"name": "Bantal Sofa Medium (< 45cm)", "h": 15, "u": 30}, {"name": "Bantal Sofa Kecil (< 30cm)", "h": 10, "u": 20}]}, {"title": "Bantal Baby", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Bantal Baby", "h": 10, "u": 20}]}, {"title": "Boneka", "cat": "Baby Stuff & Bantal", "variants": [{"name": "Boneka Kecil", "h": 7, "u": 14}, {"name": "Boneka Medium (< 50cm)", "h": 20, "u": 20}, {"name": "Boneka Besar (> 80cm)", "h": 50, "u": 100}]}, {"title": "Headboard", "cat": "Headboard & Divan", "variants": [{"name": "Super King (200x200)", "h": 115, "u": 230}, {"name": "King (180x200)", "h": 90, "u": 180}, {"name": "Queen (160x200)", "h": 65, "u": 130}, {"name": "Single (120x200) (100x200)", "h": 45, "u": 90}]}, {"title": "Headboard + Divan", "cat": "Headboard & Divan", "variants": [{"name": "Headboard+Divan Super King (200x200)", "h": 190, "u": 380}, {"name": "Headboard+Divan King (180x200)", "h": 140, "u": 280}, {"name": "Headboard+Divan Queen (160x200)", "h": 140, "u": 280}, {"name": "Headboard+Divan Single (120x200)", "h": 100, "u": 200}]}, {"title": "Kursi Makan", "cat": "Kursi & Sofa", "variants": [{"name": "Kursi Makan Sandaran Kayu + Dudukan Sofa", "h": 15, "u": 30}, {"name": "Kursi Makan Sandaran Busa/Kain + Dudukan Sofa", "h": 40, "u": 80}]}, {"title": "Kursi Kantor", "cat": "Kursi & Sofa", "variants": [{"name": "Kursi Kantor", "h": 40, "u": 80}]}, {"title": "Sofa Panjang", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa Panjang < 100cm", "h": 90, "u": 180}, {"name": "Sofa Panjang 101-170 cm", "h": 160, "u": 320}, {"name": "Sofa Panjang 171-240 cm", "h": 230, "u": 460}, {"name": "Sofa Panjang 241-300 cm", "h": 280, "u": 560}]}, {"title": "Sofa L Panjang", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa L Panjang 171-240 cm", "h": 280, "u": 560}, {"name": "Sofa L Panjang 241-300 cm", "h": 360, "u": 720}]}, {"title": "Sofa Lepasan Dudukan", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa Lepasan Dudukan Panjang < 100cm", "h": 115, "u": 230}, {"name": "Sofa Lepasan Dudukan Panjang 101-170 cm", "h": 215, "u": 430}, {"name": "Sofa Lepasan Dudukan Panjang 171-240 cm", "h": 315, "u": 630}, {"name": "Sofa Lepasan Dudukan Panjang 241-300 cm", "h": 390, "u": 780}]}, {"title": "Sofa L Lepasan Dudukan", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa L Lepasan Dudukan Panjang 171-240 cm", "h": 390, "u": 780}, {"name": "Sofa L Lepasan Dudukan Panjang 241-300 cm", "h": 480, "u": 960}]}, {"title": "Sofabed Reguler", "cat": "Kursi & Sofa", "variants": [{"name": "Sofabed Reguler Size 1.8 (2 lipatan dengan 2 kaki besi)", "h": 150, "u": 300}]}, {"title": "Sofa Kayu", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa Kayu per 50cm", "h": 40, "u": 80}]}, {"title": "Sofabed Lipatan", "cat": "Kursi & Sofa", "variants": [{"name": "Sofabed 2/3 lipatan (bentuk seperti matras)", "h": 250, "u": 500}]}, {"title": "Sofa Custom", "cat": "Kursi & Sofa", "variants": [{"name": "Sofa di luar ukuran dan bentuk / custom \u2014 konfirmasi via WA", "h": null, "u": null}]}, {"title": "Gorden Lurus", "cat": "Gorden (Per M\u00b2)", "variants": [{"name": "Gorden Lurus termasuk vitrase", "h": 40, "u": null}, {"name": "Gorden Lurus tanpa vitrase", "h": 25, "u": null}]}, {"title": "Gorden Lipatan", "cat": "Gorden (Per M\u00b2)", "variants": [{"name": "Gorden Lipatan termasuk vitrase", "h": 45, "u": null}, {"name": "Gorden Lipatan tanpa vitrase", "h": 25, "u": null}]}, {"title": "Vitrase", "cat": "Gorden (Per M\u00b2)", "variants": [{"name": "Vitrase", "h": 20, "u": null}]}, {"title": "Karpet", "cat": "Karpet (Per M\u00b2)", "variants": [{"name": "Karpet", "h": 40, "u": null}]}, {"title": "Air Purifier", "cat": "Air Purifier", "variants": [{"name": "Air Purifier Per Bed Room", "h": null, "u": null}]}, {"title": "UV C + Ozone", "cat": "UV C + Ozone", "variants": [{"name": "Waktu 30 Menit (Ukuran Ruangan < 12 M\u00b2)", "h": 150, "u": null}, {"name": "Waktu 60 Menit (Ukuran Ruangan < 30 M\u00b2)", "h": 300, "u": null}, {"name": "Waktu 90 Menit (Ukuran Ruangan < 50 M\u00b2)", "h": 450, "u": null}]}];
 var burger=document.getElementById('burger'),mainNav=document.getElementById('mainNav');
 burger.addEventListener('click',function(){var o=mainNav.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
 function rupiah(n){return 'Rp'+n.toLocaleString('id-ID');}
@@ -421,17 +359,12 @@ function openModal(gi,mode){
 }
 document.querySelectorAll('[data-group]').forEach(function(b){b.addEventListener('click',function(){openModal(+b.dataset.group,b.dataset.mode);});});
 render();
-if(new URLSearchParams(location.search).get('cart'))openCart();
 var cari=document.getElementById('cari');
 cari.addEventListener('input',function(){
   var q=cari.value.trim().toLowerCase(),ada=false;
-  document.querySelectorAll('.cat-sec').forEach(function(sec){
-    var secAda=false;
-    sec.querySelectorAll('.card').forEach(function(c){
-      var cocok=!q||c.dataset.search.includes(q);
-      c.style.display=cocok?'':'none';if(cocok){ada=true;secAda=true;}
-    });
-    sec.style.display=secAda?'':'none';
+  document.querySelectorAll('.card').forEach(function(c){
+    var cocok=!q||c.dataset.search.includes(q);
+    c.style.display=cocok?'':'none';if(cocok)ada=true;
   });
   document.getElementById('kosong').style.display=ada?'none':'block';
 });
