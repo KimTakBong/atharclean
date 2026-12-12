@@ -343,15 +343,6 @@ body{overflow-x:hidden}
 <script>
 var burger=document.getElementById('burger'),mainNav=document.getElementById('mainNav');
 burger.addEventListener('click',function(){var o=mainNav.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
-var car=document.getElementById('carousel'),down=false,startX=0,startL=0,moved=false;
-car.addEventListener('pointerdown',function(e){down=true;moved=false;startX=e.clientX;startL=car.scrollLeft;car.classList.add('dragging');});
-window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-startX;if(Math.abs(dx)>6)moved=true;car.scrollLeft=startL-dx;});
-window.addEventListener('pointerup',function(){down=false;car.classList.remove('dragging');});
-car.querySelectorAll('.slide').forEach(function(sl){sl.addEventListener('click',function(e){
-  if(moved||e.target.closest('a'))return;
-  car.querySelectorAll('.slide.active').forEach(function(o){if(o!==sl)o.classList.remove('active');});
-  sl.classList.toggle('active');
-});});
 </script>
 <script>
 /* Live Google Review bintang 5 — isi API key Google Places + Place ID AtharClean di bawah.
@@ -418,7 +409,6 @@ function marquee(el,speed){
     if(!moved&&!downLink&&downSlide&&performance.now()-downTime<600){
       var sl=downSlide;
       el.querySelectorAll('.slide.active').forEach(function(o){if(o!==sl)o.classList.remove('active');});
-      sl.classList.toggle('active');
     }
     downSlide=null;
     setTimeout(normal,1000);
