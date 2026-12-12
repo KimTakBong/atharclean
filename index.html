@@ -381,6 +381,7 @@ function endless(el){
   var down=false,sx=0,sl=0,vel=0,lastX=0,lastT=0,moved=false,raf=null;
   el.addEventListener('scroll',wrap,{passive:true});
   el.addEventListener('pointerdown',function(e){
+    el.dataset.moved='';
     if(e.pointerType!=='mouse')return;
     down=true;moved=false;sx=lastX=e.clientX;sl=el.scrollLeft;vel=0;lastT=performance.now();
     cancelAnimationFrame(raf);el.classList.add('dragging');
@@ -408,6 +409,25 @@ function endless(el){
 }
 endless(document.getElementById('carousel'));
 endless(document.getElementById('quotes'));
+function autoScroll(el,speed){
+  if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var paused=false,resumeT;
+  function pause(){paused=true;clearTimeout(resumeT);}
+  function resume(delay){clearTimeout(resumeT);resumeT=setTimeout(function(){paused=false;},delay||0);}
+  el.addEventListener('pointerdown',pause);
+  window.addEventListener('pointerup',function(){resume(2500);});
+  el.addEventListener('mouseenter',pause);
+  el.addEventListener('mouseleave',function(){resume(600);});
+  el.addEventListener('touchstart',pause,{passive:true});
+  el.addEventListener('touchend',function(){resume(2500);},{passive:true});
+  el.addEventListener('wheel',function(){pause();resume(2500);},{passive:true});
+  (function tick(){
+    if(!paused&&!document.hidden)el.scrollLeft+=speed;
+    requestAnimationFrame(tick);
+  })();
+}
+autoScroll(document.getElementById('carousel'),0.55);
+autoScroll(document.getElementById('quotes'),0.45);
 document.getElementById('carousel').addEventListener('click',function(e){
   var sl=e.target.closest('.slide');if(!sl||e.target.closest('a'))return;
   if(document.getElementById('carousel').dataset.moved)return;
