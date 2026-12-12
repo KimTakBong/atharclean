@@ -123,6 +123,10 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdro
 .cta .btn:hover{background:#e65100}
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+/* Floating WhatsApp */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -138,8 +142,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <a href="#testimoni">Testimoni</a>
       <a href="#instagram">Instagram</a>
     </nav>
-    <!-- TODO: ganti href dengan link WhatsApp admin AtharClean -->
-    <a class="btn" href="#kontak">Pesan Sekarang</a>
+    <a class="btn" href="https://wa.me/6285351242936?text=Halo%20AtharClean%2C%20saya%20mau%20tanya%20layanan%20vakum%20tungau%20dan%20debu." target="_blank" rel="noopener">Pesan Sekarang</a>
   </div>
 </header>
 
@@ -152,7 +155,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <h1>Kasur terlihat bersih, <em>tungaunya belum tentu pergi.</em></h1>
         <p>Debu dan tungau tidak selalu terlihat. Kasur, sofa, karpet, dan gorden bisa jadi tempat berkumpulnya tungau dan alergen yang memicu alergi, bersin, dan gangguan pernapasan — terutama pada anak-anak. AtharClean membersihkannya sampai ke lapisan dalam, tanpa bahan kimia berbahaya.</p>
         <div class="hero-cta">
-          <a class="btn" href="#kontak">Konsultasi Gratis</a>
+          <a class="btn" href="https://wa.me/6285351242936?text=Halo%20AtharClean%2C%20saya%20mau%20tanya%20layanan%20vakum%20tungau%20dan%20debu." target="_blank" rel="noopener">Konsultasi Gratis</a>
           <a class="btn ghost" href="#layanan">Lihat Layanan</a>
         </div>
         <div class="trust">
@@ -312,8 +315,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <div class="cta">
         <h2>Clean It Like You Mean It</h2>
         <p>Jasa cleaning profesional — debu dan tungau teratasi tanpa bahan kimia berbahaya. Soft furniture tetap kering, bersih, dan bebas alergi. Konsultasi gratis, bayar setelah pengerjaan selesai.</p>
-        <!-- TODO: ganti href dengan link WhatsApp admin AtharClean -->
-        <a class="btn" href="https://www.instagram.com/atharclean.id/" target="_blank" rel="noopener">Hubungi Kami</a>
+        <a class="btn" href="https://wa.me/6285351242936?text=Halo%20AtharClean%2C%20saya%20mau%20tanya%20layanan%20vakum%20tungau%20dan%20debu." target="_blank" rel="noopener">Chat WhatsApp</a>
       </div>
     </div>
   </section>
@@ -326,6 +328,10 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <span><a href="https://atharclean.id/">atharclean.id</a> · <a href="https://www.instagram.com/atharclean.id/" target="_blank" rel="noopener">@atharclean.id</a></span>
   </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/6285351242936?text=Halo%20AtharClean%2C%20saya%20mau%20tanya%20layanan%20vakum%20tungau%20dan%20debu." target="_blank" rel="noopener" aria-label="Chat WhatsApp AtharClean di +62 853-5124-2936">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.5L4 29l7.8-2c1.3.7 2.7 1 4.2 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.1C7.5 10.4 11.3 6.6 16 6.6s8.5 3.8 8.5 8.5-3.8 9.6-8.5 9.6zm4.7-7.1c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.8 7.8 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+</a>
 
 <script async src="https://www.instagram.com/embed.js"></script>
 </body>
