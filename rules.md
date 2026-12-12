@@ -19,7 +19,7 @@ Terakhir diperbarui: 2026-12-12.
 
 ## 2. Struktur halaman utama (index)
 
-Urutan section:
+Contoh urutan section Design 1 (alternatif lain bebas beda):
 1. Header sticky: logo asli kiri, navbar, tombol CTA utama kanan.
 2. Hero: background foto asli + overlay 20%, headline, subheadline, tombol "Lihat Layanan & Harga" (ke halaman layanan) + CTA WhatsApp.
 3. Stats band: angka kepercayaan bisnis (mis. 20.000 rpm / 20 cm / 5+ tahun / 0 minimal order).
@@ -112,3 +112,4 @@ Urutan section:
 - Switcher dipasang di semua versi design supaya bisa pindah bolak-balik. Design pertama (utama) selalu disebut Design 1.
 - Floating button switcher bisa di-drag n drop ke mana saja di halaman (mouse + jari), supaya kalau menutupi konten tinggal digeser. Drag tidak memicu klik/modal, klik singkat tetap membuka modal. Posisi terakhir disimpan di localStorage dan dipakai lagi saat halaman dibuka / pindah design.
 - Penamaan file alternatif: Design 1 = index.html, Design 2 = index-2.html, Design 3 = index-3.html, dan seterusnya. Jangan pakai nama index-alt.
+- Layout dan susunan konten TIDAK dikunci rules: tiap alternatif design wajib beda bahasa desain DAN beda layout/susunan konten (bukan cuma ganti warna), supaya owner punya pilihan nyata. Yang wajib sama hanya fitur dan perilaku (floating, carousel, modal, WA, dll). Isi copy boleh dibedakan antar design.
