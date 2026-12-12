@@ -103,3 +103,10 @@ Urutan section:
 
 - Setiap Alfan minta fitur baru / perubahan gaya di landing page, agent WAJIB update file rules.md ini DAN halaman Notion "Rules Landing Page — Gaya Alfan" di turn yang sama, supaya base knowledge selalu terbaru untuk semua agent.
 - Alternatif desain boleh beda bahasa desain (warna, tipografi, bentuk), tapi semua fitur dan perilaku di rules ini tetap wajib ada.
+
+## 10. Switcher design alternatif
+
+- Kalau ada lebih dari satu alternatif design, kasih floating button "🎨 Ganti Design" di tengah atas halaman index (fixed, pill gelap), selalu terlihat.
+- Klik membuka modal "Pilih Design": daftar Design 1, Design 2, dst dengan deskripsi singkat bahasa desainnya, design yang sedang dibuka ditandai badge "Sedang dibuka".
+- Modal bisa ditutup lewat tombol Tutup, klik area luar, atau tombol Escape. Animasi modal halus (pop + fade).
+- Switcher dipasang di semua versi design supaya bisa pindah bolak-balik. Design pertama (utama) selalu disebut Design 1.
