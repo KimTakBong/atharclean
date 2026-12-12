@@ -130,3 +130,4 @@ Contoh urutan section Design 1 (alternatif lain bebas beda):
 - Konten baru (anti bosan): Mitos vs Fakta (3 kartu miring), kuis interaktif "Seberapa Kotor Kasurmu?" (3 pertanyaan, skor %, CTA WA), area layanan chips, CTA "Jangan Tunggu Gatal Dulu". Galeri = Album Lapangan, testimoni = Kata Tetangga.
 - Ide konten lain yang bisa dipakai design berikutnya: before/after slider, kalkulator harga cepat, cek area by kecamatan, timeline "hari H kedatangan teknisi", garansi poster, FAQ bergaya tanya-jawab koran.
 - Konten Design 5 (Mitos vs Fakta, kuis Seberapa Kotor Kasurmu, Album Lapangan, Kata Tetangga, CTA Jangan Tunggu Gatal Dulu) diterapkan juga ke Design 1-4 (2026-12-12), gaya kartu menyesuaikan tiap design.
+- Template WhatsApp multi-line (2026-12-12): default/order/tanya/checkout pakai enter (baris kosong antar bagian, bullet • per item, total baris sendiri), bukan satu baris.
