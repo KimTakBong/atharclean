@@ -477,5 +477,50 @@ cari.addEventListener('input',function(){
 })();
 </script>
 
-</body>
+<style>
+.modal{transition:none;will-change:transform,opacity}
+.fly-chip{position:fixed;z-index:9999;background:#1565c0;color:#fff;font:700 13px sans-serif;padding:8px 14px;border-radius:999px;pointer-events:none;box-shadow:0 8px 24px rgba(21,101,192,.45)}
+@keyframes cartPulse{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.cart-pulse{animation:cartPulse .45s ease}
+</style>
+<script>
+(function(){
+var lastCard=null,modalBg=document.getElementById('modalBg'),modal=modalBg.querySelector('.modal');
+document.addEventListener('click',function(e){
+ var b=e.target.closest('.card button.order,.card button.add');
+ if(b){var c=b.closest('.card');lastCard=c?c.getBoundingClientRect():b.getBoundingClientRect();}
+ var v=e.target.closest('#variantList button.add');
+ if(v)flyToCart(v);
+},true);
+new MutationObserver(function(){
+ if(modalBg.classList.contains('open')&&lastCard){
+  var m=modal.getBoundingClientRect();
+  var dx=(lastCard.left+lastCard.width/2)-(m.left+m.width/2),dy=(lastCard.top+lastCard.height/2)-(m.top+m.height/2);
+  var sx=Math.max(.25,lastCard.width/m.width),sy=Math.max(.25,lastCard.height/m.height);
+  modal.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:.35,borderRadius:'26px'},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
+ }
+}).observe(modalBg,{attributes:true,attributeFilter:['class']});
+var origClose=window.closeModal;
+window.closeModal=function(){
+ if(!modalBg.classList.contains('open'))return;
+ var a=modal.animate([{transform:'none',opacity:1},{transform:'translateY(26px) scale(.94)',opacity:0}],{duration:240,easing:'ease-in',fill:'forwards'});
+ a.onfinish=function(){a.cancel();origClose();};
+};
+function flyToCart(btn){
+ var target=document.getElementById('openCartFloat');
+ if(!target||getComputedStyle(target).display==='none')target=document.getElementById('openCart');
+ if(!target)return;
+ var r=btn.getBoundingClientRect(),t=target.getBoundingClientRect();
+ var chip=document.createElement('div');chip.className='fly-chip';chip.textContent='🛒 +1';
+ chip.style.left=r.left+'px';chip.style.top=r.top+'px';document.body.appendChild(chip);
+ var dx=(t.left+t.width/2)-(r.left+30),dy=(t.top+t.height/2)-(r.top+16);
+ var anim=chip.animate([
+  {transform:'translate(0,0) scale(1)',opacity:1},
+  {transform:'translate('+(dx*.55)+'px,'+(dy*.55-70)+'px) scale(.85)',opacity:1,offset:.55},
+  {transform:'translate('+dx+'px,'+dy+'px) scale(.25)',opacity:.25}
+ ],{duration:750,easing:'cubic-bezier(.22,1,.36,1)'});
+ anim.onfinish=function(){chip.remove();target.classList.remove('cart-pulse');void target.offsetWidth;target.classList.add('cart-pulse');};
+}
+})();
+</script></body>
 </html>
