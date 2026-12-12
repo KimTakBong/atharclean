@@ -404,8 +404,8 @@ marquee(document.getElementById('quotes'),0.75);
   <label for="bioAlamat">Alamat</label>
   <textarea id="bioAlamat" placeholder="Jalan, nomor rumah, kecamatan, kota" autocomplete="street-address"></textarea>
   <div class="bio-err" id="bioErr">Isi nama dan alamat dulu ya, atau pilih lewati.</div>
-  <button class="bio-go" id="bioGo" type="button">Lanjut ke WhatsApp</button>
-  <button class="bio-skip" id="bioSkip" type="button">Lewati, isi di WhatsApp saja</button>
+  <a class="bio-go" id="bioGo" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;box-sizing:border-box">Lanjut ke WhatsApp</a>
+  <a class="bio-skip" id="bioSkip" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;box-sizing:border-box">Lewati, isi di WhatsApp saja</a>
  </div>
 </div>
 <script>
@@ -414,28 +414,27 @@ marquee(document.getElementById('quotes'),0.75);
      alamat=document.getElementById('bioAlamat'),err=document.getElementById('bioErr'),pending=null;
  try{var saved=JSON.parse(localStorage.getItem('atharclean-biodata')||'{}');
      if(saved.nama)nama.value=saved.nama;if(saved.alamat)alamat.value=saved.alamat;}catch(e){}
- function open(href){pending=href;err.style.display='none';bg.classList.add('open');
+ function open(href){pending=href;err.style.display='none';bg.classList.add('open');sync();
    setTimeout(function(){(nama.value?alamat:nama).focus();},80);}
  function close(){bg.classList.remove('open');pending=null;}
- function go(fill){
-   if(!pending)return;
+ function build(fill){
    var url=new URL(pending),text=url.searchParams.get('text')||'';
-   if(fill){
-     if(!nama.value.trim()||!alamat.value.trim()){err.style.display='block';return;}
-     text=text.replace(/Nama:.*\nAlamat:.*$/,'Nama: '+nama.value.trim()+'\nAlamat: '+alamat.value.trim());
-     try{localStorage.setItem('atharclean-biodata',JSON.stringify({nama:nama.value.trim(),alamat:alamat.value.trim()}));}catch(e){}
-   }
-   url.searchParams.set('text',text);
-   var target=url.toString();close();
-   window.open(target,'_blank','noopener');
+   if(fill)text=text.replace(/Nama:.*\nAlamat:.*$/,'Nama: '+nama.value.trim()+'\nAlamat: '+alamat.value.trim());
+   url.searchParams.set('text',text);return url.toString();
  }
- document.addEventListener('click',function(e){
-   var a=e.target.closest('a[href*="wa.me/6285351242936"]');
-   if(!a||a.getAttribute('aria-disabled')==='true')return;
-   e.preventDefault();open(a.href);
- },true);
- document.getElementById('bioGo').addEventListener('click',function(){go(true);});
- document.getElementById('bioSkip').addEventListener('click',function(){go(false);});
+ function sync(){
+   if(!pending)return;
+   document.getElementById('bioGo').href=build(true);
+   document.getElementById('bioSkip').href=build(false);
+ }
+ nama.addEventListener('input',sync);alamat.addEventListener('input',sync);
+ document.getElementById('bioGo').addEventListener('click',function(e){
+   if(!nama.value.trim()||!alamat.value.trim()){e.preventDefault();err.style.display='block';return;}
+   sync();
+   try{localStorage.setItem('atharclean-biodata',JSON.stringify({nama:nama.value.trim(),alamat:alamat.value.trim()}));}catch(x){}
+   setTimeout(close,60);
+ });
+ document.getElementById('bioSkip').addEventListener('click',function(){sync();setTimeout(close,60);});
  bg.addEventListener('click',function(e){if(e.target===bg)close();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bg.classList.contains('open'))close();});
 })();
