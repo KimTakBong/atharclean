@@ -388,7 +388,7 @@ function marquee(el,speed){
   kids.forEach(function(k){track.appendChild(k.cloneNode(true));});
   kids.forEach(function(k){track.appendChild(k.cloneNode(true));});
   el.appendChild(track);
-  var setW=0,offset=0,factor=1,target=1,vel=0,dragging=false,sx=0,so=0,lx=0,lt=0,moved=false;
+  var setW=0,offset=0,factor=1,target=1,vel=0,dragging=false,sx=0,so=0,lx=0,lt=0,moved=false,downSlide=null,downTime=0,downLink=false;
   function measure(){setW=track.scrollWidth/3;}
   measure();window.addEventListener('resize',measure);
   window.addEventListener('load',measure);
@@ -398,8 +398,10 @@ function marquee(el,speed){
   el.addEventListener('mouseleave',normal);
   el.addEventListener('pointerdown',function(e){
     dragging=true;moved=false;sx=lx=e.clientX;so=offset;vel=0;lt=performance.now();slow();
+    downSlide=e.target.closest?e.target.closest('.slide'):null;
+    downLink=!!(e.target.closest&&e.target.closest('a'));
+    downTime=performance.now();
     el.dataset.moved='';
-    try{el.setPointerCapture(e.pointerId);}catch(err){}
   });
   el.addEventListener('pointermove',function(e){
     if(!dragging)return;
@@ -413,6 +415,12 @@ function marquee(el,speed){
   function release(){
     if(!dragging)return;dragging=false;
     el.dataset.moved=moved?'1':'';
+    if(!moved&&!downLink&&downSlide&&performance.now()-downTime<600){
+      var sl=downSlide;
+      el.querySelectorAll('.slide.active').forEach(function(o){if(o!==sl)o.classList.remove('active');});
+      sl.classList.toggle('active');
+    }
+    downSlide=null;
     setTimeout(normal,1000);
   }
   el.addEventListener('pointerup',release);
@@ -435,10 +443,6 @@ function marquee(el,speed){
 }
 marquee(document.getElementById('carousel'),0.9);
 marquee(document.getElementById('quotes'),0.75);
-document.getElementById('carousel').addEventListener('click',function(e){
-  var sl=e.target.closest('.slide');if(!sl||e.target.closest('a'))return;
-  if(document.getElementById('carousel').dataset.moved)return;
-  document.querySelectorAll('#carousel .slide.active').forEach(function(o){if(o!==sl)o.classList.remove('active');});
   sl.classList.toggle('active');
 });
 </script>
