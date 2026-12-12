@@ -367,7 +367,7 @@ function openModal(gi,mode){
       if(mode==='order'){
         var msg=price?'Hallo Admin Website, saya mau order 1x '+name+' ('+rupiah(price)+'), mohon info jadwalnya.'
                      :'Hallo Admin Website, saya mau tanya layanan '+name+', mohon info harganya.';
-        window.open(WA+encodeURIComponent(msg),'_blank');
+        window.open(WA+encodeURIComponent(msg),'_blank','noopener');closeModal();
       }else{
         if(!cart[name])cart[name]={price:price,qty:0};
         cart[name].qty++;render();closeModal();showToast('Masuk keranjang: '+name);
