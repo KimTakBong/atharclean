@@ -533,17 +533,18 @@ marquee(document.getElementById('quotes'),0.75);
 <div class="design-modal" id="designModal" role="dialog" aria-modal="true" aria-label="Pilih design">
   <div class="design-box">
     <h3>Pilih Design</h3>
-    <p>Tiga alternatif tampilan, fitur sama persis. Tinggal pilih yang paling cocok.</p>
+    <p>Empat alternatif tampilan, fitur sama persis. Tinggal pilih yang paling cocok.</p>
     <a class="design-opt" data-design="1" href="index.html"><span><b>Design 1</b><small>Putih bersih, aksen biru brand</small></span></a>
     <a class="design-opt" data-design="2" href="index-2.html"><span><b>Design 2</b><small>Editorial putih-biru, bento + ticker</small></span></a>
     <a class="design-opt" data-design="3" href="index-3.html"><span><b>Design 3</b><small>Glass modern, gradasi biru, hero tengah</small></span></a>
+    <a class="design-opt" data-design="4" href="index-4.html"><span><b>Design 4</b><small>Swiss grid tegas, angka raksasa, mono</small></span></a>
     <button class="design-close" id="designClose" type="button">Tutup</button>
   </div>
 </div>
 <script>
 (function(){
   var modal=document.getElementById('designModal');
-  var m=location.pathname.match(/-(2|3)\.html/);var current=m?m[1]:'1';
+  var m=location.pathname.match(/-(2|3|4)\.html/);var current=m?m[1]:'1';
   modal.querySelectorAll('.design-opt').forEach(function(o){
     if(o.dataset.design===current){o.classList.add('active');o.insertAdjacentHTML('beforeend','<span class="badge">Sedang dibuka</span>');}
   });
