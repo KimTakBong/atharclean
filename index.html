@@ -409,6 +409,7 @@ function marquee(el,speed){
     if(!moved&&!downLink&&downSlide&&performance.now()-downTime<600){
       var sl=downSlide;
       el.querySelectorAll('.slide.active').forEach(function(o){if(o!==sl)o.classList.remove('active');});
+      sl.classList.toggle('active');
     }
     downSlide=null;
     setTimeout(normal,1000);
