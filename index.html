@@ -167,7 +167,7 @@ body{overflow-x:hidden}
 .mtrack{display:flex;gap:16px;width:max-content;will-change:transform}
 .quotes .mtrack{gap:20px}
 .hero,.sop,.testi{background-size:cover}
-@media(max-width:860px){.hero,.sop,.testi{background-attachment:scroll!important;background-size:auto 125%}}
+@media(max-width:860px){.hero,.sop,.testi{background-attachment:scroll!important;background-size:cover}}
 </style>
 </head>
 <body>
@@ -462,6 +462,7 @@ document.getElementById('carousel').addEventListener('click',function(e){
   var ticking=false;
   function update(){
     ticking=false;
+    if(window.innerWidth<=860){secs.forEach(function(sec){sec.style.backgroundPosition='';});return;}
     var vh=window.innerHeight;
     secs.forEach(function(sec){
       var r=sec.getBoundingClientRect();
