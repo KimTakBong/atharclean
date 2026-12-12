@@ -131,3 +131,4 @@ Contoh urutan section Design 1 (alternatif lain bebas beda):
 - Ide konten lain yang bisa dipakai design berikutnya: before/after slider, kalkulator harga cepat, cek area by kecamatan, timeline "hari H kedatangan teknisi", garansi poster, FAQ bergaya tanya-jawab koran.
 - Konten Design 5 (Mitos vs Fakta, kuis Seberapa Kotor Kasurmu, Album Lapangan, Kata Tetangga, CTA Jangan Tunggu Gatal Dulu) diterapkan juga ke Design 1-4 (2026-12-12), gaya kartu menyesuaikan tiap design.
 - Template WhatsApp multi-line (2026-12-12): default/order/tanya/checkout pakai enter (baris kosong antar bagian, bullet • per item, total baris sendiri), bukan satu baris.
+- Semi-form biodata di paling bawah template WA (2026-12-12): baris "Nama: " dan "Alamat: " kosong untuk diisi customer, ditaruh terakhir biar dekat scroll.
