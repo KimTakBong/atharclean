@@ -57,8 +57,8 @@ main{padding:26px 0 70px}
 .opt-head b{color:var(--blue-dark);font-family:Poppins;font-size:.98rem}
 .opt-btns{display:flex;gap:8px;margin-top:8px}
 .order,.add{flex:1;text-align:center;font-family:Poppins;font-weight:600;font-size:.83rem;padding:9px 6px;border-radius:999px;cursor:pointer;transition:background .2s;border:0}
-.order{background:var(--green);color:#fff}
-.order:hover{background:#1da851}
+.order{background:#fff;color:#146c2e;border:2px solid #146c2e}
+.order:hover{background:#e7f6ec}
 .add{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 .add:hover{background:var(--blue-soft)}
 .notes{margin-top:36px;color:var(--muted);font-size:.92rem;display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
@@ -68,6 +68,12 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--blue)}
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:9px;background:var(--green);color:#fff;text-decoration:none;font-family:Poppins;font-weight:600;font-size:.92rem;padding:13px 20px 13px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
 .wa-float svg{width:26px;height:26px;fill:#fff}
+.cart-float{display:none}
+@media(max-width:860px){
+ .nav nav .cart-btn{display:none}
+ .cart-float{position:fixed;left:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border:0;cursor:pointer;font-family:Poppins;font-weight:600;font-size:.92rem;padding:14px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+ .cart-float .count{background:var(--orange);border-radius:999px;padding:1px 8px;font-size:.8rem}
+}
 .drawer-bg{position:fixed;inset:0;background:rgba(10,25,45,.45);z-index:50;display:none}
 .drawer-bg.open{display:block}
 .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:#fff;z-index:51;transform:translateX(105%);transition:transform .28s;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.18)}
@@ -276,6 +282,7 @@ footer a{color:var(--blue)}
 <span><a href="index.html">Beranda</a> · <a href="https://www.instagram.com/atharclean.id/" target="_blank" rel="noopener">@atharclean.id</a></span>
 </div></footer>
 <a class="wa-float" href="https://wa.me/6285351242936?text=Hallo%20Admin%20Website%20saya%20mau%20informasi%20pricelist" target="_blank" rel="noopener" aria-label="Chat WhatsApp AtharClean"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.5L4 29l7.8-2c1.3.7 2.7 1 4.2 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.1C7.5 10.4 11.3 6.6 16 6.6s8.5 3.8 8.5 8.5-3.8 9.6-8.5 9.6zm4.7-7.1c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.8 7.8 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg><span>Chat Admin</span></a>
+<button class="cart-float" id="openCartFloat" type="button">Keranjang<span class="count" id="cartCountFloat">0</span></button>
 <div class="drawer-bg" id="drawerBg"></div>
 <aside class="drawer" id="drawer" aria-label="Keranjang belanja">
 <div class="drawer-head"><h2>Keranjang</h2><button id="closeCart" type="button" aria-label="Tutup keranjang">×</button></div>
@@ -298,6 +305,7 @@ var drawer=document.getElementById('drawer'),bg=document.getElementById('drawerB
 function openCart(){drawer.classList.add('open');bg.classList.add('open');}
 function closeCart(){drawer.classList.remove('open');bg.classList.remove('open');}
 document.getElementById('openCart').addEventListener('click',openCart);
+document.getElementById('openCartFloat').addEventListener('click',openCart);
 document.getElementById('closeCart').addEventListener('click',closeCart);
 bg.addEventListener('click',closeCart);
 function render(){
@@ -311,7 +319,7 @@ function render(){
     d.querySelectorAll('.qty button').forEach(function(b){b.addEventListener('click',function(){it.qty+=+b.dataset.a;if(it.qty<1)delete cart[name];render();});});
     box.appendChild(d);
   });
-  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartCount').textContent=count;document.getElementById('cartCountFloat').textContent=count;
   document.getElementById('cartTotal').textContent=rupiah(total);
   var co=document.getElementById('checkout');
   if(names.length){
