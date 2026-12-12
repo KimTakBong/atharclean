@@ -695,6 +695,12 @@ marquee(document.getElementById('quotes'),0.75);
    setTimeout(close,60);
  });
  document.getElementById('bioSkip').addEventListener('click',function(){sync();setTimeout(close,60);});
+ document.addEventListener('click',function(e){
+   var a=e.target.closest('a[href*="wa.me/6285351242936"]');
+   if(a&&(a.id==='bioGo'||a.id==='bioSkip'))return;
+   if(!a||a.getAttribute('aria-disabled')==='true')return;
+   e.preventDefault();open(a.href);
+ },true);
  bg.addEventListener('click',function(e){if(e.target===bg)close();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bg.classList.contains('open'))close();});
 })();
