@@ -121,3 +121,4 @@ Contoh urutan section Design 1 (alternatif lain bebas beda):
 - Klik menu navbar yang lompat ke section harus smooth scroll (html scroll-behavior:smooth + scroll-margin-top setinggi header), tidak snap; hormati prefers-reduced-motion.
 - Modal varian dibuka dengan animasi shared element (FLIP dari card yang diklik, ±420ms), ditutup dengan exit animation (turun + mengecil + fade ±240ms). Pilih varian + Keranjang: chip item terbang melengkung ke tombol keranjang (floating mobile / navbar desktop) lalu tombol keranjang pulse.
 - Klik varian di modal Order langsung buka tab baru WhatsApp (wa.me) dengan template item + harga terpilih, dan modal otomatis tertutup dengan exit animation.
+- Tombol varian Order adalah link asli <a target="_blank" href="wa.me/...">, bukan window.open, supaya tidak ke-block popup blocker / preview iframe.
