@@ -123,3 +123,4 @@ Contoh urutan section Design 1 (alternatif lain bebas beda):
 - Klik varian di modal Order langsung buka tab baru WhatsApp (wa.me) dengan template item + harga terpilih, dan modal otomatis tertutup dengan exit animation.
 - Tombol varian Order adalah link asli <a target="_blank" href="wa.me/...">, bukan window.open, supaya tidak ke-block popup blocker / preview iframe.
 - Design 3 = index-3.html + layanan-3.html: glass modern gradasi biru, nav pill melayang, hero tengah tipografi besar, kartu layanan 2 kolom ikon, timeline vertikal proses, CTA gradasi. Tetap putih-biru seragam dan semua fitur rules.
+- Design 4 = index-4.html + layanan-4.html: Swiss grid tegas sudut siku, Space Grotesk + IBM Plex Mono, hero split garis, strip statistik, layanan daftar baris bernomor, band biru proses angka raksasa, CTA kotak split. Tetap putih-biru dan semua fitur rules.
