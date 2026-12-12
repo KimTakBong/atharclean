@@ -110,3 +110,4 @@ Urutan section:
 - Klik membuka modal "Pilih Design": daftar Design 1, Design 2, dst dengan deskripsi singkat bahasa desainnya, design yang sedang dibuka ditandai badge "Sedang dibuka".
 - Modal bisa ditutup lewat tombol Tutup, klik area luar, atau tombol Escape. Animasi modal halus (pop + fade).
 - Switcher dipasang di semua versi design supaya bisa pindah bolak-balik. Design pertama (utama) selalu disebut Design 1.
+- Floating button switcher bisa di-drag n drop ke mana saja di halaman (mouse + jari), supaya kalau menutupi konten tinggal digeser. Drag tidak memicu klik/modal, klik singkat tetap membuka modal. Posisi terakhir disimpan di localStorage dan dipakai lagi saat halaman dibuka / pindah design.
