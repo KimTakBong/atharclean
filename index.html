@@ -156,8 +156,13 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdro
 .ig-embed blockquote,.ig-embed iframe{border:0!important;box-shadow:none!important;border-radius:18px!important}
 .layanan-float{display:none}
 @media(max-width:860px){
- .layanan-float{position:fixed;left:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-family:Poppins;font-weight:600;font-size:.92rem;padding:14px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25);white-space:nowrap}
+ .layanan-float{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s;position:fixed;left:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-family:Poppins;font-weight:600;font-size:.92rem;padding:14px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25);white-space:nowrap}
 }
+@media(min-width:861px){
+ .carousel,.quotes{width:100vw;margin-left:calc(50% - 50vw);padding-left:24px;padding-right:24px}
+}
+body{overflow-x:hidden}
+.layanan-float.show{opacity:1;transform:none;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -415,30 +420,49 @@ function endless(el){
 endless(document.getElementById('carousel'));
 endless(document.getElementById('quotes'));
 function autoScroll(el,speed){
-  if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var paused=false,resumeT;
-  function pause(){paused=true;clearTimeout(resumeT);}
-  function resume(delay){clearTimeout(resumeT);resumeT=setTimeout(function(){paused=false;},delay||0);}
-  el.addEventListener('pointerdown',pause);
-  window.addEventListener('pointerup',function(){resume(2500);});
-  el.addEventListener('mouseenter',pause);
-  el.addEventListener('mouseleave',function(){resume(600);});
-  el.addEventListener('touchstart',pause,{passive:true});
-  el.addEventListener('touchend',function(){resume(2500);},{passive:true});
-  el.addEventListener('wheel',function(){pause();resume(2500);},{passive:true});
-  (function tick(){
-    if(!paused&&!document.hidden)el.scrollLeft+=speed;
+  if(!el)return;
+  var factor=1,target=1,pos=el.scrollLeft,last=performance.now(),touching=false;
+  function slow(){target=0.22;}
+  function normal(){target=1;}
+  el.addEventListener('mouseenter',slow);
+  el.addEventListener('mouseleave',normal);
+  el.addEventListener('touchstart',function(){touching=true;slow();},{passive:true});
+  el.addEventListener('touchend',function(){touching=false;setTimeout(normal,1200);},{passive:true});
+  el.addEventListener('pointerdown',slow);
+  window.addEventListener('pointerup',function(){setTimeout(normal,1200);});
+  (function tick(now){
+    var dt=Math.min(50,now-last);last=now;
+    factor+=(target-factor)*0.06;
+    if(!touching&&!document.hidden){
+      if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft;
+      pos+=speed*factor*dt/16.7;
+      el.scrollLeft=pos;
+      pos=el.scrollLeft;
+    }else pos=el.scrollLeft;
     requestAnimationFrame(tick);
-  })();
+  })(performance.now());
 }
-autoScroll(document.getElementById('carousel'),0.55);
-autoScroll(document.getElementById('quotes'),0.45);
+autoScroll(document.getElementById('carousel'),0.9);
+autoScroll(document.getElementById('quotes'),0.75);
 document.getElementById('carousel').addEventListener('click',function(e){
   var sl=e.target.closest('.slide');if(!sl||e.target.closest('a'))return;
   if(document.getElementById('carousel').dataset.moved)return;
   document.querySelectorAll('#carousel .slide.active').forEach(function(o){if(o!==sl)o.classList.remove('active');});
   sl.classList.toggle('active');
 });
+</script>
+<script>
+(function(){
+  var btn=document.querySelector('.layanan-float'),sec=document.getElementById('layanan');
+  if(!btn||!sec)return;
+  function check(){
+    var r=sec.getBoundingClientRect();
+    btn.classList.toggle('show',r.top<window.innerHeight*0.6);
+  }
+  window.addEventListener('scroll',check,{passive:true});
+  window.addEventListener('resize',check);
+  check();
+})();
 </script>
 </body>
 </html>
