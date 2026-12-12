@@ -528,5 +528,68 @@ function flyToCart(btn){
 })();
 </script>
 
+
+<style>
+.bio-bg{position:fixed;inset:0;background:rgba(10,31,61,.55);backdrop-filter:blur(3px);z-index:2000;display:none;place-items:end center}
+.bio-bg.open{display:grid}
+@media(min-width:640px){.bio-bg{place-items:center;padding:20px}}
+.bio-card{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:28px;box-shadow:0 30px 70px rgba(10,31,61,.35);animation:bioUp .38s cubic-bezier(.22,1,.36,1);font-family:inherit}
+@media(min-width:640px){.bio-card{border-radius:24px}}
+@keyframes bioUp{from{transform:translateY(46px);opacity:0}}
+.bio-card h3{margin:0 0 6px;color:#0d3f7d;font-size:23px}
+.bio-card p{margin:0 0 20px;color:#3d5875;line-height:1.6;font-size:15px}
+.bio-card label{display:block;font-weight:700;color:#0d3f7d;margin:16px 0 8px;font-size:14px}
+.bio-card input,.bio-card textarea{width:100%;box-sizing:border-box;border:2px solid #dbeafe;border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;color:#123;background:#f4f9ff;outline:none}
+.bio-card input:focus,.bio-card textarea:focus{border-color:#1565c0;background:#fff}
+.bio-card textarea{min-height:84px;resize:vertical}
+.bio-go{display:block;width:100%;margin-top:22px;background:#25d366;color:#fff;border:0;border-radius:999px;padding:16px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.bio-skip{display:block;width:100%;margin-top:10px;background:none;border:0;color:#3d5875;font:inherit;font-weight:700;padding:10px;cursor:pointer}
+.bio-err{display:none;color:#c62828;font-size:14px;margin-top:12px;font-weight:700}
+</style>
+<div class="bio-bg" id="bioBg" role="dialog" aria-modal="true" aria-labelledby="bioTitle">
+ <div class="bio-card">
+  <h3 id="bioTitle">Satu langkah lagi</h3>
+  <p>Isi nama dan alamatmu, nanti otomatis terisi di chat WhatsApp. Admin jadi bisa langsung cek jadwal ke lokasimu.</p>
+  <label for="bioNama">Nama</label>
+  <input id="bioNama" type="text" placeholder="Nama kamu" autocomplete="name">
+  <label for="bioAlamat">Alamat</label>
+  <textarea id="bioAlamat" placeholder="Jalan, nomor rumah, kecamatan, kota" autocomplete="street-address"></textarea>
+  <div class="bio-err" id="bioErr">Isi nama dan alamat dulu ya, atau pilih lewati.</div>
+  <button class="bio-go" id="bioGo" type="button">Lanjut ke WhatsApp</button>
+  <button class="bio-skip" id="bioSkip" type="button">Lewati, isi di WhatsApp saja</button>
+ </div>
+</div>
+<script>
+(function(){
+ var bg=document.getElementById('bioBg'),nama=document.getElementById('bioNama'),
+     alamat=document.getElementById('bioAlamat'),err=document.getElementById('bioErr'),pending=null;
+ try{var saved=JSON.parse(localStorage.getItem('atharclean-biodata')||'{}');
+     if(saved.nama)nama.value=saved.nama;if(saved.alamat)alamat.value=saved.alamat;}catch(e){}
+ function open(href){pending=href;err.style.display='none';bg.classList.add('open');
+   setTimeout(function(){(nama.value?alamat:nama).focus();},80);}
+ function close(){bg.classList.remove('open');pending=null;}
+ function go(fill){
+   if(!pending)return;
+   var url=new URL(pending),text=url.searchParams.get('text')||'';
+   if(fill){
+     if(!nama.value.trim()||!alamat.value.trim()){err.style.display='block';return;}
+     text=text.replace(/Nama:.*\nAlamat:.*$/,'Nama: '+nama.value.trim()+'\nAlamat: '+alamat.value.trim());
+     try{localStorage.setItem('atharclean-biodata',JSON.stringify({nama:nama.value.trim(),alamat:alamat.value.trim()}));}catch(e){}
+   }
+   url.searchParams.set('text',text);
+   var target=url.toString();close();
+   window.open(target,'_blank','noopener');
+ }
+ document.addEventListener('click',function(e){
+   var a=e.target.closest('a[href*="wa.me/6285351242936"]');
+   if(!a||a.getAttribute('aria-disabled')==='true')return;
+   e.preventDefault();open(a.href);
+ },true);
+ document.getElementById('bioGo').addEventListener('click',function(){go(true);});
+ document.getElementById('bioSkip').addEventListener('click',function(){go(false);});
+ bg.addEventListener('click',function(e){if(e.target===bg)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bg.classList.contains('open'))close();});
+})();
+</script>
 </body>
 </html>
