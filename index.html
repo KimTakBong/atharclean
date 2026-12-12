@@ -506,5 +506,43 @@ marquee(document.getElementById('quotes'),0.75);
   update();
 })();
 </script>
+<style>
+.design-switch{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1200;background:#111827;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 18px;font-family:Poppins,sans-serif;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.design-modal{position:fixed;inset:0;z-index:1300;background:rgba(7,20,38,.62);display:none;place-items:center;padding:20px}
+.design-modal.open{display:grid}
+.design-box{background:#fff;color:#111827;border-radius:22px;max-width:420px;width:100%;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:designPop .28s cubic-bezier(.22,1,.36,1)}
+@keyframes designPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.design-box h3{margin:0 0 6px;font-family:Poppins,sans-serif;color:#111827!important}
+.design-box p{margin:0 0 18px;color:#5b6b82;font-size:14px}
+.design-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #e3ebf5;background:#f7fafd;border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;text-decoration:none;color:#111827;font-family:Poppins,sans-serif}
+.design-opt b{display:block;font-size:16px}
+.design-opt small{color:#5b6b82;font-family:'Open Sans',sans-serif}
+.design-opt.active{border-color:#1565c0;background:#eaf3fd}
+.design-opt .badge{background:#1565c0;color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.design-close{width:100%;border:0;background:none;color:#5b6b82;padding:8px;cursor:pointer;font-weight:700}
+</style>
+<button class="design-switch" id="designSwitch" type="button">🎨 Ganti Design</button>
+<div class="design-modal" id="designModal" role="dialog" aria-modal="true" aria-label="Pilih design">
+  <div class="design-box">
+    <h3>Pilih Design</h3>
+    <p>Dua alternatif tampilan, fitur sama persis. Tinggal pilih yang paling cocok.</p>
+    <a class="design-opt" data-design="1" href="index.html"><span><b>Design 1</b><small>Putih bersih, aksen biru brand</small></span></a>
+    <a class="design-opt" data-design="2" href="index-alt.html"><span><b>Design 2</b><small>Dark premium editorial, aksen emas</small></span></a>
+    <button class="design-close" id="designClose" type="button">Tutup</button>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('designModal');
+  var current=location.pathname.indexOf('index-alt')>-1?'2':'1';
+  modal.querySelectorAll('.design-opt').forEach(function(o){
+    if(o.dataset.design===current){o.classList.add('active');o.insertAdjacentHTML('beforeend','<span class="badge">Sedang dibuka</span>');}
+  });
+  document.getElementById('designSwitch').addEventListener('click',function(){modal.classList.add('open');});
+  document.getElementById('designClose').addEventListener('click',function(){modal.classList.remove('open');});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('open');});
+})();
+</script>
 </body>
 </html>
