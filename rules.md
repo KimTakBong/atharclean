@@ -1,0 +1,100 @@
+# Rules Landing Page — Gaya Alfan
+
+Base knowledge untuk semua agent Alfan. Setiap kali Alfan minta dibuatkan homepage / landing page bisnis jasa seperti AtharClean, ikuti semua aturan di file ini tanpa perlu ditanya ulang. Contoh referensi yang sudah jadi: AtharClean (repo KimTakBong/atharclean, index.html + layanan.html).
+
+Terakhir diperbarui: 2026-12-12.
+
+## 1. Prinsip umum
+
+- Bahasa copy: Bahasa Indonesia natural, bukan kaku ala Google Translate.
+- Desain bersih, dominan putih, satu warna aksen utama dari brand bisnisnya (ambil dari logo/foto aslinya, mis. AtharClean biru seragam #1565c0, dark #0d3f7d, soft #eaf3fd). Warna kedua hanya aksen kecil (mis. oranye #f57c00), jangan ramai.
+- Font: Poppins untuk heading/tombol, Open Sans untuk body.
+- Jangan desain generik AI-slop. Pakai aset asli bisnisnya: logo asli, foto asli, thumbnail postingan Instagram asli, review asli.
+- Logo TIDAK BOLEH digambar ulang/redraw. Pakai file asli. Kalau upscale AI mengubah detail logo, wajib flag ke Alfan secara eksplisit sebelum dipakai.
+- Hero background: gambar asli bisnis, dibersihkan dari tulisan/logo bawaan gambar (edit AI boleh untuk menghapus teks), teks hero ditaruh di sisi yang tidak menutupi subjek foto. Overlay putih tipis ±20% supaya teks kebaca tapi gambar tetap dominan terlihat (80%).
+- Favicon dari huruf/simbol logo asli.
+- Mobile-first dalam arti semua fitur wajib jalan mulus di mobile, bukan cuma desktop yang diperkecil. Breakpoint mobile ≤860px.
+- Setiap perubahan: verifikasi di output akhir (grep file hasil build / tes browser), jangan klaim beres dari niat kode. Alfan menangkap perubahan yang tidak ter-apply.
+- Source code selalu dipush ke GitHub supaya Alfan yang pegang, jangan agent satu-satunya holder.
+
+## 2. Struktur halaman utama (index)
+
+Urutan section:
+1. Header sticky: logo asli kiri, navbar, tombol CTA utama kanan.
+2. Hero: background foto asli + overlay 20%, headline, subheadline, tombol "Lihat Layanan & Harga" (ke halaman layanan) + CTA WhatsApp.
+3. Stats band: angka kepercayaan bisnis (mis. 20.000 rpm / 20 cm / 5+ tahun / 0 minimal order).
+4. Layanan Kami: card per layanan utama (4 card).
+5. SOP / Cara Kerja: background parallax + overlay 50%.
+6. Galeri: carousel thumbnail Instagram asli.
+7. Testimoni: carousel review Google asli bintang 5, background parallax + overlay putih 50%, box review solid putih + shadow (tidak transparan).
+8. Instagram: embed resmi postingan akun bisnis, border/shadow embed dihilangkan.
+9. CTA penutup.
+10. Footer: copyright, area layanan, link situs + Instagram.
+11. Floating buttons (lihat bagian 5).
+
+## 3. Navbar
+
+- Desktop: Beranda / Layanan & Harga / Galeri / Instagram / tombol CTA "Pesan Sekarang" (teks putih di atas tombol aksen).
+- Halaman index TIDAK ada tombol Keranjang. Halaman layanan TIDAK ada tombol "Pesan Sekarang", yang ada Keranjang. Jangan diseragamkan.
+- Mobile: logo + hamburger. Klik hamburger, menu turun ke bawah, CTA utama ada di dalam menu. Hamburger wajib jalan di semua halaman.
+
+## 4. Parallax
+
+- Desktop: parallax di hero, SOP, testimoni. Gambar diam, konten yang jalan.
+- Mobile: TIDAK parallax. Background nempel section seperti biasa, ukuran cover normal. Parallax mobile menurut Alfan jelek, jangan diaktifkan lagi.
+- Overlay SOP 50%, overlay testimoni putih 50%.
+
+## 5. Floating buttons
+
+- Floating WhatsApp: pill hijau kanan bawah, ikon WA + label "Chat Admin", selalu tampil di semua halaman.
+- Link WA wajib format `https://wa.me/<nomor>?text=...`. JANGAN pakai web.whatsapp.com, di mobile tidak membuka aplikasi WA.
+- Teks WA default: "Hallo Admin Website saya mau informasi pricelist".
+- Floating "Layanan & Harga" (mobile, halaman index saja): pill biru kiri bawah, sejajar floating WA. Desktop tidak muncul.
+  - Muncul hanya setelah scroll mencapai section "Layanan Kami", bukan dari awal halaman.
+  - Animasinya morph: tombol hero "Lihat Layanan & Harga" seakan terbang turun dan menyusut jadi floating button. Bukan muncul tiba-tiba dari bawah.
+  - Animasi halus: transform + scale (bukan animasi top/left), durasi ±0,9 detik, easing cubic-bezier(.22,1,.36,1).
+  - Scroll balik ke atas: floating button terbang balik dan menyatu persis ke posisi + ukuran tombol hero, bukan hilang ke atas layar. Tombol hero asli disembunyikan selama floating tampil, muncul lagi tepat di akhir animasi balik.
+  - Teks floating: "Layanan & Harga" (tanpa "Lihat").
+- Floating Keranjang (mobile, halaman layanan): pill kiri bawah dengan badge jumlah, menggantikan tombol keranjang navbar yang disembunyikan di mobile. Mirror posisi floating WA.
+
+## 6. Carousel (galeri + testimoni)
+
+- Mesin transform-based marquee, BUKAN scrollLeft bawaan browser (bentrok sama scroll sentuh HP, bug terus).
+- Endless dua arah: item diduplikasi 3x, offset modulo lebar satu set, tidak ada ujung.
+- Auto-scroll pelan selalu jalan (galeri ±0,9, testimoni ±0,75 px/frame), supaya user ngeh itemnya banyak.
+- Hover / sentuh / drag: auto-scroll melambat ke ±45%, TIDAK berhenti total.
+- Drag mouse + jari fluid dengan momentum/glide setelah dilepas. Horizontal wheel/trackpad didukung.
+- Desktop full-bleed edge-to-edge selebar layar, heading section tetap di container.
+- Galeri: thumbnail asli postingan Instagram (ambil og:image tiap postingan), tanpa label/chip, tanpa border, radius ±26px, murni thumbnail.
+- Klik/tap thumbnail: muncul overlay biru animasi dengan tombol "Lihat Detail" yang link ke postingan Instagram spesifik itu, BUKAN homepage profil. Klik tidak langsung buka tab baru.
+- Tap harus andal: deteksi tap saat pointer dilepas, tap singkat tanpa geser = overlay, geser = drag. Hati-hati tiga jebakan yang pernah kejadian: (1) setPointerCapture menelan event klik, (2) handler klik lama dobel men-toggle overlay nyala-mati, (3) pengecekan "klik link" yang ikut memblokir klik gambar. Verifikasi klik galeri di browser sungguhan sebelum bilang beres.
+- Testimoni: review Google asli bintang 5, box solid putih + shadow. Kalau mau live review: Google Places API butuh billing + kartu, SKU Enterprise+Atmosphere 1.000 call gratis/bulan lalu $25/1.000, maks 5 review, wajib quota cap + restrict domain + caching. Default pakai review statis asli.
+
+## 7. Halaman layanan & harga (layanan.html)
+
+- Data harga dari pricelist resmi bisnis, ditranskrip persis. Jangan mengarang harga. Item tanpa harga di pricelist tampil "Via WA".
+- Card ala online shop, dikelompokkan per item: satu grid rapat kontinu, TIDAK ada section per kategori yang bikin blank space. Kategori jadi label kecil di card.
+- Ada pencarian layanan (filter).
+- Card: gambar contoh per item, badge kanan atas = jumlah varian ("5 varian"), judul, baris harga per tipe layanan.
+- Format harga range persis: `Rp. 10-20 rb` (contoh Matras Hydrovacuum Rp. 90-190 rb). Harga tunggal tampil penuh (Rp40.000).
+- SEMUA teks card satu baris, tidak boleh wrap: nowrap + ellipsis. Tinggi card seragam, tombol sejajar. Judul panjang terpotong …, nama lengkap tampil di modal.
+- Tombol per card: "Order" (putih, border + teks hijau tua #146c2e) dan "+ Keranjang" (putih, border + teks biru). Bukan tombol filled.
+- Klik Order / +Keranjang membuka modal pilih varian ukuran (bottom sheet di mobile): baris varian dengan tombol harga per tipe layanan.
+  - Mode Order: langsung ke wa.me tab baru.
+  - Mode Keranjang: masuk keranjang + toast.
+- Keranjang: drawer kanan, qty +/-, total, simpan di localStorage, checkout via WA.
+- Template pesan WA satu baris, tidak wrap:
+  - Order: "Hallo Admin Website, saya mau order 1x Hydrovacuum — Matras Super King (200x200) (Incl 2 bantal/2 guling) (Rp190.000), mohon info jadwalnya."
+  - Checkout keranjang: "Hallo Admin Website, saya mau order: 1x... (Rp...); 2x... (Rp...). Total Rp..., mohon info jadwalnya."
+- Catatan kaki pricelist ikut ditampilkan (syarat/ketentuan harga dari pricelist asli).
+- Tidak ada pembayaran online, tidak ada form booking. Checkout cukup WhatsApp, kecuali Alfan minta lain.
+
+## 8. Teknis
+
+- Sample cukup HTML statis (index.html + layanan.html), gambar boleh tertanam data URI kalau jalur push tidak bisa binary, tapi sadari berat halaman; untuk hosting beneran pakai file gambar terpisah.
+- Body overflow-x hidden, tidak boleh ada scroll horizontal bocor.
+- Animasi pakai transform/opacity, bukan top/left/width/height, supaya halus.
+- Coding: perubahan terkecil yang lengkap, reuse yang ada, jangan tambah dependency untuk beberapa baris, jangan potong validasi/keamanan/aksesibilitas.
+- UI: aksesibilitas dulu, lalu touch/interaction, performa, gaya, layout, tipografi/warna, animasi, form, navigasi, chart.
+- Setelah build: grep output untuk memastikan rule yang diminta benar-benar ada, dan tes interaksi kunci (klik galeri, hamburger, floating button, modal, keranjang) di browser sebelum lapor beres.
+- Lapor ke Alfan: singkat, Bahasa Indonesia informal gw/lo, sebut commit, lampirkan file hasil, sebut yang di-skip dan risikonya. Jangan panjang lebar.
