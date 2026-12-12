@@ -527,14 +527,14 @@ marquee(document.getElementById('quotes'),0.75);
     <h3>Pilih Design</h3>
     <p>Dua alternatif tampilan, fitur sama persis. Tinggal pilih yang paling cocok.</p>
     <a class="design-opt" data-design="1" href="index.html"><span><b>Design 1</b><small>Putih bersih, aksen biru brand</small></span></a>
-    <a class="design-opt" data-design="2" href="index-alt.html"><span><b>Design 2</b><small>Dark premium editorial, aksen emas</small></span></a>
+    <a class="design-opt" data-design="2" href="index-2.html"><span><b>Design 2</b><small>Dark premium editorial, aksen emas</small></span></a>
     <button class="design-close" id="designClose" type="button">Tutup</button>
   </div>
 </div>
 <script>
 (function(){
   var modal=document.getElementById('designModal');
-  var current=location.pathname.indexOf('index-alt')>-1?'2':'1';
+  var current=location.pathname.indexOf('index-2')>-1?'2':'1';
   modal.querySelectorAll('.design-opt').forEach(function(o){
     if(o.dataset.design===current){o.classList.add('active');o.insertAdjacentHTML('beforeend','<span class="badge">Sedang dibuka</span>');}
   });
