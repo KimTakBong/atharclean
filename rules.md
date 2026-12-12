@@ -118,3 +118,4 @@ Contoh urutan section Design 1 (alternatif lain bebas beda):
 - Transisi antar halaman harus halus, tidak snap: pakai View Transitions API cross-document (@view-transition navigation:auto, fade + geser halus ±0,3 detik) di semua halaman, dengan animasi masuk body sebagai fallback browser lama.
 - Menu navbar halaman index wajib ada "Layanan & Harga" yang link ke halaman layanan design itu.
 - Tombol floating Ganti Design adalah shared element antar halaman: view-transition-name:design-switch, jadi tombolnya meluncur halus ke posisi di halaman tujuan saat pindah design/halaman, bukan fade bareng root.
+- Klik menu navbar yang lompat ke section harus smooth scroll (html scroll-behavior:smooth + scroll-margin-top setinggi header), tidak snap; hormati prefers-reduced-motion.
