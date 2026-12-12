@@ -169,7 +169,14 @@ body{overflow-x:hidden}
 .hero,.sop,.testi{background-size:cover}
 @media(max-width:860px){.hero,.sop,.testi{background-attachment:scroll!important;background-size:cover}}
 </style>
-</head>
+<style id="page-transition">
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .28s ease both}
+::view-transition-new(root){animation:vtIn .34s ease both}
+@keyframes vtOut{to{opacity:0;transform:translateY(8px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(12px)}}
+body{animation:vtIn .34s ease both}
+</style></head>
 <body>
 
 <header><div class="wrap nav">

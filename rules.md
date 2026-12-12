@@ -115,3 +115,5 @@ Contoh urutan section Design 1 (alternatif lain bebas beda):
 - Layout dan susunan konten TIDAK dikunci rules: tiap alternatif design wajib beda bahasa desain DAN beda layout/susunan konten (bukan cuma ganti warna), supaya owner punya pilihan nyata. Yang wajib sama hanya fitur dan perilaku (floating, carousel, modal, WA, dll). Isi copy boleh dibedakan antar design.
 - Tema warna selalu putih + biru brand/seragam bisnisnya di semua alternatif design. Jangan ganti hue tema (mis. hijau) walau layoutnya beda; yang dibedakan layout, tipografi, bentuk, dan susunan konten.
 - Tiap design punya halaman layanannya sendiri: Design 1 = layanan.html, Design 2 = layanan-2.html, dst. Link layanan di index tiap design menunjuk ke layanan design itu, dan switcher Ganti Design juga dipasang di halaman layanan (pindah ke layanan design lain).
+- Transisi antar halaman harus halus, tidak snap: pakai View Transitions API cross-document (@view-transition navigation:auto, fade + geser halus ±0,3 detik) di semua halaman, dengan animasi masuk body sebagai fallback browser lama.
+- Menu navbar halaman index wajib ada "Layanan & Harga" yang link ke halaman layanan design itu.

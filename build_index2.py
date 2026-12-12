@@ -82,7 +82,7 @@ section{{padding:72px 0;scroll-margin-top:84px}} .sec-head{{max-width:640px;marg
 </style></head><body>
 <header><div class="nav"><img class="logo" src="{logo}" alt="AtharClean">
 <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
-<nav id="mainNav"><a href="#layanan">Layanan</a><a href="#cara">Cara Kerja</a><a href="#galeri">Galeri</a><a href="#testimoni">Testimoni</a><a class="cta-nav" href="{wa}" target="_blank" rel="noopener">Pesan Sekarang</a></nav></div></header>
+<nav id="mainNav"><a href="layanan-2.html">Layanan &amp; Harga</a><a href="#cara">Cara Kerja</a><a href="#galeri">Galeri</a><a href="#testimoni">Testimoni</a><a class="cta-nav" href="{wa}" target="_blank" rel="noopener">Pesan Sekarang</a></nav></div></header>
 
 <div class="hero"><div class="wrap hero-grid">
 <div><span class="kicker">✦ Jakarta · Depok · Tangerang · Bekasi</span>

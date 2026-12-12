@@ -120,6 +120,13 @@ button.order,.order{background:#1565c0!important;color:#fff!important;border:2px
 button.add,.add{background:#fff!important;color:#1565c0!important;border:2px solid #0d2b4d!important;border-radius:999px!important;box-shadow:3px 3px 0 #0d2b4d;font-weight:800}
 .modal{border:2px solid #0d2b4d!important;border-radius:24px!important;box-shadow:8px 8px 0 #0d2b4d!important}
 .wa-float{border:2px solid #0d2b4d!important;box-shadow:4px 4px 0 #0d2b4d!important}
+</style><style id="page-transition">
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .28s ease both}
+::view-transition-new(root){animation:vtIn .34s ease both}
+@keyframes vtOut{to{opacity:0;transform:translateY(8px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(12px)}}
+body{animation:vtIn .34s ease both}
 </style></head>
 <body>
 <header><div class="wrap nav">
