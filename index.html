@@ -189,7 +189,19 @@ body{overflow-x:hidden}
 @keyframes vtIn{from{opacity:0;transform:translateY(12px)}}
 </style><style>.design-switch{view-transition-name:design-switch}
 ::view-transition-group(design-switch){animation-duration:.4s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-</style><style>.design-modal .badge{position:static!important;transform:none!important}</style></head>
+</style><style>.design-modal .badge{position:static!important;transform:none!important}</style><script>
+/* Analytics: isi ID dari owner untuk mengaktifkan. Kosong = tidak aktif, tidak ada request keluar. */
+const ANALYTICS={ga4:'',metaPixel:''};
+if(ANALYTICS.ga4){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ANALYTICS.ga4;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ANALYTICS.ga4);}
+if(ANALYTICS.metaPixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',ANALYTICS.metaPixel);fbq('track','PageView');}
+function trackEvent(name,params){if(window.gtag)gtag('event',name,params||{});if(window.fbq)fbq('trackCustom',name,params||{});}
+document.addEventListener('click',function(e){const a=e.target.closest('a');if(!a)return;const href=a.href||'';
+ if(a.id==='bioGo')trackEvent('whatsapp_submit',{method:'form_biodata'});
+ else if(a.id==='bioSkip')trackEvent('whatsapp_submit',{method:'lewati'});
+ else if(href.includes('wa.me'))trackEvent('whatsapp_click',{label:(a.textContent||'').trim().slice(0,60)});
+ else if(/layanan\.html/.test(href))trackEvent('view_layanan');},true);
+</script>
+</head>
 <body>
 
 <header><div class="wrap nav">
