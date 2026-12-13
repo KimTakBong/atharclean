@@ -7,6 +7,7 @@
 - [ ] Pisah gambar tertanam jadi file img/*.webp (cache + lazy load penuh)
 - [ ] Design alternatif lain: hapus dari server atau noindex
 - [ ] Redirect URL lama WordPress ke halaman baru (jangan 404)
+- [ ] Clean URL tanpa .html: config siap di repo (vercel.json / _redirects / .htaccess, panduan CLEAN-URL.md); ganti link internal + canonical + sitemap + llms.txt ke format bersih saat deploy
 - [ ] Isi GA4 Measurement ID + Meta Pixel ID
 - [ ] Google Search Console: verifikasi domain, submit sitemap.xml
 - [ ] Cek ulang: llms.txt 200, sitemap 200 (sekarang 404/301), schema valid
