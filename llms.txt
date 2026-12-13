@@ -19,5 +19,11 @@
 - UV-C + Ozone (sterilisasi): tanya admin
 
 ## Halaman
-- Beranda: https://atharclean.id/
-- Layanan & harga lengkap: https://atharclean.id/layanan.html
+- [Beranda AtharClean](https://atharclean.id/): Jasa vakum tungau dan cuci kasur, area, harga mulai, FAQ
+- [Layanan & Harga](https://atharclean.id/layanan.html): Pricelist lengkap 65 item dalam 10 kategori
+
+## About / Canonical Entity
+- Nama legal: CV Atharklin Indonesia
+- Nama brand: AtharClean (Atharclean Indonesia)
+- Domain kanonis: https://atharclean.id/
+- Instagram: https://www.instagram.com/atharclean.id/
