@@ -623,10 +623,11 @@ function flyToCart(btn){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bg.classList.contains('open'))close();});
 })();
 </script>
-<script>(function(){var d=document.getElementById('drawer'),bg=document.getElementById('drawerBg'),b=document.getElementById('openCart');
-function rects(){var r=b.getBoundingClientRect();d.style.visibility='hidden';d.classList.add('open');var dr=d.getBoundingClientRect();d.classList.remove('open');d.style.visibility='';return{r:r,dr:dr}}
-function setFrom(){var o=rects(),r=o.r,dr=o.dr;d.style.transformOrigin='top right';d.style.transform='translate('+(r.right-dr.right)+'px,'+(r.top-dr.top)+'px) scale('+(r.width/dr.width)+','+(r.height/dr.height)+')';d.style.borderRadius='999px';d.style.opacity='0'}
-window.openCart=function(){setFrom();bg.classList.add('open');d.classList.add('open');requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.transform='none';d.style.borderRadius='0 0 0 24px';d.style.opacity='1'})})};
-window.closeCart=function(){var r=b.getBoundingClientRect(),dr=d.getBoundingClientRect();d.style.transformOrigin='top right';d.style.transform='translate('+(r.right-dr.right)+'px,'+(r.top-dr.top)+'px) scale('+(r.width/dr.width)+','+(r.height/dr.height)+')';d.style.borderRadius='999px';d.style.opacity='0';bg.classList.remove('open');setTimeout(function(){d.classList.remove('open');d.style.transform='';d.style.opacity=''},520)};
-b.onclick=openCart;document.getElementById('openCartFloat').onclick=openCart;document.getElementById('closeCart').onclick=closeCart;bg.onclick=closeCart;bg.onpointerdown=function(){closeCart()};document.addEventListener('pointerdown',function(e){if(d.classList.contains('open')&&!d.contains(e.target)&&e.target!==b&&!b.contains(e.target))closeCart()},true);})();</script></body>
+<script>(function(){var d=document.getElementById('drawer'),bg=document.getElementById('drawerBg'),b=document.getElementById('openCart'),f=document.getElementById('openCartFloat');
+d.removeAttribute('style');
+function from(btn){var r=btn.getBoundingClientRect();return{transform:'translate('+(r.right-innerWidth)+'px,'+r.top+'px) scale('+(r.width/d.offsetWidth)+','+(r.height/innerHeight)+')',borderRadius:'999px',opacity:0}}
+window.openCart=function(btn){btn=btn&&btn.getBoundingClientRect?btn:b;d.classList.add('open');bg.classList.add('open');d.animate([from(btn),{transform:'none',borderRadius:'0 0 0 24px',opacity:1}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'})};
+window.closeCart=function(){var a=d.animate([{transform:'none',opacity:1},{transform:from(b).transform,borderRadius:'999px',opacity:0}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});bg.classList.remove('open');a.onfinish=function(){d.classList.remove('open');a.cancel()}};
+b.addEventListener('click',function(){openCart(b)});f.addEventListener('click',function(){openCart(f)});
+document.getElementById('closeCart').addEventListener('click',closeCart);bg.addEventListener('click',closeCart);})();</script></body>
 </html>
