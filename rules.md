@@ -145,3 +145,7 @@ Contoh urutan section Design 1 (alternatif lain bebas beda):
 - Navbar kapsul Design 1 (2026-12-14): pill glass melayang ±14px dari atas, sama di index/layanan/artikel/detail. Belakang kapsul TIDAK boleh ada band putih / blur putih (layanan + artikel dibersihkan 2026-12-14); background halaman naik sampai atas di belakang pill. Anchor dari halaman lain (index.html#galeri dll) mendarat di section lalu hash dibersihkan dari URL via history.replaceState.
 
 - Client fix pilih Design 1 (2026-12-14): design alternatif 2-5 dihapus, tombol Ganti Design dihapus. Satu design final saja.
+- Menu Artikel navbar (2026-12-14): di index klik Artikel scroll ke section artikel; di luar index (layanan, artikel, detail artikel) klik Artikel redirect ke halaman semua artikel (artikel.html).
+- Judul section galeri = "Galery" (2026-12-14, bukan "Album Lapangan" lagi), sama dengan label menu navbar.
+- Transisi antar halaman WAJIB fluid di SEMUA halaman (index, layanan, artikel, detail artikel): View Transitions cross-document fade+geser 0,28-0,34 detik, tidak boleh snap. Halaman baru wajib dipasang CSS yang sama.
+- Menu aktif navbar (2026-12-14): scrollspy di index mengikuti posisi scroll (Beranda/Layanan/Galery/Instagram/Artikel/FAQ); halaman lain menu aktif sesuai halamannya (layanan = Layanan & Harga, artikel/detail = Artikel). Penanda aktif = pill biru muda (aria-current), semua menu padding sama supaya layout tidak geser, perpindahan pill fade 0,4 detik (fluid, tidak snap).
