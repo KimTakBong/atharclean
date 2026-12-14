@@ -181,6 +181,7 @@ body{overflow-x:hidden}
 .quotes .mtrack{gap:20px}
 .hero,.sop,.testi{background-size:cover}
 @media(max-width:860px){.hero,.sop,.testi{background-attachment:scroll!important;background-size:cover}}
+header nav a[aria-current]{color:#0d3f7d!important;background:rgba(21,101,192,.14);border-radius:999px;padding:7px 13px}
 </style>
 <style id="page-transition">
 @view-transition{navigation:auto}
@@ -690,5 +691,5 @@ document.getElementById('artikelCarousel').addEventListener('click',function(e){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bg.classList.contains('open'))close();});
 })();
 </script>
-<script>document.querySelectorAll('header nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h==='#beranda'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});if(location.hash){var tgt=document.getElementById(location.hash.slice(1));if(tgt){requestAnimationFrame(function(){tgt.scrollIntoView();history.replaceState(null,'',location.pathname+location.search);});}}</script></body>
+<script>document.querySelectorAll('header nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h==='#beranda'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});if(location.hash){var tgt=document.getElementById(location.hash.slice(1));if(tgt){requestAnimationFrame(function(){tgt.scrollIntoView();history.replaceState(null,'',location.pathname+location.search);});}}</script><script>(function(){var map={beranda:'#beranda',layanan:'layanan.html',galeri:'#galeri',instagram:'#instagram',artikel:'#artikel',faq:'#faq'};var secs=['layanan','galeri','instagram','artikel','faq'].map(function(id){return document.getElementById(id)}).filter(Boolean);function set(h){document.querySelectorAll('header nav a').forEach(function(a){if(a.getAttribute('href')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}function spy(){var y=window.scrollY+180,cur='#beranda';secs.forEach(function(s){if(s.offsetTop<=y)cur=map[s.id]});set(cur)}window.addEventListener('scroll',spy,{passive:true});spy()})();</script></body>
 </html>
