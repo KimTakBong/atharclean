@@ -29,7 +29,7 @@ a.btn{transition:transform .25s ease,box-shadow .25s ease}a.btn:hover{transform:
 <div class="btns"><a class="btn primary" href="/">Ke Beranda</a><a class="btn ghost" href="/layanan.html">Layanan &amp; Harga</a></div></main>
 <a class="wa" href="https://wa.me/6285351242936?text=Hallo%20Admin%20Website%2C%0A%0ASaya%20mau%20informasi%20pricelist%20AtharClean.%0AMohon%20info%20layanan%20dan%20jadwalnya%20ya.%0A%0ATerima%20kasih.%0A%0ANama%3A%20%0AAlamat%3A%20" target="_blank" rel="noopener">Chat Admin</a>
 <script>
-(function(){var logo=document.querySelector('.logo');function spawn(){var r=logo.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+(function(){function spawn(){var cx=innerWidth/2,cy=innerHeight*0.32;
 for(var i=0;i<46;i++){var d=document.createElement('span');d.className='dust';var s=7+Math.random()*15,a=Math.random()*6.28,dist=140+Math.random()*320;
 var x=cx+Math.cos(a)*dist,y=cy+Math.sin(a)*dist;d.style.cssText='left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+s+'px;--dx:'+(cx-x)+'px;--dy:'+(cy-y)+'px;animation-duration:'+(2.2+Math.random()*2.4)+'s;animation-delay:'+(Math.random()*2.6)+'s';
 document.body.appendChild(d);}}spawn();})();
