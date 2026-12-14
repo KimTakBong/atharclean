@@ -510,7 +510,7 @@ function flyToCart(btn){
 <script>
 (function(){
   var modal=document.getElementById('designModal');
-  var m=location.pathname.match(/-(2|3|4|5)\.html/);var current=m?m[1]:'1';
+  var m=location.pathname.match(/-(2|3|4|5)(\.html)?(\/|$)/);var current=m?m[1]:'1';
   modal.querySelectorAll('.design-opt').forEach(function(o){
     if(o.dataset.design===current){o.classList.add('active');o.insertAdjacentHTML('beforeend','<span class="badge">Sedang dibuka</span>');}
   });
