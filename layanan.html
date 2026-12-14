@@ -355,7 +355,7 @@ function openModal(gi,mode){
         closeModal();
       }else{
         if(!cart[name])cart[name]={price:price,qty:0};
-        cart[name].qty++;render();closeModal();showToast('Masuk keranjang: '+name);
+        cart[name].qty++;render();closeModal();
       }
     });});
     list.appendChild(d);
