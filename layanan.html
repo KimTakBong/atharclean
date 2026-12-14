@@ -623,10 +623,10 @@ function flyToCart(btn){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bg.classList.contains('open'))close();});
 })();
 </script>
-<script>(function(){var d=document.getElementById('drawer'),b=document.getElementById('openCart');
-function flip(open){var r=b.getBoundingClientRect(),dr=d.getBoundingClientRect();var sx=r.width/dr.width,sy=r.height/dr.height;var dx=r.left+ r.width/2-(dr.left+dr.width/2),dy=r.top+r.height/2-(dr.top+dr.height/2);
-d.style.transformOrigin='center';d.style.transform='translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')';d.style.borderRadius='999px';d.style.opacity=open?'0':'1';
-requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.transform=open?'none':'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')';d.style.opacity=open?'1':'0';d.style.borderRadius=open?'0 0 0 24px':'999px';});});}
-var oo=window.openCart;document.getElementById('openCart').addEventListener('click',function(){setTimeout(function(){flip(true)},10)});
-document.getElementById('closeCart').addEventListener('click',function(){flip(false)},true);})();</script></body>
+<script>(function(){var d=document.getElementById('drawer'),bg=document.getElementById('drawerBg'),b=document.getElementById('openCart');
+function rects(){var r=b.getBoundingClientRect();d.style.visibility='hidden';d.classList.add('open');var dr=d.getBoundingClientRect();d.classList.remove('open');d.style.visibility='';return{r:r,dr:dr}}
+function setFrom(){var o=rects(),r=o.r,dr=o.dr;d.style.transformOrigin='top right';d.style.transform='translate('+(r.right-dr.right)+'px,'+(r.top-dr.top)+'px) scale('+(r.width/dr.width)+','+(r.height/dr.height)+')';d.style.borderRadius='999px';d.style.opacity='0'}
+window.openCart=function(){setFrom();bg.classList.add('open');d.classList.add('open');requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.transform='none';d.style.borderRadius='0 0 0 24px';d.style.opacity='1'})})};
+window.closeCart=function(){var r=b.getBoundingClientRect(),dr=d.getBoundingClientRect();d.style.transformOrigin='top right';d.style.transform='translate('+(r.right-dr.right)+'px,'+(r.top-dr.top)+'px) scale('+(r.width/dr.width)+','+(r.height/dr.height)+')';d.style.borderRadius='999px';d.style.opacity='0';bg.classList.remove('open');setTimeout(function(){d.classList.remove('open');d.style.transform='';d.style.opacity=''},520)};
+b.onclick=openCart;document.getElementById('openCartFloat').onclick=openCart;document.getElementById('closeCart').onclick=closeCart;bg.onclick=closeCart;})();</script></body>
 </html>
