@@ -202,7 +202,8 @@ document.addEventListener('click',function(e){const a=e.target.closest('a');if(!
  else if(href.includes('wa.me'))trackEvent('whatsapp_click',{label:(a.textContent||'').trim().slice(0,60)});
  else if(/layanan\.html/.test(href))trackEvent('view_layanan');},true);
 </script>
-<style>/* navbar glass pill ala Design 3 */header{position:fixed;top:0;left:0;right:0;z-index:900;padding:14px 16px 0;background:none;border:0;backdrop-filter:none}.nav{max-width:1040px;margin:auto;display:flex;align-items:center;gap:24px;padding:10px 18px;background:rgba(255,255,255,.78);backdrop-filter:blur(16px);border:1px solid rgba(21,101,192,.18);border-radius:999px;box-shadow:0 16px 44px rgba(13,63,125,.14);min-height:0}.logo img{height:32px;width:auto}.nav a.btn{background:linear-gradient(135deg,#1565c0,#42a5f5);color:#fff!important;padding:11px 20px;border-radius:999px}.hero{padding-top:156px}section[id]{scroll-margin-top:100px}@media(max-width:860px){.nav nav{top:calc(100% + 10px);left:0;right:0;border-radius:24px;border:1px solid rgba(21,101,192,.18)}}header::before{content:"";position:absolute;inset:0 0 auto;height:92px;background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,0));backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);pointer-events:none;z-index:-1}#layanan .card{overflow:hidden}</style></head>
+<style>/* navbar glass pill ala Design 3 */header{position:fixed;top:0;left:0;right:0;z-index:900;padding:14px 16px 0;background:none;border:0;backdrop-filter:none}.nav{max-width:1040px;margin:auto;display:flex;align-items:center;gap:24px;padding:10px 18px;background:rgba(255,255,255,.78);backdrop-filter:blur(16px);border:1px solid rgba(21,101,192,.18);border-radius:999px;box-shadow:0 16px 44px rgba(13,63,125,.14);min-height:0}.logo img{height:32px;width:auto}.nav a.btn{background:linear-gradient(135deg,#1565c0,#42a5f5);color:#fff!important;padding:11px 20px;border-radius:999px}.hero{padding-top:156px}section[id]{scroll-margin-top:100px}@media(max-width:860px){.nav nav{top:calc(100% + 10px);left:0;right:0;border-radius:24px;border:1px solid rgba(21,101,192,.18)}}header::before{content:"";position:absolute;inset:0 0 auto;height:92px;background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,0));backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);pointer-events:none;z-index:-1}#layanan .card{overflow:hidden}</style><style>.design-switch{view-transition-name:design-switch}.design-modal .badge{position:static!important;transform:none!important}.design-switch{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1200;background:#111827;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 18px;font-family:Poppins,sans-serif;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28)}.design-modal{position:fixed;inset:0;z-index:1300;background:rgba(7,20,38,.62);display:none;place-items:center;padding:20px}.design-modal.open{display:grid}.design-box{background:#fff;color:#111827;border-radius:22px;max-width:420px;width:100%;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:designPop .28s cubic-bezier(.22,1,.36,1)}.design-box h3{margin:0 0 6px;font-family:Poppins,sans-serif;color:#111827!important}.design-box p{margin:0 0 18px;color:#5b6b82;font-size:14px}.design-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #e3ebf5;background:#f7fafd;border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;text-decoration:none;color:#111827;font-family:Poppins,sans-serif}.design-opt b{display:block;font-size:16px}.design-opt small{color:#5b6b82;font-family:'Open Sans',sans-serif}.design-opt.active{border-color:#1565c0;background:#eaf3fd}.design-opt .badge{background:#1565c0;color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap}.design-close{width:100%;border:0;background:none;color:#5b6b82;padding:8px;cursor:pointer;font-weight:700}.design-opt').forEach(function(o){
+    if(o.dataset.design===current){o.classList.add('active');o.insertAdjacentHTML('beforeend','<span class="badge">Sedang dibuka</span>');}</style></head>
 <body>
 
 <header><div class="wrap nav">
@@ -689,5 +690,134 @@ document.getElementById('artikelCarousel').addEventListener('click',function(e){
 </script>
 <script>document.querySelectorAll('header nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h==='#beranda'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});if(location.hash){var tgt=document.getElementById(location.hash.slice(1));if(tgt){requestAnimationFrame(function(){tgt.scrollIntoView();history.replaceState(null,'',location.pathname+location.search);});}}</script><script>(function(){var map={beranda:'#beranda',layanan:'layanan',galeri:'#galeri',instagram:'#instagram',artikel:'#artikel',faq:'#faq'};var secs=['layanan','galeri','instagram','artikel','faq'].map(function(id){return document.getElementById(id)}).filter(Boolean);function set(h){document.querySelectorAll('header nav a').forEach(function(a){if(a.getAttribute('href')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}function spy(){var y=window.scrollY+180,cur='#beranda';secs.forEach(function(s){if(s.offsetTop<=y)cur=map[s.id]});set(cur)}window.addEventListener('scroll',spy,{passive:true});spy()})();</script><script type="speculationrules">{"prerender":[{"where":{"href_matches":"/layanan*"},"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script>document.addEventListener('pointerover',function(e){var a=e.target.closest('a[href]');if(!a||a.dataset.pf)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname)return;a.dataset.pf=1;var l=document.createElement('link');l.rel='prefetch';l.href=u.href;document.head.appendChild(l)},{passive:true})</script>
-<div class="tim-modal" id="timModal" role="dialog" aria-modal="true" aria-label="Poster cleaner"><button type="button" id="timClose" aria-label="Tutup">✕</button><img id="timImg" alt=""></div><script>document.getElementById('timCarousel').addEventListener('click',function(e){var b=e.target.closest('.tim-detail');if(!b)return;var img=b.closest('.tim-slide').querySelector('img');var m=document.getElementById('timModal');document.getElementById('timImg').src=img.src;document.getElementById('timImg').alt=img.alt;m.classList.add('open')});document.getElementById('timModal').addEventListener('click',function(e){if(e.target.id!=='timImg')this.classList.remove('open')});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('timModal').classList.remove('open')})</script></body>
+<div class="tim-modal" id="timModal" role="dialog" aria-modal="true" aria-label="Poster cleaner"><button type="button" id="timClose" aria-label="Tutup">✕</button><img id="timImg" alt=""></div><script>document.getElementById('timCarousel').addEventListener('click',function(e){var b=e.target.closest('.tim-detail');if(!b)return;var img=b.closest('.tim-slide').querySelector('img');var m=document.getElementById('timModal');document.getElementById('timImg').src=img.src;document.getElementById('timImg').alt=img.alt;m.classList.add('open')});document.getElementById('timModal').addEventListener('click',function(e){if(e.target.id!=='timImg')this.classList.remove('open')});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('timModal').classList.remove('open')})</script><button class="design-switch" id="designSwitch" type="button">🎨 Ganti Design</button>
+<div class="design-modal" id="designModal" role="dialog" aria-modal="true" aria-label="Pilih design">
+  <div class="design-box">
+    <h3>Pilih Design</h3>
+    <p>Lima alternatif tampilan, fitur sama persis. Tinggal pilih yang paling cocok.</p>
+    <a class="design-opt" data-design="1" href="index.html"><span><b>Design 1</b><small>Putih bersih, aksen biru brand</small></span></a>
+    <a class="design-opt" data-design="2" href="index-2.html"><span><b>Design 2</b><small>Editorial putih-biru, bento + ticker</small></span></a>
+    <a class="design-opt" data-design="3" href="index-3.html"><span><b>Design 3</b><small>Glass modern, gradasi biru, hero tengah</small></span></a>
+    <a class="design-opt" data-design="4" href="index-4.html"><span><b>Design 4</b><small>Swiss grid tegas, angka raksasa, mono</small></span></a>
+    <a class="design-opt" data-design="5" href="index-5.html"><span><b>Design 5</b><small>Retro poster, karcis + kuis kasur</small></span></a>
+    <button class="design-close" id="designClose" type="button">Tutup</button>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('designModal');
+  var m=location.pathname.match(/-(2|3|4|5)\.html/);var current=m?m[1]:'1';
+  modal.querySelectorAll('.design-opt').forEach(function(o){
+    if(o.dataset.design===current){o.classList.add('active');o.insertAdjacentHTML('beforeend','<span class="badge">Sedang dibuka</span>');}
+  });
+  document.getElementById('designSwitch').addEventListener('click',function(){modal.classList.add('open');});
+  document.getElementById('designClose').addEventListener('click',function(){modal.classList.remove('open');});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('open');});
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('designSwitch'),modal=document.getElementById('designModal');
+  try{var pos=JSON.parse(localStorage.getItem('design-switch-pos')||'null');
+    if(pos){btn.style.left=pos.x+'px';btn.style.top=pos.y+'px';btn.style.transform='none';}}catch(e){}
+  var dragging=false,moved=false,sx=0,sy=0,bx=0,by=0;
+  btn.style.touchAction='none';btn.style.cursor='grab';
+  btn.addEventListener('pointerdown',function(e){
+    dragging=true;moved=false;sx=e.clientX;sy=e.clientY;
+    var r=btn.getBoundingClientRect();bx=r.left;by=r.top;
+    btn.setPointerCapture(e.pointerId);btn.style.cursor='grabbing';
+  });
+  btn.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+    if(!moved)return;
+    var x=Math.min(Math.max(4,bx+dx),window.innerWidth-btn.offsetWidth-4);
+    var y=Math.min(Math.max(4,by+dy),window.innerHeight-btn.offsetHeight-4);
+    btn.style.left=x+'px';btn.style.top=y+'px';btn.style.transform='none';
+  });
+  function end(e){
+    if(!dragging)return;dragging=false;btn.style.cursor='grab';
+    if(moved){
+      var r=btn.getBoundingClientRect();
+      try{localStorage.setItem('design-switch-pos',JSON.stringify({x:r.left,y:r.top}));}catch(err){}
+      e.preventDefault();e.stopPropagation();
+    }
+  }
+  btn.addEventListener('pointerup',end);
+  btn.addEventListener('pointercancel',end);
+  btn.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;}},true);
+})();
+</script>
+
+
+<style>
+.bio-bg{position:fixed;inset:0;background:rgba(10,31,61,.55);backdrop-filter:blur(3px);z-index:2000;display:none;place-items:end center}
+.bio-bg.open{display:grid}
+@media(min-width:640px){.bio-bg{place-items:center;padding:20px}}
+.bio-card{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:28px;box-shadow:0 30px 70px rgba(10,31,61,.35);animation:bioUp .38s cubic-bezier(.22,1,.36,1);font-family:inherit}
+@media(min-width:640px){.bio-card{border-radius:24px}}
+@keyframes bioUp{from{transform:translateY(46px);opacity:0}}
+.bio-card h3{margin:0 0 6px;color:#0d3f7d;font-size:23px}
+.bio-card p{margin:0 0 20px;color:#3d5875;line-height:1.6;font-size:15px}
+.bio-card label{display:block;font-weight:700;color:#0d3f7d;margin:16px 0 8px;font-size:14px}
+.bio-card input,.bio-card textarea{width:100%;box-sizing:border-box;border:2px solid #dbeafe;border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;color:#123;background:#f4f9ff;outline:none}
+.bio-card input:focus,.bio-card textarea:focus{border-color:#1565c0;background:#fff}
+.bio-card textarea{min-height:84px;resize:vertical}
+.bio-go{display:block;width:100%;margin-top:22px;background:#25d366;color:#fff;border:0;border-radius:999px;padding:16px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.bio-skip{display:block;width:100%;margin-top:10px;background:none;border:0;color:#3d5875;font:inherit;font-weight:700;padding:10px;cursor:pointer}
+.bio-err{display:none;color:#c62828;font-size:14px;margin-top:12px;font-weight:700}
+</style>
+<div class="bio-bg" id="bioBg" role="dialog" aria-modal="true" aria-labelledby="bioTitle">
+ <div class="bio-card">
+  <h3 id="bioTitle">Satu langkah lagi</h3>
+  <p>Isi nama dan alamatmu, nanti otomatis terisi di chat WhatsApp. Admin jadi bisa langsung cek jadwal ke lokasimu.</p>
+  <label for="bioNama">Nama</label>
+  <input id="bioNama" type="text" placeholder="Nama kamu" autocomplete="name">
+  <label for="bioAlamat">Alamat</label>
+  <textarea id="bioAlamat" placeholder="Jalan, nomor rumah, kecamatan, kota" autocomplete="street-address"></textarea>
+  <div class="bio-err" id="bioErr">Isi nama dan alamat dulu ya, atau pilih lewati.</div>
+  <a class="bio-go" id="bioGo" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;box-sizing:border-box">Lanjut ke WhatsApp</a>
+  <a class="bio-skip" id="bioSkip" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;box-sizing:border-box">Lewati, isi di WhatsApp saja</a>
+ </div>
+</div>
+<script>
+(function(){
+ var bg=document.getElementById('bioBg'),nama=document.getElementById('bioNama'),
+     alamat=document.getElementById('bioAlamat'),err=document.getElementById('bioErr'),pending=null;
+ try{var saved=JSON.parse(localStorage.getItem('atharclean-biodata')||'{}');
+     if(saved.nama)nama.value=saved.nama;if(saved.alamat)alamat.value=saved.alamat;}catch(e){}
+ function open(href){pending=href;err.style.display='none';bg.classList.add('open');sync();
+   setTimeout(function(){(nama.value?alamat:nama).focus();},80);}
+ function close(){bg.classList.remove('open');pending=null;}
+ function build(fill){
+   var url=new URL(pending),text=url.searchParams.get('text')||'';
+   if(fill)text=text.replace(/Nama:.*\nAlamat:.*$/,'Nama: '+nama.value.trim()+'\nAlamat: '+alamat.value.trim());
+   url.searchParams.set('text',text);return url.toString();
+ }
+ function sync(){
+   if(!pending)return;
+   document.getElementById('bioGo').href=build(true);
+   document.getElementById('bioSkip').href=build(false);
+ }
+ nama.addEventListener('input',sync);alamat.addEventListener('input',sync);
+ document.getElementById('bioGo').addEventListener('click',function(e){
+   if(!nama.value.trim()||!alamat.value.trim()){e.preventDefault();err.style.display='block';return;}
+   sync();
+   try{localStorage.setItem('atharclean-biodata',JSON.stringify({nama:nama.value.trim(),alamat:alamat.value.trim()}));}catch(x){}
+   setTimeout(close,60);
+ });
+ document.getElementById('bioSkip').addEventListener('click',function(){sync();setTimeout(close,60);});
+ document.addEventListener('click',function(e){
+   var a=e.target.closest('a[href*="wa.me/6285351242936"]');
+   if(a&&(a.id==='bioGo'||a.id==='bioSkip'))return;
+   if(!a||a.getAttribute('aria-disabled')==='true')return;
+   e.preventDefault();open(a.href);
+ },true);
+ bg.addEventListener('click',function(e){if(e.target===bg)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bg.classList.contains('open'))close();});
+})();
+</script>
+</body>
 </html>
