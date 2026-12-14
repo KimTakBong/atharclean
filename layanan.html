@@ -383,7 +383,7 @@ cari.addEventListener('input',function(){
 <script>
 (function(){
 var lastCard=null,modalBg=document.getElementById('modalBg'),modal=modalBg.querySelector('.modal');
-document.addEventListener('click',function(e){
+document.addEventListener('pointerdown',function(e){
  var b=e.target.closest('.card button.order,.card button.add');
  if(b){var c=b.closest('.card');lastCard=c?c.getBoundingClientRect():b.getBoundingClientRect();}
  var v=e.target.closest('#variantList button.add');
@@ -482,7 +482,7 @@ function flyToCart(btn){
    setTimeout(close,60);
  });
  document.getElementById('bioSkip').addEventListener('click',function(){sync();setTimeout(close,60);});
- document.addEventListener('click',function(e){
+ document.addEventListener('pointerdown',function(e){
    var a=e.target.closest('a[href*="wa.me/6285351242936"]');
    if(a&&(a.id==='bioGo'||a.id==='bioSkip'))return;
    if(!a||a.getAttribute('aria-disabled')==='true')return;
@@ -613,7 +613,7 @@ function flyToCart(btn){
    setTimeout(close,60);
  });
  document.getElementById('bioSkip').addEventListener('click',function(){sync();setTimeout(close,60);});
- document.addEventListener('click',function(e){
+ document.addEventListener('pointerdown',function(e){
    var a=e.target.closest('a[href*="wa.me/6285351242936"]');
    if(a&&(a.id==='bioGo'||a.id==='bioSkip'))return;
    if(!a||a.getAttribute('aria-disabled')==='true')return;
@@ -628,5 +628,5 @@ function rects(){var r=b.getBoundingClientRect();d.style.visibility='hidden';d.c
 function setFrom(){var o=rects(),r=o.r,dr=o.dr;d.style.transformOrigin='top right';d.style.transform='translate('+(r.right-dr.right)+'px,'+(r.top-dr.top)+'px) scale('+(r.width/dr.width)+','+(r.height/dr.height)+')';d.style.borderRadius='999px';d.style.opacity='0'}
 window.openCart=function(){setFrom();bg.classList.add('open');d.classList.add('open');requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.transform='none';d.style.borderRadius='0 0 0 24px';d.style.opacity='1'})})};
 window.closeCart=function(){var r=b.getBoundingClientRect(),dr=d.getBoundingClientRect();d.style.transformOrigin='top right';d.style.transform='translate('+(r.right-dr.right)+'px,'+(r.top-dr.top)+'px) scale('+(r.width/dr.width)+','+(r.height/dr.height)+')';d.style.borderRadius='999px';d.style.opacity='0';bg.classList.remove('open');setTimeout(function(){d.classList.remove('open');d.style.transform='';d.style.opacity=''},520)};
-b.onclick=openCart;document.getElementById('openCartFloat').onclick=openCart;document.getElementById('closeCart').onclick=closeCart;bg.onclick=closeCart;document.addEventListener('click',function(e){if(d.classList.contains('open')&&!d.contains(e.target)&&e.target!==b&&!b.contains(e.target))closeCart()});})();</script></body>
+b.onclick=openCart;document.getElementById('openCartFloat').onclick=openCart;document.getElementById('closeCart').onclick=closeCart;bg.onclick=closeCart;document.addEventListener('pointerdown',function(e){if(d.classList.contains('open')&&!d.contains(e.target)&&e.target!==b&&!b.contains(e.target))closeCart()});})();</script></body>
 </html>
