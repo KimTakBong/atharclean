@@ -763,5 +763,5 @@ document.getElementById('artikelCarousel').addEventListener('click',function(e){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bg.classList.contains('open'))close();});
 })();
 </script>
-<script>document.querySelectorAll('header nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h==='#beranda'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});if(location.hash&&document.getElementById(location.hash.slice(1))){history.replaceState(null,'',location.pathname+location.search);}</script></body>
+<script>document.querySelectorAll('header nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h==='#beranda'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});if(location.hash){var tgt=document.getElementById(location.hash.slice(1));if(tgt){requestAnimationFrame(function(){tgt.scrollIntoView();history.replaceState(null,'',location.pathname+location.search);});}}</script></body>
 </html>
