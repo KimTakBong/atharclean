@@ -155,3 +155,24 @@ Contoh urutan section Design 1 (alternatif lain bebas beda):
 - Section Tim Kami (2026-12-14): poster profil cleaner asli dari owner (Our Commitment, ejaan dibetulkan), carousel mesin sama Galery/review (auto-scroll endless, hover melambat, drag), klik poster muncul overlay Lihat Detail, klik lagi buka modal poster besar (tutup ✕ / klik luar / Esc). Poster di-crop strip putih kosong bawahnya. TANPA caption nama/pengalaman di bawah poster, sudah ada di gambar. Modal wajib z-index di atas navbar kapsul (navbar 900, modal 1000) supaya tidak kepotong.
 - Favicon (2026-12-14): logo asli owner versi HD transparan, tulisan hitam jadi putih, ditaruh di kotak biru tua rounded 512x512 (img/favicon.png) supaya tidak hilang di tab terang. Logo tidak boleh digambar ulang.
 - Gambar baru (2026-12-14): repo GitHub sudah punya folder img/ dan Vercel auto-deploy dari repo. Teks push lewat connector, gambar biner baru upload lewat web GitHub pakai akun Alfan. Zip manual pensiun.
+
+## Koreksi + tambahan 2026-12-14 s/d 2026-12-15 (mengalahkan entri lama yang bertentangan)
+
+- Design final BELUM fix: client minta check ulang (2026-12-14). Design 2-5 + floating Ganti Design dipulihkan (noindex), Design 1 tetap utama. Entri lama "client fix Design 1, design alternatif dihapus" sudah tidak berlaku. Switcher wajib menandai design yang sedang dibuka, termasuk di clean URL tanpa .html.
+- Aturan push AtharClean (Alfan, 2026-12-14): jangan langsung push. Kasih lihat dulu ke Alfan di chat, push hanya setelah dia bilang bener.
+- Logo navbar hybrid: huruf A dari logo lingkaran asli owner (PNG transparan), teks "tharclean" + sparkles dari logo horizontal sebelumnya. Logo lingkaran utuh BUKAN buat navbar. Ukuran terkunci 169x32 px di semua halaman, tidak boleh menyusut kena flex. File: img/logo-navbar.png?v=5.
+- Footer sama persis di semua halaman (index/layanan/artikel/detail/kota): bg putih, border atas biru muda, isi copyright CV Atharklin Indonesia, tagline, area layanan, atharclean.id, @atharclean.id, WhatsApp +62 853-5124-2936. Halaman error tanpa footer.
+- Header layanan sama kayak artikel: gradasi biru, teks putih, rata kiri. Search layanan auto-focus desktop saja, mobile tidak (jangan buka keyboard). Card layanan 1 tombol biru "Lihat detail"; modal varian berisi +Keranjang dan Order langsung per opsi layanan. Tanpa toast "masuk keranjang".
+- Keranjang: drawer membesar dari tombol Keranjang navbar dan mengecil balik ke tombol itu saat ditutup (WAAPI element.animate, bukan transisi transform inline). Tutup via tombol × dan klik luar. Drawer full kotak, tanpa sudut rounded (2026-12-15).
+- Halaman error TANPA logo (keputusan akhir Alfan 2026-12-14, mengalahkan entri lama). Partikel debu kesedot ke tengah-atas viewport, bukan ke logo.
+- Floating Chat Admin di artikel + detail artikel sama persis gaya index (pill hijau, logo WA, Poppins 600), bukan gaya lama yang lebih kecil.
+- SOP step 1: "Tim datang & vakum berulang" — teknisi memvakum berulang kali sampai air di tabung mendekati jernih.
+- Nama layanan: Antibacterial Spray (bukan Baby Spray lagi, di semua tempat termasuk llms.txt dan artikel). Istilah "matras" diganti "kasur" di layanan.
+- FAQ wajib sinkron visible + schema, termasuk "Apa itu Ultimate Wash?" dan "Perbedaan Hydrovacuum dan Ultimate Wash".
+- Area layanan resmi: Jakarta, Bogor, Depok, Tangerang, Bekasi, Surabaya. Sinkron di FAQ, footer, schema, meta, llms.txt.
+- Foto card Layanan Kami pakai foto asli dari owner/Alfan, full-bleed atas card, rasio 4:3 object-fit cover posisi atas, jangan kepotong kotak.
+- Galery = thumbnail story highlight Instagram (35 item), klik thumbnail membuka story itu di Instagram. Thumbnail tidak boleh blank/hitam; frame video diambil dari videonya kalau thumbnail kosong.
+- SEO/GEO: og:image pakai file sendiri (img/hydrovakum2.webp), bukan file WordPress lama. Alt gambar tidak boleh kosong, termasuk gambar modal Tim Kami.
+- Halaman per kota (2026-12-15): 6 halaman vakum-tungau-{jakarta,bogor,depok,tangerang,bekasi,surabaya} di folder kota/, URL tetap /vakum-tungau-<kota> lewat rewrite (vercel.json + .htaccess). Tanpa menu navbar baru; pintu masuknya section "Area Layanan" di homepage + footer + sitemap + llms.txt. Card kota pakai foto landmark ikonik tiap kota (Jakarta Monas, Bogor Tugu Kujang, Depok Masjid Kubah Mas, Tangerang BSD, Bekasi Summarecon, Surabaya Patung Suro-Boyo), grid 3-3 desktop, 2 kolom mobile. Bukan ikon garis.
+- Hero mobile index: background-position 60%, overlay putih 50% khusus mobile supaya tulisan kebaca. Desktop tetap overlay 20%.
+- Struktur repo (2026-12-15): README.md di root menjelaskan struktur. Halaman kota di kota/, artikel di artikel/, index/layanan/design alternatif/error di root. Folder repo boleh rapi, URL publik tidak berubah.
