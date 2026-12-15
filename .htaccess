@@ -21,3 +21,4 @@ ErrorDocument 500 /500.html
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>
+RewriteRule ^vakum-tungau-([a-z]+)/?$ kota/vakum-tungau-$1.html [L]
