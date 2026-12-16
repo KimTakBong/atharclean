@@ -1,5 +1,46 @@
 # Apache (hosting WordPress owner): clean URL tanpa .html
 RewriteEngine On
+# URL lama WordPress -> URL baru (301), dari redirect-map.md audit 2026-12-16
+RedirectMatch 301 ^/about/?$ /
+RedirectMatch 301 ^/gallery\-jasa\-vakum/?$ /#galeri
+RedirectMatch 301 ^/contact\-us/?$ /
+RedirectMatch 301 ^/vacuum\-kasur/?$ /hydrovakum
+RedirectMatch 301 ^/vacuum\-karpet\-untuk\-kenyamanan\-rumah/?$ /hydrovakum
+RedirectMatch 301 ^/jasa\-vakum\-debu\-dan\-tungau/?$ /hydrovakum
+RedirectMatch 301 ^/vacuum\-gorden/?$ /hydrovakum
+RedirectMatch 301 ^/jasa\-cuci\-kasur/?$ /ultimate-wash
+RedirectMatch 301 ^/jasa\-vakum\-kasur/?$ /hydrovakum
+RedirectMatch 301 ^/jasa\-akum\-debu\-dan\-tungau\-di\-kasur/?$ /hydrovakum
+RedirectMatch 301 ^/vacuum\-tungau\-dan\-debu\-di\-depok/?$ /vakum-tungau-depok
+RedirectMatch 301 ^/jasa\-cuci\-sofa\-jakarta/?$ /artikel/jasa-cuci-sofa-jakarta
+RedirectMatch 301 ^/jasa\-vacuum\-tungau\-kasur/?$ /artikel/jasa-vacuum-tungau-kasur
+RedirectMatch 301 ^/jasa\-vacuum\-kasur\-jakarta\-terbaik/?$ /artikel/jasa-vacuum-kasur-jakarta-terbaik
+RedirectMatch 301 ^/bahaya\-debu\-dan\-tungau/?$ /artikel/bahaya-debu-dan-tungau
+RedirectMatch 301 ^/jasa\-vakum\-kasur\-terdekat/?$ /artikel/jasa-vakum-kasur-terdekat
+RedirectMatch 301 ^/jasa\-vakum\-kasur\-busa\-terbaik/?$ /artikel/jasa-vakum-kasur-busa-terbaik
+RedirectMatch 301 ^/jasa\-vacuum\-tungau\-jakarta/?$ /artikel/jasa-vacuum-tungau-jakarta
+RedirectMatch 301 ^/blog\-tungau\-dan\-debu\-pada\-kasur/?$ /artikel/blog-tungau-dan-debu-pada-kasur
+RedirectMatch 301 ^/jasa\-vacuum/?$ /artikel/jasa-vacuum
+RedirectMatch 301 ^/gatal\-gatal\-saat\-bangun\-tidur/?$ /artikel/gatal-gatal-saat-bangun-tidur
+RedirectMatch 301 ^/cara\-membersihkan\-tungau\-dan\-debu\-pada\-soft\-furniture\-di\-rumah/?$ /artikel/cara-membersihkan-tungau-dan-debu-pada-soft-furniture-di-rumah
+RedirectMatch 301 ^/dari\-mana\-datangnya\-tungau\-kasur/?$ /artikel/dari-mana-datangnya-tungau-kasur
+RedirectMatch 301 ^/jangan\-asal\-cuci\-kasur\-hydrovakum\-lebih\-direkomendasikan/?$ /artikel/jangan-asal-cuci-kasur-hydrovakum-lebih-direkomendasikan
+RedirectMatch 301 ^/tips\-design\-kamar\-tidur\-kamu\-agar\-lebih\-nyaman/?$ /artikel/tips-design-kamar-tidur-kamu-agar-lebih-nyaman
+RedirectMatch 301 ^/kenali\-ciri\-alergi\-debu\-dan\-cara\-menanganinya/?$ /artikel/kenali-ciri-alergi-debu-dan-cara-menanganinya
+RedirectMatch 301 ^/penyakit\-asma\-hindari\-tungau\-dan\-debu\-rumah/?$ /artikel/penyakit-asma-hindari-tungau-dan-debu-rumah
+RedirectMatch 301 ^/berapa\-lama\-tungau\-hidup\-dikasur\-kita/?$ /artikel/berapa-lama-tungau-hidup-dikasur-kita
+RedirectMatch 301 ^/rumah\-nyaman/?$ /artikel/rumah-nyaman
+RedirectMatch 301 ^/cara\-mencegah\-datangnya\-kutu\-kasur/?$ /artikel/cara-mencegah-datangnya-kutu-kasur
+RedirectMatch 301 ^/anak\-tiba\-tiba\-gatal\-awas\-bisa\-jadi\-gejala\-alergi\-tungau/?$ /artikel/anak-tiba-tiba-gatal-awas-bisa-jadi-gejala-alergi-tungau
+RedirectMatch 301 ^/jasa\-vacuum\-tungau\-dan\-debu/?$ /artikel/jasa-vacuum-tungau-dan-debu
+RedirectMatch 301 ^/jasa\-vacuum\-kasur\-terdekat/?$ /artikel/jasa-vacuum-kasur-terdekat
+RedirectMatch 301 ^/jasa\-vacuum\-kasur\-jakarta\-terdekat/?$ /artikel/jasa-vacuum-kasur-jakarta-terdekat
+RedirectMatch 301 ^/cara\-mengatasi\-alergi\-debu/?$ /artikel/cara-mengatasi-alergi-debu
+RedirectMatch 301 ^/harga\-jasa\-vacuum\-kasur\-untuk\-bersihkan\-tungau/?$ /artikel/harga-jasa-vacuum-kasur-untuk-bersihkan-tungau
+RedirectMatch 301 ^/jasa\-cuci\-kasur\-jakarta/?$ /artikel/jasa-cuci-kasur-jakarta
+RedirectMatch 301 ^/batuk\-yang\-tak\-kunjung\-sembuh/?$ /artikel/batuk-yang-tak-kunjung-sembuh
+RedirectMatch 301 ^/cara\-mencuci\-kasur/?$ /artikel/cara-mencuci-kasur
+RedirectMatch 301 ^/jasa\-pembersih\-kasur/?$ /artikel/jasa-pembersih-kasur
 # /layanan.html -> /layanan (301, kecuali index)
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
 RewriteCond %1 !^index$ [NC]
@@ -22,3 +63,6 @@ ErrorDocument 500 /500.html
   </FilesMatch>
 </IfModule>
 RewriteRule ^vakum-tungau-([a-z]+)/?$ kota/vakum-tungau-$1.html [L]
+
+RedirectMatch 301 ^/harga\-jasa\-vakum\-tungau\-kasur\-dan\-sofa/?$ /layanan
+RedirectMatch 301 ^/tag/jasa\-vakum\-kasur/?$ /artikel

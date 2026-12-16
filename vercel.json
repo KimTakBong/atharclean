@@ -2,14 +2,232 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/vakum-tungau-:kota", "destination": "/kota/vakum-tungau-:kota" }
+    {
+      "source": "/vakum-tungau-:kota",
+      "destination": "/kota/vakum-tungau-:kota"
+    }
   ],
   "headers": [
     {
       "source": "/img/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery-jasa-vakum",
+      "destination": "/#galeri",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/vacuum-kasur",
+      "destination": "/hydrovakum",
+      "statusCode": 301
+    },
+    {
+      "source": "/vacuum-karpet-untuk-kenyamanan-rumah",
+      "destination": "/hydrovakum",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vakum-debu-dan-tungau",
+      "destination": "/hydrovakum",
+      "statusCode": 301
+    },
+    {
+      "source": "/vacuum-gorden",
+      "destination": "/hydrovakum",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-cuci-kasur",
+      "destination": "/ultimate-wash",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vakum-kasur",
+      "destination": "/hydrovakum",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-akum-debu-dan-tungau-di-kasur",
+      "destination": "/hydrovakum",
+      "statusCode": 301
+    },
+    {
+      "source": "/vacuum-tungau-dan-debu-di-depok",
+      "destination": "/vakum-tungau-depok",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-cuci-sofa-jakarta",
+      "destination": "/artikel/jasa-cuci-sofa-jakarta",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vacuum-tungau-kasur",
+      "destination": "/artikel/jasa-vacuum-tungau-kasur",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vacuum-kasur-jakarta-terbaik",
+      "destination": "/artikel/jasa-vacuum-kasur-jakarta-terbaik",
+      "statusCode": 301
+    },
+    {
+      "source": "/bahaya-debu-dan-tungau",
+      "destination": "/artikel/bahaya-debu-dan-tungau",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vakum-kasur-terdekat",
+      "destination": "/artikel/jasa-vakum-kasur-terdekat",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vakum-kasur-busa-terbaik",
+      "destination": "/artikel/jasa-vakum-kasur-busa-terbaik",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vacuum-tungau-jakarta",
+      "destination": "/artikel/jasa-vacuum-tungau-jakarta",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-tungau-dan-debu-pada-kasur",
+      "destination": "/artikel/blog-tungau-dan-debu-pada-kasur",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vacuum",
+      "destination": "/artikel/jasa-vacuum",
+      "statusCode": 301
+    },
+    {
+      "source": "/gatal-gatal-saat-bangun-tidur",
+      "destination": "/artikel/gatal-gatal-saat-bangun-tidur",
+      "statusCode": 301
+    },
+    {
+      "source": "/cara-membersihkan-tungau-dan-debu-pada-soft-furniture-di-rumah",
+      "destination": "/artikel/cara-membersihkan-tungau-dan-debu-pada-soft-furniture-di-rumah",
+      "statusCode": 301
+    },
+    {
+      "source": "/dari-mana-datangnya-tungau-kasur",
+      "destination": "/artikel/dari-mana-datangnya-tungau-kasur",
+      "statusCode": 301
+    },
+    {
+      "source": "/jangan-asal-cuci-kasur-hydrovakum-lebih-direkomendasikan",
+      "destination": "/artikel/jangan-asal-cuci-kasur-hydrovakum-lebih-direkomendasikan",
+      "statusCode": 301
+    },
+    {
+      "source": "/tips-design-kamar-tidur-kamu-agar-lebih-nyaman",
+      "destination": "/artikel/tips-design-kamar-tidur-kamu-agar-lebih-nyaman",
+      "statusCode": 301
+    },
+    {
+      "source": "/kenali-ciri-alergi-debu-dan-cara-menanganinya",
+      "destination": "/artikel/kenali-ciri-alergi-debu-dan-cara-menanganinya",
+      "statusCode": 301
+    },
+    {
+      "source": "/penyakit-asma-hindari-tungau-dan-debu-rumah",
+      "destination": "/artikel/penyakit-asma-hindari-tungau-dan-debu-rumah",
+      "statusCode": 301
+    },
+    {
+      "source": "/berapa-lama-tungau-hidup-dikasur-kita",
+      "destination": "/artikel/berapa-lama-tungau-hidup-dikasur-kita",
+      "statusCode": 301
+    },
+    {
+      "source": "/rumah-nyaman",
+      "destination": "/artikel/rumah-nyaman",
+      "statusCode": 301
+    },
+    {
+      "source": "/cara-mencegah-datangnya-kutu-kasur",
+      "destination": "/artikel/cara-mencegah-datangnya-kutu-kasur",
+      "statusCode": 301
+    },
+    {
+      "source": "/anak-tiba-tiba-gatal-awas-bisa-jadi-gejala-alergi-tungau",
+      "destination": "/artikel/anak-tiba-tiba-gatal-awas-bisa-jadi-gejala-alergi-tungau",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vacuum-tungau-dan-debu",
+      "destination": "/artikel/jasa-vacuum-tungau-dan-debu",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vacuum-kasur-terdekat",
+      "destination": "/artikel/jasa-vacuum-kasur-terdekat",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-vacuum-kasur-jakarta-terdekat",
+      "destination": "/artikel/jasa-vacuum-kasur-jakarta-terdekat",
+      "statusCode": 301
+    },
+    {
+      "source": "/cara-mengatasi-alergi-debu",
+      "destination": "/artikel/cara-mengatasi-alergi-debu",
+      "statusCode": 301
+    },
+    {
+      "source": "/harga-jasa-vacuum-kasur-untuk-bersihkan-tungau",
+      "destination": "/artikel/harga-jasa-vacuum-kasur-untuk-bersihkan-tungau",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-cuci-kasur-jakarta",
+      "destination": "/artikel/jasa-cuci-kasur-jakarta",
+      "statusCode": 301
+    },
+    {
+      "source": "/batuk-yang-tak-kunjung-sembuh",
+      "destination": "/artikel/batuk-yang-tak-kunjung-sembuh",
+      "statusCode": 301
+    },
+    {
+      "source": "/cara-mencuci-kasur",
+      "destination": "/artikel/cara-mencuci-kasur",
+      "statusCode": 301
+    },
+    {
+      "source": "/jasa-pembersih-kasur",
+      "destination": "/artikel/jasa-pembersih-kasur",
+      "statusCode": 301
+    },
+    {
+      "source": "/harga-jasa-vakum-tungau-kasur-dan-sofa",
+      "destination": "/layanan",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/jasa-vakum-kasur",
+      "destination": "/artikel",
+      "statusCode": 301
     }
   ]
 }
