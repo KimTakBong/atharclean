@@ -22,6 +22,12 @@
 - [Beranda AtharClean](https://atharclean.id/): Jasa vakum tungau dan cuci kasur, area, harga mulai, FAQ
 - [Layanan & Harga](https://atharclean.id/layanan): Pricelist lengkap 65 item dalam 10 kategori
 
+## Detail layanan
+- [Hydrovakum](https://atharclean.id/hydrovakum): Hydrovakum AtharClean: vakum tungau 20.000 rpm sampai kedalaman 20 cm, berulang sampai air mendekati jernih, 100% kering. Mulai Rp10.000.
+- [Ultimate Wash](https://atharclean.id/ultimate-wash): Ultimate Wash AtharClean: cuci kasur dan sofa surface cleaning, kebasahan hanya 20–30%, kering di bawah 24 jam. Mulai Rp20.000.
+- [Antibacterial Spray](https://atharclean.id/antibacterial-spray): Antibacterial Spray AtharClean: semprotan antibakteri food grade setelah vakum, aman untuk bayi, anak, dan seluruh keluarga.
+- [UV-C + Ozone](https://atharclean.id/uv-c-ozone): UV-C + Ozone AtharClean: sterilisasi ruangan dengan sinar UV dan ozone untuk membunuh bakteri dan virus di udara dan permukaan.
+
 ## About / Canonical Entity
 - Nama legal: CV Atharklin Indonesia
 - Nama brand: AtharClean (Atharclean Indonesia)
