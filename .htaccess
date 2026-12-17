@@ -1,5 +1,8 @@
+Options -Indexes
+DirectorySlash Off
 # Apache (hosting WordPress owner): clean URL tanpa .html
 RewriteEngine On
+RewriteRule ^artikel/?$ artikel.html [L]
 # URL lama WordPress -> URL baru (301), dari redirect-map.md audit 2026-12-16
 RedirectMatch 301 ^/about/?$ /
 RedirectMatch 301 ^/gallery\-jasa\-vakum/?$ /#galeri
