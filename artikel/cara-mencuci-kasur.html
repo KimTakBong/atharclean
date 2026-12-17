@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cara Mencuci Kasur yang Benar, Tanpa Merusak Busa | AtharClean</title><meta name="description" content="Kasur tidak boleh dicuci basah sampai ke busa. Ini cara mencuci kasur yang benar dan aman untuk jangka panjang.">
+<title>Cara Mencuci Kasur Tanpa Merusak Busa | AtharClean</title><meta name="description" content="Kasur tidak boleh dicuci basah sampai ke busa. Ini cara mencuci kasur yang benar dan aman untuk jangka panjang.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://atharclean.id/artikel/cara-mencuci-kasur">
 <meta property="og:type" content="article"><meta property="og:site_name" content="AtharClean"><meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Cara Mencuci Kasur yang Benar, Tanpa Merusak Busa"><meta property="og:description" content="Kasur tidak boleh dicuci basah sampai ke busa. Ini cara mencuci kasur yang benar dan aman untuk jangka panjang."><meta property="og:url" content="https://atharclean.id/artikel/cara-mencuci-kasur">
@@ -78,7 +78,7 @@ header nav a{padding:7px 13px;border-radius:999px;transition:background-color .4
  function build(fill){
    var url=new URL(pending),text=url.searchParams.get('text')||'';
    if(fill)text=text.replace(/Nama:.*\nAlamat:.*$/,'Nama: '+nama.value.trim()+'\nAlamat: '+alamat.value.trim());
-   url.searchParams.set('text',text);return url.toString();
+   url.searchParams.set('text',text);return url.toString().replace(/\+/g,'%20');
  }
  function sync(){
    if(!pending)return;

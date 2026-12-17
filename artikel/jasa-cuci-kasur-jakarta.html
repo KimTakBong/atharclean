@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jasa Cuci Kasur Jakarta Profesional dan Terpercaya | AtharClean</title><meta name="description" content="Cuci kasur di Jakarta dengan metode surface cleaning berkebasahan rendah. Noda berkurang, kasur cepat kering.">
+<title>Jasa Cuci Kasur Jakarta Profesional | AtharClean</title><meta name="description" content="Cuci kasur di Jakarta dengan metode surface cleaning berkebasahan rendah. Noda berkurang, kasur cepat kering.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://atharclean.id/artikel/jasa-cuci-kasur-jakarta">
 <meta property="og:type" content="article"><meta property="og:site_name" content="AtharClean"><meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Jasa Cuci Kasur Jakarta Profesional dan Terpercaya"><meta property="og:description" content="Cuci kasur di Jakarta dengan metode surface cleaning berkebasahan rendah. Noda berkurang, kasur cepat kering."><meta property="og:url" content="https://atharclean.id/artikel/jasa-cuci-kasur-jakarta">
@@ -78,7 +78,7 @@ header nav a{padding:7px 13px;border-radius:999px;transition:background-color .4
  function build(fill){
    var url=new URL(pending),text=url.searchParams.get('text')||'';
    if(fill)text=text.replace(/Nama:.*\nAlamat:.*$/,'Nama: '+nama.value.trim()+'\nAlamat: '+alamat.value.trim());
-   url.searchParams.set('text',text);return url.toString();
+   url.searchParams.set('text',text);return url.toString().replace(/\+/g,'%20');
  }
  function sync(){
    if(!pending)return;
