@@ -626,5 +626,5 @@ function from(btn){var r=btn.getBoundingClientRect();return{transform:'translate
 window.openCart=function(btn){btn=btn&&btn.getBoundingClientRect?btn:b;d.classList.add('open');bg.classList.add('open');d.animate([from(btn),{transform:'none',borderRadius:'0',opacity:1}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'})};
 window.closeCart=function(){var a=d.animate([{transform:'none',opacity:1},{transform:from(b).transform,borderRadius:'0',opacity:0}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});bg.classList.remove('open');a.onfinish=function(){d.classList.remove('open');a.cancel()}};
 b.addEventListener('click',function(){openCart(b)});f.addEventListener('click',function(){openCart(f)});
-document.getElementById('closeCart').addEventListener('click',closeCart);bg.addEventListener('click',closeCart);})();</script></body>
+document.getElementById('closeCart').addEventListener('click',closeCart);bg.addEventListener('click',closeCart);})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me/6285351242936"]');if(a){window.dataLayer=window.dataLayer||[];dataLayer.push({event:'whatsapp_click',page_path:location.pathname,link_text:(a.textContent||'').trim().slice(0,60)})}});</script></body>
 </html>
