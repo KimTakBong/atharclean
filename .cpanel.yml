@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/rsync -a --exclude='.git' --exclude='.cpanel.yml' --exclude='_wordpress-lama' --exclude='.well-known' --exclude='cgi-bin' ./ $DEPLOYPATH
+    - /bin/chmod 755 $DEPLOYPATH
