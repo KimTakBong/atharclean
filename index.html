@@ -197,8 +197,8 @@ if(ANALYTICS.ga4){const s=document.createElement('script');s.async=true;s.src='h
 if(ANALYTICS.metaPixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',ANALYTICS.metaPixel);fbq('track','PageView');}
 function trackEvent(name,params){window.dataLayer=window.dataLayer||[];dataLayer.push(Object.assign({event:name},params||{}));if(window.gtag)gtag('event',name,params||{});if(window.fbq)fbq('trackCustom',name,params||{});}
 document.addEventListener('click',function(e){const a=e.target.closest('a');if(!a)return;const href=a.href||'';
- if(a.id==='bioGo')trackEvent('whatsapp_submit',{method:'form_biodata'});
- else if(a.id==='bioSkip')trackEvent('whatsapp_submit',{method:'lewati'});
+ if(a.id==='bioGo')trackEvent('whatsapp_click',{method:'form_biodata'});
+ else if(a.id==='bioSkip')trackEvent('whatsapp_click',{method:'lewati'});
  else if(href.includes('wa.me'))trackEvent('whatsapp_click',{label:(a.textContent||'').trim().slice(0,60)});
  else if(/layanan\.html/.test(href))trackEvent('view_layanan');},true);
 </script>
