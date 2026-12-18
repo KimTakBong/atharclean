@@ -2,6 +2,9 @@ Options -Indexes
 DirectorySlash Off
 # Apache (hosting WordPress owner): clean URL tanpa .html
 RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://atharclean.id%{REQUEST_URI} [R=301,L]
 RewriteRule ^artikel/?$ artikel.html [L]
 # URL lama WordPress -> URL baru (301), dari redirect-map.md audit 2026-12-16
 RedirectMatch 301 ^/about/?$ /
