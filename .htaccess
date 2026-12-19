@@ -80,3 +80,6 @@ RedirectMatch 301 ^/tag/jasa\-vakum\-kasur/?$ /artikel
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
+
+# Blokir WordPress lama dari publik
+RewriteRule ^_wordpress-lama(/.*)?$ - [F,L]
