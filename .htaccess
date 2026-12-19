@@ -1,6 +1,7 @@
 Options -Indexes
 DirectorySlash Off
 # Apache (hosting WordPress owner): clean URL tanpa .html
+RedirectMatch 403 ^/_wordpress-lama(/.*)?$
 RewriteEngine On
 RewriteRule ^_wordpress-lama(/.*)?$ - [F,L]
 RewriteCond %{HTTPS} off [OR]
