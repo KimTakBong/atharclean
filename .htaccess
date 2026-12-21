@@ -9,9 +9,9 @@ RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://atharclean.id%{REQUEST_URI} [R=301,L]
 RewriteRule ^artikel/?$ artikel.html [L]
 # URL lama WordPress -> URL baru (301), dari redirect-map.md audit 2026-12-16
-RedirectMatch 301 ^/about/?$ /
+RedirectMatch 301 ^/about/?$ /tentang
 RedirectMatch 301 ^/gallery\-jasa\-vakum/?$ /#galeri
-RedirectMatch 301 ^/contact\-us/?$ /
+RedirectMatch 301 ^/contact\-us/?$ /kontak
 RedirectMatch 301 ^/vacuum\-kasur/?$ /hydrovakum
 RedirectMatch 301 ^/vacuum\-karpet\-untuk\-kenyamanan\-rumah/?$ /hydrovakum
 RedirectMatch 301 ^/jasa\-vakum\-debu\-dan\-tungau/?$ /hydrovakum
