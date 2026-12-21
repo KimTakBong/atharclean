@@ -87,3 +87,7 @@ RedirectMatch 301 ^/laundry\-sofa\-jakarta/?$ /jasa-cuci-sofa
 RedirectMatch 301 ^/cuci\-sofa\-jakarta/?$ /jasa-cuci-sofa
 RedirectMatch 301 ^/cuci\-springbed\-surabaya/?$ /vakum-tungau-surabaya
 RedirectMatch 301 ^/laundry\-karpet\-surabaya/?$ /vakum-tungau-surabaya
+RedirectMatch 301 ^/cuci\-sofa\-surabaya/?$ /vakum-tungau-surabaya
+RedirectMatch 301 ^/laundry\-sofa\-tangerang/?$ /vakum-tungau-tangerang
+RedirectMatch 301 ^/cuci\-sofa\-bekasi/?$ /vakum-tungau-bekasi
+RedirectMatch 301 ^/cuci\-springbed\-jakarta/?$ /vakum-tungau-jakarta
