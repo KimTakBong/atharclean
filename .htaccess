@@ -82,3 +82,8 @@ RedirectMatch 301 ^/tag/jasa\-vakum\-kasur/?$ /artikel
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
+RedirectMatch 301 ^/laundry\-sofa\-surabaya/?$ /vakum-tungau-surabaya
+RedirectMatch 301 ^/laundry\-sofa\-jakarta/?$ /jasa-cuci-sofa
+RedirectMatch 301 ^/cuci\-sofa\-jakarta/?$ /jasa-cuci-sofa
+RedirectMatch 301 ^/cuci\-springbed\-surabaya/?$ /vakum-tungau-surabaya
+RedirectMatch 301 ^/laundry\-karpet\-surabaya/?$ /vakum-tungau-surabaya
