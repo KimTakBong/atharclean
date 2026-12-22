@@ -2,6 +2,11 @@ Options -Indexes
 DirectorySlash Off
 # Apache (hosting WordPress owner): clean URL tanpa .html
 RedirectMatch 403 ^/_wordpress-lama(/.*)?$
+RedirectMatch 301 ^/jasa-cuci-karpet-terdekat/?$ /jasa-vakum-karpet
+RedirectMatch 301 ^/jasa-cuci-sofa-(tangerang|surabaya|bekasi|depok)/?$ /jasa-cuci-sofa
+RedirectMatch 301 ^/jasa-cuci-sofa-jakarta-barat/?$ /jasa-cuci-sofa
+RedirectMatch 301 ^/jasa-sedot-tungau-jakarta/?$ /vakum-tungau-jakarta
+RedirectMatch 301 ^/layanan/jasa-cuci-sofa/?$ /jasa-cuci-sofa
 RewriteEngine On
 RewriteRule ^_wordpress-lama(/.*)?$ - [F,L]
 RewriteCond %{HTTPS} off [OR]
