@@ -7,6 +7,12 @@ RedirectMatch 301 ^/jasa-cuci-sofa-(tangerang|surabaya|bekasi|depok)/?$ /jasa-cu
 RedirectMatch 301 ^/jasa-cuci-sofa-jakarta-barat/?$ /jasa-cuci-sofa
 RedirectMatch 301 ^/jasa-sedot-tungau-jakarta/?$ /vakum-tungau-jakarta
 RedirectMatch 301 ^/layanan/jasa-cuci-sofa/?$ /jasa-cuci-sofa
+RedirectMatch 301 ^/jasa-vacuum-kasur-jakarta/?$ /vakum-tungau-jakarta
+RedirectMatch 301 ^/jasa-vakum-sofa-jakarta/?$ /jasa-cuci-sofa
+RedirectMatch 301 ^/harga/?$ /layanan
+RedirectMatch 301 ^/area-layanan/?$ /
+RedirectMatch 301 ^/tentang-kami/?$ /tentang
+RedirectMatch 301 ^/jasa-(cleaning-service|bersih-rumah)-surabaya/?$ /vakum-tungau-surabaya
 RewriteEngine On
 RewriteRule ^_wordpress-lama(/.*)?$ - [F,L]
 RewriteCond %{HTTPS} off [OR]
