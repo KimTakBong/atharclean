@@ -1,9 +1,9 @@
 {
-  "versionCode": 41,
-  "versionName": "v1.7.0",
+  "versionCode": 42,
+  "versionName": "v1.7.1",
   "min_version_code": 24,
   "force": false,
   "apk_url": "https://app.atharclean.id/public/cleaner_atharclean.apk",
-  "catatan": "v1.7.0, push notification dari admin ke HP cleaner.",
+  "catatan": "v1.7.1, login Email + Password.",
   "catatan_force": ""
 }
