@@ -1,7 +1,11 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/public_html/
-    - tar --exclude='.git' --exclude='.cpanel.yml' --exclude='_wordpress-lama' --exclude='.well-known' --exclude='cgi-bin' --exclude='*.md' --exclude='vercel.json' --exclude='_redirects' -cf - . | tar -xf - -C $DEPLOYPATH
-    - /bin/rm -f $DEPLOYPATH/*.md $DEPLOYPATH/vercel.json $DEPLOYPATH/_redirects
-    - /bin/chmod 755 $DEPLOYPATH
+    - export PUB=$HOME/public_html/
+    - export ADM=$HOME/public_html/app.atharclean.id/
+    - mkdir -p $ADM
+    - tar --exclude='.git' -cf - -C public . | tar -xf - -C $PUB
+    - tar --exclude='api/config.php' --exclude='data/app.sqlite' --exclude='invoices/*.pdf' -cf - -C admin . | tar -xf - -C $ADM
+    - /bin/chmod 755 $PUB $ADM
+    - find $PUB -maxdepth 1 -type f -exec chmod 644 {} +
+    - find $ADM -type f -exec chmod 644 {} +

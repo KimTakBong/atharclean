@@ -1,28 +1,11 @@
-# AtharClean
+# AtharClean — 1 Project PHP Vanilla
 
-Website AtharClean (CV Atharklin Indonesia) — jasa vakum tungau & cuci kasur Hydrovakum 20.000 rpm.
-Area layanan: Jakarta, Bogor, Depok, Tangerang, Bekasi, Surabaya.
-WhatsApp admin: +62 853-5124-2936 · Instagram: @atharclean.id
+Satu repo, satu project, tetap cPanel Fahmi. Tanpa framework, tanpa Cloudflare.
 
-Live preview: https://atharclean.vercel.app
-Domain asli: https://atharclean.id (deploy cPanel menunggu persetujuan owner)
+- `public/` — atharclean.id public page. HTML static identik SEO/GEO, di-deploy ke `public_html/`.
+- `admin/` — app.atharclean.id admin login + API PHP + PDF + APK/version, di-deploy ke `public_html/app.atharclean.id/`.
+- `shared/` — config bersama (sample saja). Secret asli `admin/api/config.php` hanya di server, tidak di repo, tidak ditimpa deploy.
+- `android/` — source Kotlin native. API tetap `app.atharclean.id/api/api.php`, kompatibel.
+- `.cpanel.yml` — push GitHub auto-deploy public + admin sekaligus. Sesudah setup Git di cPanel sekali, update cukup push, tanpa browser cPanel manual.
 
-## Struktur
-
-- `index.html` — homepage (Design 1)
-- `layanan.html` — layanan & pricelist, keranjang, checkout WhatsApp
-- `artikel.html` + `artikel/` — daftar dan 6 artikel
-- `kota/` — 6 halaman per kota, URL tetap `/vakum-tungau-<kota>` lewat rewrite
-- `index-2.html` … `index-5.html`, `layanan-2.html` … `layanan-5.html` — design alternatif (noindex, untuk re-check client)
-- `404.html`, `403.html`, `500.html` — halaman error
-- `img/` — semua gambar (WebP)
-- `llms.txt`, `robots.txt`, `sitemap.xml` — SEO/GEO
-- `rules.md` — aturan landing page
-- `go-live-checklist.md` — checklist deploy atharclean.id
-
-## Catatan
-
-- Situs statis murni, tanpa backend/database.
-- Order lewat WhatsApp dengan modal nama + alamat.
-- Gambar baru di-upload lewat GitHub web ke `img/`, teks di-push biasa. Vercel auto-deploy dari branch `main`.
-- Ganti gambar yang sudah ada wajib cache-bust `?v=N` (cache immutable 1 tahun).
+Database: MySQL existing yang sama (config server). Public page tidak butuh DB demi speed/SEO.

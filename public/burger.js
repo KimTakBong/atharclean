@@ -1,0 +1,2 @@
+var burger=document.getElementById('burger'),mainNav=document.getElementById('mainNav');
+burger.addEventListener('click',function(){var o=mainNav.classList.toggle('open');burger.setAttribute('aria-expanded',o);});

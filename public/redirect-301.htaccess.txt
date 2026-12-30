@@ -1,0 +1,55 @@
+# AtharClean 301 URL lama WordPress -> situs baru (2026-12-14)
+# Pasang SEBELUM rule clean-URL di .htaccess cPanel saat deploy atharclean.id.
+# 50 URL konten dari sitemap Yoast lama. Attachment (206) sengaja belum di-redirect.
+RedirectMatch 301 ^/vacuum-tungau-dan-debu-di-depok/?$ /layanan
+RedirectMatch 301 ^/sterilisasi-ruangan/?$ /layanan
+RedirectMatch 301 ^/vacuum-kasur/?$ /layanan
+RedirectMatch 301 ^/vacuum-karpet-untuk-kenyamanan-rumah/?$ /layanan
+RedirectMatch 301 ^/jasa-vakum-debu-dan-tungau/?$ /layanan
+RedirectMatch 301 ^/vacuum-gorden/?$ /layanan
+RedirectMatch 301 ^/jasa-cuci-kasur/?$ /layanan
+RedirectMatch 301 ^/jasa-vakum-kasur/?$ /layanan
+RedirectMatch 301 ^/jasa-akum-debu-dan-tungau-di-kasur/?$ /layanan
+RedirectMatch 301 ^/jasa-cuci-sofa-jakarta/?$ /layanan
+RedirectMatch 301 ^/jasa-vacuum-tungau-kasur/?$ /layanan
+RedirectMatch 301 ^/jasa-vacuum-kasur-jakarta-terbaik/?$ /layanan
+RedirectMatch 301 ^/jasa-vakum-kasur-terdekat/?$ /layanan
+RedirectMatch 301 ^/jasa-vakum-kasur-busa-terbaik/?$ /layanan
+RedirectMatch 301 ^/jasa-vacuum-tungau-jakarta/?$ /layanan
+RedirectMatch 301 ^/jasa-vacuum/?$ /layanan
+RedirectMatch 301 ^/jasa-vacuum-tungau-dan-debu/?$ /layanan
+RedirectMatch 301 ^/jasa-vacuum-kasur-terdekat/?$ /layanan
+RedirectMatch 301 ^/jasa-vacuum-kasur-jakarta-terdekat/?$ /layanan
+RedirectMatch 301 ^/jasa-cuci-kasur-jakarta/?$ /layanan
+RedirectMatch 301 ^/jasa-pembersih-kasur/?$ /layanan
+RedirectMatch 301 ^/about/?$ /
+RedirectMatch 301 ^/gallery-jasa-vakum/?$ /
+RedirectMatch 301 ^/gallery/?$ /
+RedirectMatch 301 ^/contact-us/?$ /
+RedirectMatch 301 ^/home/?$ /
+RedirectMatch 301 ^/elementor-hf/header/?$ /
+RedirectMatch 301 ^/category/uncategorized/?$ /artikel
+RedirectMatch 301 ^/category/blog/?$ /artikel
+RedirectMatch 301 ^/tag/jasa-vacuum-tungau-dan-debu-jakarta/?$ /artikel
+RedirectMatch 301 ^/tag/jasa-vacuum-tungau-jakarta/?$ /artikel
+RedirectMatch 301 ^/tag/jasa-vacuum-tungau-kasur/?$ /artikel
+RedirectMatch 301 ^/tag/jasa-vacuum/?$ /artikel
+RedirectMatch 301 ^/tips-design-kamar-tidur-kamu-agar-lebih-nyaman/?$ /artikel
+RedirectMatch 301 ^/rumah-nyaman/?$ /artikel
+RedirectMatch 301 ^/harga-jasa-vacuum-kasur-untuk-bersihkan-tungau/?$ /artikel/harga-vakum-tungau-2026
+RedirectMatch 301 ^/jangan-asal-cuci-kasur-hydrovakum-lebih-direkomendasikan/?$ /artikel/hydrovakum-vs-vakum-biasa
+RedirectMatch 301 ^/cara-mencuci-kasur/?$ /artikel/hydrovakum-vs-vakum-biasa
+RedirectMatch 301 ^/penyakit-asma-hindari-tungau-dan-debu-rumah/?$ /artikel/vakum-tungau-bayi-asma
+RedirectMatch 301 ^/gatal-gatal-saat-bangun-tidur/?$ /artikel/kenapa-kasur-bikin-gatal
+RedirectMatch 301 ^/anak-tiba-tiba-gatal-awas-bisa-jadi-gejala-alergi-tungau/?$ /artikel/kenapa-kasur-bikin-gatal
+RedirectMatch 301 ^/cara-mencegah-datangnya-kutu-kasur/?$ /artikel/kenapa-kasur-bikin-gatal
+RedirectMatch 301 ^/kenali-ciri-alergi-debu-dan-cara-menanganinya/?$ /artikel/kenapa-kasur-bikin-gatal
+RedirectMatch 301 ^/cara-mengatasi-alergi-debu/?$ /artikel/kenapa-kasur-bikin-gatal
+RedirectMatch 301 ^/batuk-yang-tak-kunjung-sembuh/?$ /artikel/kenapa-kasur-bikin-gatal
+RedirectMatch 301 ^/bahaya-debu-dan-tungau/?$ /artikel/berapa-sering-vakum-kasur
+RedirectMatch 301 ^/blog-tungau-dan-debu-pada-kasur/?$ /artikel/berapa-sering-vakum-kasur
+RedirectMatch 301 ^/dari-mana-datangnya-tungau-kasur/?$ /artikel/berapa-sering-vakum-kasur
+RedirectMatch 301 ^/berapa-lama-tungau-hidup-dikasur-kita/?$ /artikel/berapa-sering-vakum-kasur
+RedirectMatch 301 ^/cara-membersihkan-tungau-dan-debu-pada-soft-furniture-di-rumah/?$ /artikel/berapa-sering-vakum-kasur
+# Kandidat attachment numerik, JANGAN aktifkan sebelum cek Search Console:
+# RedirectMatch 301 ^/[^/]+/[0-9]+/?$ /

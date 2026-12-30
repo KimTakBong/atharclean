@@ -1,0 +1,10 @@
+# Error page AtharClean buat subdomain app. API/dashboard/version/APK tidak diubah.
+ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html
+ErrorDocument 500 /500.html
+DirectoryIndex index.html
+# CSP dashboard: warisan .htaccess situs utama memblokir iframe blob PDF.
+# Khusus app: izinkan frame blob (preview PDF) saja, sisanya tetap ketat.
+<IfModule mod_headers.c>
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src blob:; object-src blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>

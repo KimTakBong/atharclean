@@ -1,0 +1,6 @@
+admin/api/config.php
+admin/data/app.sqlite
+admin/invoices/*.pdf
+*.keystore
+android/build/
+.DS_Store
