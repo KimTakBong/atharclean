@@ -725,10 +725,11 @@ function vbarLayanan(rows){
  return `<div class="chart-wrap" style="flex:1;display:flex"><div class="chart-tip" role="status"></div>
   <div class="vbars" role="img" aria-label="Bar chart top layanan">${bars}</div></div>`;
 }
+function topHintText(){return ({total:'Berdasarkan income',qty:'Berdasarkan qty dipesan',orders:'Berdasarkan banyak invoice'}[topMode]||'Berdasarkan income')+' · klik batang buat daftar invoicenya.';}
 function setTopMode(m){topMode=m;
  document.querySelectorAll('[data-topmode]').forEach(b=>b.classList.toggle('active',b.dataset.topmode===m));
  const el=$('#topLayananBody');if(el&&lastChart)el.innerHTML=vbarLayanan(lastChart.top_layanan);
- const hint=$('#topLayananHint');if(hint)hint.textContent=({total:'Berdasarkan income',qty:'Berdasarkan qty dipesan',orders:'Berdasarkan banyak invoice'}[m])+' · klik batang buat daftar invoicenya.';
+ const hint=$('#topLayananHint');if(hint)hint.textContent=topHintText();
 }
 /* ---------- Modal daftar invoice generik ---------- */
 function invListModal(title,sub,rows){
@@ -879,6 +880,7 @@ function drawReportCards(chart,r){
  set('#statusHint',periodeLabel+' · '+rentang+'. Kiri sudah bayar, kanan belum lunas. Klik buat daftar invoicenya.');
  set('#statusBody',statusPembayaran(chart));
  set('#topLayananBody',vbarLayanan(chart.top_layanan));
+ const th=$('#topLayananHint');if(th)th.textContent=topHintText();
  if(me.role==='admin'){
   set('#cleanerHint','Pendapatan + jumlah invoice '+periodeLabel+', buat seimbangkan load kerja. Klik cleaner buat daftar invoicenya.');
   set('#cleanerBody',pieCleaner(chart.cleaner_top,false));
@@ -1105,7 +1107,7 @@ async function viewReport(){
      <div id="statusBody"></div>
     </section>
     <section class="chart-card"><div class="card-head top-service-head"><div><h2>Top layanan</h2>
-     <p class="hint" id="topLayananHint">Berdasarkan income · klik batang buat daftar invoicenya.</p></div>
+     <p class="hint" id="topLayananHint">${topHintText()}</p></div>
      <span class="seg sm" role="group" aria-label="Filter top layanan">
       ${[['total','Income'],['qty','Qty'],['orders','Invoice']].map(([k,l])=>`<button data-topmode="${k}" class="${topMode===k?'active':''}" onclick="setTopMode('${k}')">${l}</button>`).join('')}
      </span></div>
