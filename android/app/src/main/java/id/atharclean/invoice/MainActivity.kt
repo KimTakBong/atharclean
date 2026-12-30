@@ -38,6 +38,7 @@ import android.view.animation.PathInterpolator
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import com.google.firebase.messaging.FirebaseMessaging
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -1053,7 +1054,7 @@ class MainActivity : Activity() {
         if (cookies.isNotEmpty()) {
             showLoading("Memuat aplikasi…")
             api("GET", "me") { code, j ->
-                if (code == 200) { me = j.getJSONObject("user"); if (can("buat") || can("pricelist")) loadServices { showShell() } else showShell() }
+                if (code == 200) { me = j.getJSONObject("user"); daftarPush(); if (can("buat") || can("pricelist")) loadServices { showShell() } else showShell() }
                 else { cookies = ""; prefs().edit().remove("cookies").apply(); showLogin() }
             }
         } else showLogin()
@@ -1160,6 +1161,7 @@ masuk.isEnabled = true; masuk.text = tr("Masuk")
                 if (code == 200) {
                     me = j.getJSONObject("user")
                     if (remember.isChecked) prefs().edit().putString("cookies", cookies).apply()
+                    daftarPush()
                     if (can("buat") || can("pricelist")) loadServices { showShell() } else showShell()
                 } else err.text = errOf(j, "Login gagal")
             }
@@ -3640,6 +3642,24 @@ masuk.isEnabled = true; masuk.text = tr("Masuk")
     val VERSION_NAME: String get() = try {
         packageManager.getPackageInfo(packageName, 0).versionName ?: ""
     } catch (e: Exception) { "" }
+    // Daftar token FCM ke server sesudah login, biar admin bisa kirim push
+    // ke HP ini. Izin notifikasi diminta sekali buat semua role.
+    fun daftarPush() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"), 78)
+        }
+        try {
+            FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+                if (!token.isNullOrEmpty()) {
+                    prefs().edit().putString("fcm_token", token).apply()
+                    // cookies sesi saat ini (remember-me) dipakai FcmService.
+                    if (cookies.isNotEmpty()) prefs().edit().putString("cookies", cookies).apply()
+                    FcmService.registerToken(this, token)
+                }
+            }
+        } catch (e: Exception) { /* Firebase belum siap, dicoba login berikutnya */ }
+    }
     // Test push notification lokal (admin): channel + izin Android 13+.
     fun testPushNotification() {
         if (!isAdmin()) return

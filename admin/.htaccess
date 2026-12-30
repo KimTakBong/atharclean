@@ -10,7 +10,7 @@ ErrorDocument 500 /500.html
 RewriteEngine On
 # File internal tidak boleh diakses web
 RewriteRule ^(data|invoices)(/.*)?$ - [R=404,L]
-RewriteRule ^(schema\.sql|api/(config|config\.sample|pdf_lib)\.php)$ - [R=404,L]
+RewriteRule ^(schema\.sql|api/(config|config\.sample|pdf_lib)\.php|api/fcm-service-account\.json)$ - [R=404,L]
 # /public dan /public/ -> dashboard (satu arah, tidak loop)
 RewriteRule ^public/?$ / [R=301,L]
 RewriteRule ^index\.html$ / [R=301,L]

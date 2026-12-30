@@ -82,6 +82,8 @@ function migrate($pdo){
   try{ $pdo->exec("DELETE FROM activity_logs WHERE action IN ('me','list','chart','rekap','customers','customer_detail','cari_customer','services','services_all','categories','invoice_detail','users','permissions','pembayaran_info','logs','clients')"); }catch(Throwable $e){}
   $pdo->exec("CREATE TABLE IF NOT EXISTS request_hits(id ".(is_mysql($pdo)?'INT AUTO_INCREMENT':'INTEGER')." PRIMARY KEY".(is_mysql($pdo)?'':' AUTOINCREMENT').",ip VARCHAR(64),action VARCHAR(64),hit_at $vi)");
   $pdo->exec("CREATE TABLE IF NOT EXISTS group_permissions(role VARCHAR(32) NOT NULL,menu VARCHAR(32) NOT NULL,allowed $vi DEFAULT 0,PRIMARY KEY(role,menu))");
+  $pdo->exec("CREATE TABLE IF NOT EXISTS push_tokens(id ".(is_mysql($pdo)?'INT AUTO_INCREMENT':'INTEGER')." PRIMARY KEY".(is_mysql($pdo)?'':' AUTOINCREMENT').",user_id $vi NOT NULL,token VARCHAR(255) NOT NULL UNIQUE,device VARCHAR(120),platform VARCHAR(32) DEFAULT 'android',created_at ".(is_mysql($pdo)?'TIMESTAMP DEFAULT CURRENT_TIMESTAMP':'TEXT DEFAULT CURRENT_TIMESTAMP').",updated_at ".(is_mysql($pdo)?'TIMESTAMP DEFAULT CURRENT_TIMESTAMP':'TEXT DEFAULT CURRENT_TIMESTAMP').")");
+  $pdo->exec("CREATE TABLE IF NOT EXISTS push_notifications(id ".(is_mysql($pdo)?'INT AUTO_INCREMENT':'INTEGER')." PRIMARY KEY".(is_mysql($pdo)?'':' AUTOINCREMENT').",sender_id $vi,sender_nama VARCHAR(120),target_user_id $vi,target_label VARCHAR(120),title VARCHAR(120),body TEXT,sent_count $vi DEFAULT 0,fail_count $vi DEFAULT 0,status VARCHAR(32),created_at ".(is_mysql($pdo)?'TIMESTAMP DEFAULT CURRENT_TIMESTAMP':'TEXT DEFAULT CURRENT_TIMESTAMP').")");
   $ins=is_mysql($pdo)?'INSERT IGNORE':'INSERT OR IGNORE';
   // Migrasi hak lama riwayat+rekap -> report (boleh kalau salah satu boleh).
   // Dilakukan sebelum seed default supaya pilihan admin lama tidak tertimpa.
@@ -273,11 +275,11 @@ function migrate($pdo){
   }
 }
 // Hak akses per user group, dinamis dari server. Admin selalu bisa menu Akun (anti terkunci).
-function perm_menus(){ return ['buat','report','customer','cleaner','pricelist','hapus_kategori','akun','log','setting']; }
+function perm_menus(){ return ['buat','report','customer','cleaner','pricelist','hapus_kategori','akun','log','notifikasi','setting']; }
 function perm_defaults(){
   return [
-    'admin'=>['buat'=>true,'report'=>true,'customer'=>true,'cleaner'=>true,'akun'=>true,'pricelist'=>true,'hapus_kategori'=>true,'log'=>true,'setting'=>true],
-    'cleaner'=>['buat'=>true,'report'=>true,'customer'=>false,'cleaner'=>false,'akun'=>false,'pricelist'=>false,'hapus_kategori'=>false,'log'=>false,'setting'=>true],
+    'admin'=>['buat'=>true,'report'=>true,'customer'=>true,'cleaner'=>true,'akun'=>true,'pricelist'=>true,'hapus_kategori'=>true,'log'=>true,'notifikasi'=>true,'setting'=>true],
+    'cleaner'=>['buat'=>true,'report'=>true,'customer'=>false,'cleaner'=>false,'akun'=>false,'pricelist'=>false,'hapus_kategori'=>false,'log'=>false,'notifikasi'=>false,'setting'=>true],
   ];
 }
 function permissions_for($pdo,$role){
@@ -341,7 +343,7 @@ function ip_geo($pdo,$ip){
 }
 function log_activity($pdo,$u,$action,$detail=''){
   try{
-    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','update_customer'=>'Ubah customer','update_whatsapp'=>'Ubah nomor WhatsApp website','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset PIN','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi'];
+    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','update_customer'=>'Ubah customer','update_whatsapp'=>'Ubah nomor WhatsApp website','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset PIN','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi','send_push'=>'Kirim push notification','register_push_token'=>'Daftar token push notification'];
     $ua=substr($_SERVER['HTTP_USER_AGENT']??'',0,255);
     $ip=client_ip(); $geo=ip_geo($pdo,$ip);
     $pdo->prepare("INSERT INTO activity_logs(user_id,user_nama,user_role,source,action,detail,ip,user_agent,browser,device,location,lat,lon) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)")
@@ -374,6 +376,47 @@ function pembayaran_invoice($pdo,$inv){
   if($r['nomor']===''||$r['nama']==='') $r=pembayaran_info($pdo);
   $r['terisi']=($r['nomor']!=='' && $r['nama']!=='');
   return $r;
+}
+
+// Push notification cleaner via Firebase Cloud Messaging HTTP v1.
+// Service account key RAHASIA di api/fcm-service-account.json (server saja,
+// tidak masuk repo, diblokir .htaccess). Tanpa key, kirim ditolak jelas.
+function fcm_service_account(){
+  $f=__DIR__.'/fcm-service-account.json';
+  if(!is_readable($f)) return null;
+  $d=json_decode((string)file_get_contents($f),true);
+  return ($d && !empty($d['project_id']) && !empty($d['client_email']) && !empty($d['private_key']))?$d:null;
+}
+function fcm_b64url($s){ return rtrim(strtr(base64_encode($s),'+/','-_'),'='); }
+function fcm_access_token($sa){
+  $now=time();
+  $jwt=fcm_b64url(json_encode(['alg'=>'RS256','typ'=>'JWT'])).'.'.fcm_b64url(json_encode([
+    'iss'=>$sa['client_email'],'scope'=>'https://www.googleapis.com/auth/firebase.messaging',
+    'aud'=>'https://oauth2.googleapis.com/token','iat'=>$now,'exp'=>$now+3600]));
+  if(!openssl_sign($jwt,$sig,$sa['private_key'],OPENSSL_ALGO_SHA256)) return null;
+  $jwt.='.'.fcm_b64url($sig);
+  $ctx=stream_context_create(['http'=>['method'=>'POST','timeout'=>10,'ignore_errors'=>true,
+    'header'=>"Content-Type: application/x-www-form-urlencoded\r\n",
+    'content'=>http_build_query(['grant_type'=>'urn:ietf:params:oauth:grant-type:jwt-bearer','assertion'=>$jwt])]]);
+  $raw=@file_get_contents('https://oauth2.googleapis.com/token',false,$ctx);
+  $d=$raw?json_decode($raw,true):null;
+  return $d['access_token']??null;
+}
+function fcm_send_one($sa,$access,$token,$title,$body){
+  $payload=['message'=>['token'=>$token,
+    'notification'=>['title'=>$title,'body'=>$body],
+    'android'=>['priority'=>'HIGH','notification'=>['channel_id'=>'atharclean_push','sound'=>'default']],
+    'data'=>['type'=>'admin_push','title'=>$title,'body'=>$body]]];
+  $ctx=stream_context_create(['http'=>['method'=>'POST','timeout'=>10,'ignore_errors'=>true,
+    'header'=>"Content-Type: application/json\r\nAuthorization: Bearer $access\r\n",
+    'content'=>json_encode($payload)]]);
+  $raw=@file_get_contents('https://fcm.googleapis.com/v1/projects/'.urlencode($sa['project_id']).'/messages:send',false,$ctx);
+  $status=0;
+  foreach($http_response_header??[] as $h) if(preg_match('#^HTTP/\S+ (\d+)#',$h,$m)) $status=(int)$m[1];
+  $d=$raw?json_decode($raw,true):null;
+  $err=$d['error']['status']??'';
+  return ['ok'=>$status>=200&&$status<300,'status'=>$status,'error'=>$err,
+    'invalid'=>in_array($err,['UNREGISTERED','INVALID_ARGUMENT'],true)];
 }
 function require_perm($pdo,$menu){
   $u=require_auth($pdo);
@@ -435,6 +478,69 @@ try{
     $actor=current_user($pdo);
     if($actor && in_array($action,$critical,true)) log_activity($pdo,$actor,$action);
     elseif($actor) log_spam_check($pdo,$actor,$action);
+  }
+
+  if($action==='register_push_token' && $_SERVER['REQUEST_METHOD']==='POST'){
+    $u=require_auth($pdo); $in=body();
+    $token=trim((string)($in['token']??'')); $device=mb_substr(trim((string)($in['device']??'')),0,120);
+    if(strlen($token)<20||strlen($token)>255) out(['error'=>'Token notifikasi tidak valid.']);
+    if(is_mysql($pdo)) $pdo->prepare("INSERT INTO push_tokens(user_id,token,device,platform) VALUES(?,?,?,'android') ON DUPLICATE KEY UPDATE user_id=VALUES(user_id),device=VALUES(device),updated_at=CURRENT_TIMESTAMP")->execute([(int)$u['id'],$token,$device]);
+    else $pdo->prepare("INSERT INTO push_tokens(user_id,token,device,platform) VALUES(?,?,?,'android') ON CONFLICT(token) DO UPDATE SET user_id=excluded.user_id,device=excluded.device,updated_at=CURRENT_TIMESTAMP")->execute([(int)$u['id'],$token,$device]);
+    out(['ok'=>true]);
+  }
+  if($action==='unregister_push_token' && $_SERVER['REQUEST_METHOD']==='POST'){
+    $u=require_auth($pdo); $in=body();
+    $pdo->prepare("DELETE FROM push_tokens WHERE user_id=? AND token=?")->execute([(int)$u['id'],trim((string)($in['token']??''))]);
+    out(['ok'=>true]);
+  }
+  if($action==='push_targets'){
+    require_admin($pdo);
+    $rows=$pdo->query("SELECT u.id,u.nama,u.username,u.role,u.aktif,COUNT(t.id) token_count FROM users u LEFT JOIN push_tokens t ON t.user_id=u.id WHERE u.aktif=1 GROUP BY u.id,u.nama,u.username,u.role,u.aktif ORDER BY u.role DESC,u.nama")->fetchAll();
+    foreach($rows as &$r){ $r['id']=(int)$r['id']; $r['token_count']=(int)$r['token_count']; }
+    $hist=$pdo->query("SELECT id,sender_nama,target_label,title,body,sent_count,fail_count,status,created_at FROM push_notifications ORDER BY id DESC LIMIT 100")->fetchAll();
+    out(['targets'=>$rows,'history'=>$hist,'key_ready'=>fcm_service_account()!==null]);
+  }
+  if($action==='send_push' && $_SERVER['REQUEST_METHOD']==='POST'){
+    $actor=require_admin($pdo); $in=body();
+    $target=(int)($in['target_user_id']??0);
+    $title=mb_substr(trim((string)($in['title']??'')),0,120);
+    $bodyTxt=mb_substr(trim((string)($in['body']??'')),0,500);
+    if($title===''||$bodyTxt==='') out(['error'=>'Judul dan isi notifikasi wajib diisi.']);
+    if($target>0){
+      $st=$pdo->prepare("SELECT id,nama,role FROM users WHERE id=? AND aktif=1"); $st->execute([$target]); $tu=$st->fetch();
+      if(!$tu) out(['error'=>'Cleaner tujuan tidak ditemukan.']);
+      $label=$tu['nama'];
+      $st=$pdo->prepare("SELECT token FROM push_tokens WHERE user_id=?"); $st->execute([$target]);
+    }else{
+      $label='Semua cleaner';
+      $st=$pdo->query("SELECT t.token FROM push_tokens t JOIN users u ON u.id=t.user_id WHERE u.role='cleaner' AND u.aktif=1");
+    }
+    $tokens=array_column($st->fetchAll(),'token');
+    $sa=fcm_service_account();
+    if(!$sa){
+      $pdo->prepare("INSERT INTO push_notifications(sender_id,sender_nama,target_user_id,target_label,title,body,sent_count,fail_count,status) VALUES(?,?,?,?,?,?,0,?,'belum_terkonfigurasi')")
+        ->execute([(int)$actor['id'],$actor['nama'],$target?:null,$label,$title,$bodyTxt,count($tokens)]);
+      log_activity($pdo,$actor,'send_push','Push ke '.$label.' gagal: service account Firebase belum dipasang. Judul: '.$title);
+      http_response_code(503); out(['error'=>'Service account Firebase belum dipasang di server. Notifikasi belum terkirim.','key_ready'=>false,'token_count'=>count($tokens)]);
+    }
+    if(!$tokens) out(['error'=>'Belum ada HP cleaner terdaftar. Cleaner harus update aplikasi dan login dulu.','token_count'=>0]);
+    $access=fcm_access_token($sa);
+    if(!$access){
+      $pdo->prepare("INSERT INTO push_notifications(sender_id,sender_nama,target_user_id,target_label,title,body,sent_count,fail_count,status) VALUES(?,?,?,?,?,?,0,?,'gagal_auth')")
+        ->execute([(int)$actor['id'],$actor['nama'],$target?:null,$label,$title,$bodyTxt,count($tokens)]);
+      log_activity($pdo,$actor,'send_push','Push ke '.$label.' gagal auth Firebase. Judul: '.$title);
+      http_response_code(502); out(['error'=>'Firebase menolak service account. Cek key di server.']);
+    }
+    $sent=0;$fail=0;
+    foreach($tokens as $tok){
+      $r=fcm_send_one($sa,$access,$tok,$title,$bodyTxt);
+      if($r['ok']) $sent++; else { $fail++; if($r['invalid']) $pdo->prepare("DELETE FROM push_tokens WHERE token=?")->execute([$tok]); }
+    }
+    $status=$fail===0?'terkirim':($sent>0?'sebagian':'gagal');
+    $pdo->prepare("INSERT INTO push_notifications(sender_id,sender_nama,target_user_id,target_label,title,body,sent_count,fail_count,status) VALUES(?,?,?,?,?,?,?,?,?)")
+      ->execute([(int)$actor['id'],$actor['nama'],$target?:null,$label,$title,$bodyTxt,$sent,$fail,$status]);
+    log_activity($pdo,$actor,'send_push','Push ke '.$label.': '.$sent.' terkirim, '.$fail.' gagal. Judul: '.$title);
+    out(['ok'=>true,'sent'=>$sent,'failed'=>$fail,'status'=>$status]);
   }
   if($action==='send_whatsapp' && $_SERVER['REQUEST_METHOD']==='POST'){
     $u=require_auth($pdo); $in=body();

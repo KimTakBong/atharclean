@@ -4,3 +4,8 @@ admin/invoices/*.pdf
 *.keystore
 android/build/
 .DS_Store
+admin/api/fcm-service-account.json
+android/app/google-services.json.local
+
+android/libs/
+android/cleaner_atharclean.apk*

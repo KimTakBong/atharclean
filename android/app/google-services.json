@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "419943909994",
+    "project_id": "atharclean",
+    "storage_bucket": "atharclean.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:419943909994:android:60bbc301cf863153ee1813",
+        "android_client_info": {
+          "package_name": "id.atharclean.invoice"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsrQLqj2RbGdTU5OHsAyXHC73qYsXB0y0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
