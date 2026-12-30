@@ -1,1 +1,9 @@
-{"versionCode": 39, "versionName": "v1.5.1", "min_version_code": 24, "force": false, "apk_url": "https://app.atharclean.id/public/cleaner_atharclean.apk", "catatan": "v1.5.1, perbaikan cek update yang selalu bilang ada versi baru. Setelah install ini, cek update akan bilang sudah versi terbaru.", "catatan_force": ""}
+{
+  "versionCode": 40,
+  "versionName": "v1.6.0",
+  "min_version_code": 24,
+  "force": false,
+  "apk_url": "https://app.atharclean.id/public/cleaner_atharclean.apk",
+  "catatan": "v1.6.0, tambah tombol Test Push Notification di Setting khusus admin.",
+  "catatan_force": ""
+}
