@@ -551,7 +551,6 @@ html[data-theme="dark"] .tren-tip{background:#f5f5f5;color:#111}
 @media(max-width:760px){.shell,.shell.collapsed{grid-template-columns:minmax(0,1fr)}th,td{padding:7px 6px;font-size:12.5px}.tren-tip{white-space:normal;text-align:center;width:max-content}}
 
 /* 30 Des malam: modal stack benar + tooltip semua chart */
-.overlay .modal{transform:none!important}
 .modal-under{opacity:0;visibility:hidden}
 .modal-top{opacity:1;visibility:visible}
 .modal.stacked,.modal.wide.stacked{width:min(980px,calc(100vw - 32px))}
@@ -574,3 +573,35 @@ html[data-theme="dark"] .float-tip{background:#f5f5f5;color:#111}
 .hbar .lbl{white-space:normal;overflow-wrap:break-word}
 
 .modal h2{margin-right:0}
+
+/* FINAL grid dashboard (30 Des 20.16): satu aturan, tidak ada span 6/3 + auto-fit
+   yang bikin kolom implisit sempit di kanan. Wide = full, half = setengah di >=1280. */
+.chart-grid{grid-template-columns:minmax(0,1fr)}
+.chart-grid>.chart-card,.chart-grid>.chart-wide,.chart-grid>.chart-half{grid-column:span 1;min-width:0}
+@media(min-width:901px){
+ .chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chart-grid>.chart-wide{grid-column:span 2}
+ .chart-grid>.chart-half{grid-column:span 2}
+ .split-main-side{grid-template-columns:minmax(0,7fr) minmax(260px,5fr)}
+ .split-8-4{grid-template-columns:minmax(0,8fr) minmax(280px,4fr)}
+ .split-6-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1280px){
+ .chart-grid>.chart-half{grid-column:span 1}
+ .split-main-side{grid-template-columns:minmax(0,3fr) minmax(210px,2fr);gap:14px}
+ .avg-order .split-6-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.float-tip,.tren-tip{max-width:min(240px,86vw);font-size:12px;padding:6px 9px}
+
+/* Modal berpasangan seperti vanilla: lama geser kiri, baru kanan, dua-duanya bisa diklik */
+.overlay .modal{animation:none;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s,width .38s cubic-bezier(.22,1,.36,1)}
+.modal.stacked,.modal.wide.stacked{width:min(680px,calc(50vw - 28px));max-width:calc(50vw - 28px)}
+.modal.under-left{transform:translateX(calc(-50% - 10px));opacity:1;visibility:visible}
+.modal.top-right{transform:translateX(calc(50% + 10px));animation:modalRight .38s cubic-bezier(.22,1,.36,1)}
+@keyframes modalRight{from{transform:translateX(calc(50% + 72px));opacity:.4}to{transform:translateX(calc(50% + 10px));opacity:1}}
+@media(max-width:900px){
+ .modal.stacked,.modal.wide.stacked{width:min(680px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+ .modal.under-left{transform:translateX(-4%) scale(.97);opacity:.45;pointer-events:none}
+ .modal.top-right{transform:none;animation:none}
+}
+@media(prefers-reduced-motion:reduce){.modal.top-right{animation:none}.overlay .modal{transition:none}}

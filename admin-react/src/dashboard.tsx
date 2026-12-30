@@ -18,7 +18,7 @@ export function CountUp({ value, format }: { value: number; format: (n:number)=>
 }
 function FloatTip({ tip }: { tip: { x: number; y: number; text: string } | null }) {
   if (!tip) return null
-  const half = Math.min(170, innerWidth * .44); const left = Math.min(Math.max(tip.x, half + 8), Math.max(half + 8, innerWidth - half - 8))
+  const half = Math.min(128, innerWidth * .44); const left = Math.min(Math.max(tip.x, half + 8), Math.max(half + 8, innerWidth - half - 8))
   return <div className="float-tip" role="status" style={{ left, top: Math.max(tip.y, 52) }}>{tip.text}</div>
 }
 const tipAt = (e: { clientX: number; clientY: number }, text: string) => ({ x: e.clientX, y: e.clientY, text })

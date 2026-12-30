@@ -59,7 +59,10 @@ export function ModalProvider({ children }: { children: ReactNode }) {
   const open = useCallback((node: ReactNode, opts?: { wide?: boolean; stack?: boolean }) => {
     setStack(cur => {
       const entry = { id: ++seq.current, node, wide: opts?.wide }
-      if (opts?.stack || !cur.length) return [...cur, entry]
+      // stack dari modal kiri saat panel kanan sudah ada = ganti panel kanan saja,
+      // modal kiri tetap di tempat (ganti invoice tidak broken)
+      if (opts?.stack && cur.length < 2) return [...cur, entry]
+      if (!cur.length) return [entry]
       return [...cur.slice(0, -1), entry]
     })
   }, [])
@@ -76,9 +79,10 @@ export function ModalProvider({ children }: { children: ReactNode }) {
       <div className="overlay" id="modalRoot" onClick={e => { if (e.target === e.currentTarget) close() }}>
         {stack.map((m, i) => {
           const top = i === stack.length - 1
-          return <section key={m.id} role="dialog" aria-modal={top} aria-hidden={!top}
-            style={{ zIndex: i + 1, pointerEvents: top ? 'auto' : 'none' }}
-            className={'modal' + (m.wide ? ' wide' : '') + (top ? ' modal-top' : ' modal-under')}>
+          const paired = stack.length > 1
+          return <section key={m.id} role="dialog" aria-modal={top}
+            style={{ zIndex: i + 1 }}
+            className={'modal' + (m.wide ? ' wide' : '') + (paired ? ' stacked ' + (top ? 'top-right' : 'under-left') : '')}>
             {m.node}
           </section>
         })}
@@ -194,7 +198,7 @@ export function ChartTip({ children, tip, className, style }: { children: ReactN
     if (!wrap) return
     const wr = wrap.getBoundingClientRect(), r = (e.currentTarget as HTMLElement).getBoundingClientRect()
     const px = (e.clientX || r.left + r.width / 2) - wr.left
-    const half = Math.min(170, wr.width * .44); setPos({ left: Math.min(Math.max(px, half + 4), Math.max(half + 4, wr.width - half - 4)), top: Math.max(r.top - wr.top, 34) })
+    const half = Math.min(128, wr.width * .44); setPos({ left: Math.min(Math.max(px, half + 4), Math.max(half + 4, wr.width - half - 4)), top: Math.max(r.top - wr.top, 34) })
     setShow(true)
   }
   return <div ref={ref} className={className} style={style} onPointerEnter={move} onPointerMove={move} onPointerLeave={() => setShow(false)}>
