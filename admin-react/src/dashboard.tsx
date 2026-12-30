@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { animate, motion, useReducedMotion } from 'motion/react'
 import {
   api, cached, cleanerAgg, fmtQty, fmtTgl, fmtTglShort, inRange, invDate, isoOf, MON, PERIODE,
   rng, rp, rpShort, t, tc, tgl, tr, type Chart, type Invoice, type Rekap, type Service, type User,
@@ -8,10 +9,17 @@ import { useInvoiceActions } from './invoice'
 
 const PIE = ['#1d7fd1', '#22a06b', '#e6a817', '#e05252', '#7c5cd6', '#0ea5b7', '#e06ba7', '#8a94a6']
 
+export function CountUp({ value, format }: { value: number; format: (n:number)=>string }) {
+  const [n,setN]=useState(0); const prev=useRef(0); const reduce=useReducedMotion()
+  useEffect(()=>{ if(reduce){setN(value);prev.current=value;return}
+    const c=animate(prev.current,value,{duration:.9,ease:[.22,1,.36,1],onUpdate:v=>setN(v)})
+    prev.current=value; return ()=>c.stop() },[value,reduce])
+  return <>{format(Math.round(n))}</>
+}
 function HBar({ label, valTxt, pct, tip, onClick }: { label: string; valTxt: string; pct: number; tip?: string; onClick?: () => void }) {
   return <button type="button" className="hbar clickable" title={tip || label} onClick={onClick}>
     <span className="hbar-top"><span className="lbl">{tc(label)}</span><b className="val">{valTxt}</b></span>
-    <span className="track"><span className="fill" style={{ width: Math.max(2, pct) + '%' }} /></span>
+    <span className="track"><motion.span className="fill" initial={{width:0}} animate={{width:Math.max(2,pct)+'%'}} transition={{duration:.8,ease:[.22,1,.36,1]}} /></span>
   </button>
 }
 
@@ -27,7 +35,7 @@ function VBars({ items, minH = 170 }: { items: BarItem[]; minH?: number }) {
             onKeyDown={e => { if (e.key === 'Enter') x.onClick() }}
             style={{ display: 'contents' }}>
             <span className="vval">{x.valTxt}</span>
-            <span className="vplot"><span className="vcol" style={{ height: Math.max(3, Math.round(x.val * 100 / max)) + '%', background: x.color }} /></span>
+            <span className="vplot"><motion.span className="vcol" initial={{height:0}} animate={{height:Math.max(3,Math.round(x.val*100/max))+'%'}} transition={{duration:.7,delay:i*.04,ease:[.22,1,.36,1]}} style={{background:x.color}} /></span>
             <span className="vlbl" title={x.label}>{tc(x.label)}</span>
           </div>
         </ChartTip>
@@ -268,10 +276,10 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
   return <>
     <section className="stats">
       {PERIODE.map(([k, l]) => k === 'hari_ini'
-        ? <div key={k} className="stat static"><span className="lbl">{t(l)}</span><div className="val">{rp(rekap[k]?.total)}</div>
+        ? <div key={k} className="stat static"><span className="lbl">{t(l)}</span><div className="val"><CountUp value={Number(rekap[k]?.total||0)} format={rp} /></div>
           <span className="cnt">{rekap[k]?.n || 0} invoice</span></div>
         : <button key={k} type="button" className="stat" onClick={() => setRep(k)} aria-label={t('Filter') + ' ' + t(l)}>
-          <span className="lbl">{t(l)}</span><div className="val">{rp(rekap[k]?.total)}</div>
+          <span className="lbl">{t(l)}</span><div className="val"><CountUp value={Number(rekap[k]?.total||0)} format={rp} /></div>
           <span className="cnt">{rekap[k]?.n || 0} invoice</span>
           <span className="go">{periode === k ? t('Filter aktif') + ' ✓' : t('Pakai filter ini') + ' ›'}</span></button>)}
     </section>
@@ -308,7 +316,7 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
                     <text x={W - padR + 8} y={ty(maxTren * f) + 4} fontSize="11" fill="var(--muted)">{rpShort(maxTren * f)}</text>
                   </g>)}
                   <polygon points={`${padL},${H - padB} ${pts} ${W - padR},${H - padB}`} fill="var(--blue)" opacity="0.14" />
-                  <polyline points={pts} fill="none" stroke="var(--blue)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+                  <polyline className="tren-line" points={pts} fill="none" stroke="var(--blue)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
                   {tren.map((d, i) => (
                     <g key={d.tanggal + i} className="tren-pt" tabIndex={0} role="button" aria-label={t('Invoice') + ' ' + fmtTgl(d.tanggal)}
                       onClick={() => openTren(d.tanggal)} onKeyDown={e => { if (e.key === 'Enter') openTren(d.tanggal) }}>
