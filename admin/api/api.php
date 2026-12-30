@@ -341,7 +341,7 @@ function ip_geo($pdo,$ip){
 }
 function log_activity($pdo,$u,$action,$detail=''){
   try{
-    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset PIN','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi'];
+    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','update_customer'=>'Ubah customer','update_whatsapp'=>'Ubah nomor WhatsApp website','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset PIN','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi'];
     $ua=substr($_SERVER['HTTP_USER_AGENT']??'',0,255);
     $ip=client_ip(); $geo=ip_geo($pdo,$ip);
     $pdo->prepare("INSERT INTO activity_logs(user_id,user_nama,user_role,source,action,detail,ip,user_agent,browser,device,location,lat,lon) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)")
@@ -360,10 +360,10 @@ function log_spam_check($pdo,$u,$action){
 }
 // Info rekening pembayaran, diatur admin, tersimpan server. Kosong = belum diisi, jangan karang.
 function pembayaran_info($pdo){
-  $r=['bank'=>'','nomor'=>'','nama'=>''];
+  $r=['bank'=>'','nomor'=>'','nama'=>'','wa'=>'6285351242936'];
   try{
-    $st=$pdo->query("SELECT k,v FROM app_settings WHERE k IN ('rekening_bank','rekening_nomor','rekening_nama')");
-    foreach($st->fetchAll() as $row) $r[str_replace('rekening_','',$row['k'])]=(string)$row['v'];
+    $st=$pdo->query("SELECT k,v FROM app_settings WHERE k IN ('rekening_bank','rekening_nomor','rekening_nama','site_wa')");
+    foreach($st->fetchAll() as $row){ $key=$row['k']==='site_wa'?'wa':str_replace('rekening_','',$row['k']); if((string)$row['v']!=='') $r[$key]=(string)$row['v']; }
   }catch(Throwable $e){}
   $r['terisi']=($r['nomor']!=='' && $r['nama']!=='');
   return $r;
@@ -430,7 +430,7 @@ function in_periode($created_at,$periode){
 $action=$_GET['action']??'';
 try{
   $pdo=db(); migrate($pdo);
-  $critical=['create_customer','create_category','update_category','delete_category','create_service','update_service','create_invoice','update_invoice_status','invoice_pdf','delete_invoice','delete_customer','create_user','update_user','delete_user','update_permissions','update_pembayaran'];
+  $critical=['create_customer','update_customer','update_whatsapp','create_category','update_category','delete_category','create_service','update_service','create_invoice','update_invoice_status','invoice_pdf','delete_invoice','delete_customer','create_user','update_user','delete_user','update_permissions','update_pembayaran'];
   if($action!==''&&!in_array($action,['login','logout','me'],true)){
     $actor=current_user($pdo);
     if($actor && in_array($action,$critical,true)) log_activity($pdo,$actor,$action);
@@ -482,6 +482,20 @@ try{
     $u=current_user($pdo);
     if(!$u){ http_response_code(401); out(['error'=>'Belum login.']); }
     out(['user'=>pub_user($u,$pdo)]);
+  }
+  if($action==='site_wa'){
+    header('Access-Control-Allow-Origin: *'); header('Cache-Control: public, max-age=60');
+    out(['wa'=>pembayaran_info($pdo)['wa']]);
+  }
+  if($action==='update_whatsapp' && $_SERVER['REQUEST_METHOD']==='POST'){
+    require_admin($pdo); $in=body();
+    $wa=preg_replace('/\D/','',$in['wa']??'');
+    if(str_starts_with($wa,'0')) $wa='62'.substr($wa,1);
+    elseif(str_starts_with($wa,'8')) $wa='62'.$wa;
+    if(strlen($wa)<10||strlen($wa)>15) out(['error'=>'Nomor WhatsApp tidak valid.']);
+    if(is_mysql($pdo)) $pdo->prepare("INSERT INTO app_settings(k,v) VALUES('site_wa',?) ON DUPLICATE KEY UPDATE v=VALUES(v)")->execute([$wa]);
+    else $pdo->prepare("INSERT INTO app_settings(k,v) VALUES('site_wa',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v")->execute([$wa]);
+    out(['ok'=>true,'pembayaran'=>pembayaran_info($pdo)]);
   }
   if($action==='pembayaran_info'){
     require_auth($pdo);
@@ -580,6 +594,18 @@ try{
     if($st->fetch()) out(['error'=>'Nomor WhatsApp ini sudah dipakai customer lain.']);
     $pdo->prepare("INSERT INTO clients(nama,alamat,wa) VALUES(?,?,?)")->execute([$nama,$alamat,$wa]);
     out(['ok'=>true,'id'=>(int)$pdo->lastInsertId()]);
+  }
+  if($action==='update_customer' && $_SERVER['REQUEST_METHOD']==='POST'){
+    require_perm($pdo,'customer'); $in=body(); $id=(int)($in['id']??0);
+    $nama=trim($in['nama']??''); $alamat=trim($in['alamat']??'');
+    $wa=preg_replace('/\D/','',$in['wa']??'');
+    if(str_starts_with($wa,'0')) $wa='62'.substr($wa,1);
+    elseif(str_starts_with($wa,'8')) $wa='62'.$wa;
+    if(!$id||!$nama||strlen($wa)<10) out(['error'=>'Nama dan nomor WhatsApp wajib diisi.']);
+    $st=$pdo->prepare("SELECT id FROM clients WHERE wa=? AND id<>?"); $st->execute([$wa,$id]);
+    if($st->fetch()) out(['error'=>'Nomor WhatsApp ini sudah dipakai customer lain.']);
+    $pdo->prepare("UPDATE clients SET nama=?,alamat=?,wa=? WHERE id=?")->execute([$nama,$alamat,$wa,$id]);
+    out(['ok'=>true]);
   }
   if($action==='delete_customer' && $_SERVER['REQUEST_METHOD']==='POST'){
     require_admin($pdo); $in=body(); $id=(int)($in['id']??0);
