@@ -413,5 +413,8 @@
  "Notifikasi terkirim ke": "Notification sent to",
  "Semua invoice dalam satu halaman. Cari, filter, klik buat detail & tandai lunas.": "All invoices on one page. Search, filter, click for details & mark paid.",
  "Invoice": "Invoice",
- "HP.": "phones."
+ "HP.": "phones.",
+ "Hapus riwayat": "Delete history",
+ "Hapus riwayat ini?": "Delete this history entry?",
+ "Riwayat notifikasi terhapus.": "Notification history deleted."
 }

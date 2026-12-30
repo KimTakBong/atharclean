@@ -634,10 +634,10 @@ export function LogView({ refreshKey, onChanged }: P) {
 type PushData = {
   key_ready?: boolean
   targets: { id: number; nama: string; role: string; token_count?: number }[]
-  history?: { created_at: string; target_label?: string; title?: string; body?: string; status?: string; sent_count?: number; fail_count?: number }[]
+  history?: { id?: number; created_at: string; target_label?: string; title?: string; body?: string; status?: string; sent_count?: number; fail_count?: number }[]
 }
 export function NotifikasiView({ refreshKey, onChanged }: P) {
-  const toast = useToast()
+  const toast = useToast(); const modal = useModal()
   const [target, setTarget] = useState('0'); const [title, setTitle] = useState(''); const [body, setBody] = useState('')
   const [busy, setBusy] = useState(false)
   const { data, err } = useLoad<PushData>([refreshKey], () => api('push_targets'))
@@ -653,8 +653,8 @@ export function NotifikasiView({ refreshKey, onChanged }: P) {
     } catch (err2) { toast((err2 as Error).message, true) }
     setBusy(false)
   }
-  return <div className="setting-grid">
-    <section className="card"><h2>{t('Kirim Notifikasi')}</h2>
+  return <div className="notif-grid">
+    <section className="card notif-send"><h2>{t('Kirim Notifikasi')}</h2>
       {!data.key_ready && <div className="err" role="alert">{t('Service account Firebase belum dipasang di server, notifikasi belum bisa terkirim.')}</div>}
       <p className="hint">{totalHp} {t('HP terdaftar dari')} {cleaners.length} cleaner.</p>
       <form onSubmit={submit}>
@@ -671,14 +671,20 @@ export function NotifikasiView({ refreshKey, onChanged }: P) {
           <button className="btn" type="submit" disabled={busy}><Icon name="notifikasi" size={18} />{busy ? t('Mengirim…') : t('Kirim Notifikasi')}</button>
         </div>
       </form></section>
-    <section className="card"><h2>{t('Riwayat notifikasi')}</h2>
+    <section className="card notif-history"><h2>{t('Riwayat notifikasi')}</h2>
       {!(data.history || []).length ? <Empty>{t('Belum ada notifikasi terkirim.')}</Empty> :
         <div className="tblwrap"><table>
-          <thead><tr><th>{t('Waktu')}</th><th>{t('Tujuan')}</th><th>{t('Judul')}</th><th>{t('Status')}</th></tr></thead>
+          <thead><tr><th>{t('Waktu')}</th><th>{t('Tujuan')}</th><th>{t('Judul')}</th><th>{t('Status')}</th><th>{t('Aksi')}</th></tr></thead>
           <tbody>{(data.history || []).map((h, i) => <tr key={i}>
             <td className="nowrap">{tgl(h.created_at)}</td><td>{tc(h.target_label || '-')}</td>
             <td><b>{tc(h.title || '')}</b><br /><span className="muted">{tc(h.body || '')}</span></td>
             <td>{tc(h.status || '')} ({Number(h.sent_count || 0)} {t('terkirim')}, {Number(h.fail_count || 0)} {t('gagal')})</td>
+            <td><button type="button" className="burger-btn" aria-label={t('Hapus riwayat')} title={t('Hapus riwayat')}
+              onClick={() => modal.open(<Confirm title="Hapus riwayat ini?"
+                body={<>{tc(h.title || '')} · {tgl(h.created_at)}</>}
+                confirmLabel="Hapus"
+                onConfirm={async () => { await post('delete_push_history', { id: h.id }); modal.close(); onChanged(); toast('Riwayat notifikasi terhapus.') }} />)}>
+              <Icon name="trash" size={17} /></button></td>
           </tr>)}</tbody>
         </table></div>}
     </section>

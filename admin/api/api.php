@@ -343,7 +343,7 @@ function ip_geo($pdo,$ip){
 }
 function log_activity($pdo,$u,$action,$detail=''){
   try{
-    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','update_customer'=>'Ubah customer','update_whatsapp'=>'Ubah nomor WhatsApp website','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset password','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi','send_push'=>'Kirim push notification','register_push_token'=>'Daftar token push notification'];
+    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','update_customer'=>'Ubah customer','update_whatsapp'=>'Ubah nomor WhatsApp website','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset password','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi','send_push'=>'Kirim push notification','delete_push_history'=>'Hapus riwayat notifikasi','register_push_token'=>'Daftar token push notification'];
     $ua=substr($_SERVER['HTTP_USER_AGENT']??'',0,255);
     $ip=client_ip(); $geo=ip_geo($pdo,$ip);
     $pdo->prepare("INSERT INTO activity_logs(user_id,user_nama,user_role,source,action,detail,ip,user_agent,browser,device,location,lat,lon) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)")
@@ -541,6 +541,15 @@ try{
       ->execute([(int)$actor['id'],$actor['nama'],$target?:null,$label,$title,$bodyTxt,$sent,$fail,$status]);
     log_activity($pdo,$actor,'send_push','Push ke '.$label.': '.$sent.' terkirim, '.$fail.' gagal. Judul: '.$title);
     out(['ok'=>true,'sent'=>$sent,'failed'=>$fail,'status'=>$status]);
+  }
+  if($action==='delete_push_history' && $_SERVER['REQUEST_METHOD']==='POST'){
+    $actor=require_admin($pdo); $in=body(); $id=(int)($in['id']??0);
+    if($id<=0) out(['error'=>'Riwayat tidak ditemukan.']);
+    $st=$pdo->prepare("SELECT title FROM push_notifications WHERE id=?"); $st->execute([$id]); $row=$st->fetch();
+    if(!$row) out(['error'=>'Riwayat tidak ditemukan.']);
+    $pdo->prepare("DELETE FROM push_notifications WHERE id=?")->execute([$id]);
+    log_activity($pdo,$actor,'delete_push_history','Hapus riwayat notifikasi: '.$row['title']);
+    out(['ok'=>true]);
   }
   if($action==='send_whatsapp' && $_SERVER['REQUEST_METHOD']==='POST'){
     $u=require_auth($pdo); $in=body();

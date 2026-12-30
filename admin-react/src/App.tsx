@@ -91,7 +91,15 @@ function Shell() {
     setCollapsed(c => { localStorage.setItem('ac-sidebar', c ? 'open' : 'collapsed'); return !c })
   }
 
-  if (me === undefined) return <div className="skel">{t('Memuat dashboard…')}</div>
+  if (me === undefined) return <main className="splash" role="status" aria-label={t('Memuat dashboard…')}>
+    <section className="splash-card">
+      <img src="public/icons/logo-header.png" alt="AtharClean" />
+      <h1>Dashboard AtharClean</h1>
+      <p>{t('Memuat dashboard…').replace('…', '')}<span className="dots"><i>.</i><i>.</i><i>.</i></span></p>
+      <div className="splash-bar"><i /></div>
+      <div className="splash-skel"><i /><i /><i /></div>
+    </section>
+  </main>
   if (!me) return <Login theme={theme} toggleTheme={toggleTheme} onLogin={u => {
     setMe(u); setView(allowedMenus(u)[0]?.id || 'report')
   }} />
