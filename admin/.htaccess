@@ -1,10 +1,29 @@
-# Error page AtharClean buat subdomain app. API/dashboard/version/APK tidak diubah.
+# Handler app.atharclean.id — mandiri, tidak warisi rewrite situs utama.
+# (Warisan trailing-slash public/.htaccess + DirectorySlash = redirect loop /public <-> /public/)
+Options -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
 ErrorDocument 404 /404.html
 ErrorDocument 403 /403.html
 ErrorDocument 500 /500.html
-DirectoryIndex index.html
-# CSP dashboard: warisan .htaccess situs utama memblokir iframe blob PDF.
-# Khusus app: izinkan frame blob (preview PDF) saja, sisanya tetap ketat.
+
+RewriteEngine On
+# File internal tidak boleh diakses web
+RewriteRule ^(data|invoices)(/.*)?$ - [R=404,L]
+RewriteRule ^(schema\.sql|api/(config|config\.sample|pdf_lib)\.php)$ - [R=404,L]
+# /public dan /public/ -> dashboard (satu arah, tidak loop)
+RewriteRule ^public/?$ / [R=301,L]
+RewriteRule ^index\.html$ / [R=301,L]
+# Direktori lain tanpa index (api/, public/icons/, ...) -> 404 bersih
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteRule ^ - [R=404,L]
+# Direktori ber-index tanpa slash -> tambah slash sekali
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.+)$ /$1/ [R=301,L]
+
+# CSP dashboard: izinkan frame blob (preview PDF) saja, sisanya ketat.
 <IfModule mod_headers.c>
   Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src blob:; object-src blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 </IfModule>
