@@ -16,11 +16,21 @@ export function CountUp({ value, format }: { value: number; format: (n:number)=>
     prev.current=value; return ()=>c.stop() },[value,reduce])
   return <>{format(Math.round(n))}</>
 }
+function FloatTip({ tip }: { tip: { x: number; y: number; text: string } | null }) {
+  if (!tip) return null
+  const half = Math.min(170, innerWidth * .44); const left = Math.min(Math.max(tip.x, half + 8), Math.max(half + 8, innerWidth - half - 8))
+  return <div className="float-tip" role="status" style={{ left, top: Math.max(tip.y, 52) }}>{tip.text}</div>
+}
+const tipAt = (e: { clientX: number; clientY: number }, text: string) => ({ x: e.clientX, y: e.clientY, text })
 function HBar({ label, valTxt, pct, tip, onClick }: { label: string; valTxt: string; pct: number; tip?: string; onClick?: () => void }) {
-  return <button type="button" className="hbar clickable" title={tip || label} onClick={onClick}>
+  const [show, setShow] = useState<{ x: number; y: number; text: string } | null>(null)
+  const text = tip || label
+  return <><button type="button" className="hbar clickable" aria-label={text} onClick={onClick}
+    onPointerEnter={e => setShow(tipAt(e, text))} onPointerMove={e => setShow(tipAt(e, text))} onPointerLeave={() => setShow(null)}
+    onFocus={e => { const r = e.currentTarget.getBoundingClientRect(); setShow({ x: r.left + r.width / 2, y: r.top, text }) }} onBlur={() => setShow(null)}>
     <span className="hbar-top"><span className="lbl">{tc(label)}</span><b className="val">{valTxt}</b></span>
     <span className="track"><motion.span className="fill" initial={{width:0}} animate={{width:Math.max(2,pct)+'%'}} transition={{duration:.8,ease:[.22,1,.36,1]}} /></span>
-  </button>
+  </button><FloatTip tip={show} /></>
 }
 
 type BarItem = { label: string; val: number; valTxt: string; tip: string; color?: string; onClick: () => void }
@@ -104,6 +114,7 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
   const [orderTab, setOrderTab] = useState<'hari' | 'jam'>('hari')
   const [topMode, setTopMode] = useState<'total' | 'qty' | 'orders'>('total')
   const [trenTip, setTrenTip] = useState<{ left: number; top: number; text: string } | null>(null)
+  const [floatTip, setFloatTip] = useState<{ x: number; y: number; text: string } | null>(null)
   const [rekap, setRekap] = useState<Rekap | null>(null)
   const [rows, setRows] = useState<Invoice[]>([])
   const [services, setServices] = useState<Service[]>([])
@@ -333,7 +344,7 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
                   {tren.map((d, i) => (i % step === 0 || i === tren.length - 1)
                     ? <text key={'l' + i} x={tx(i)} y={H - 8} fontSize="11" fill="var(--muted)" textAnchor="middle">{fmtTglShort(d.tanggal)}</text> : null)}
                 </svg>
-                {trenTip && <div className="tren-tip" role="status" style={{ left: trenTip.left + '%', top: trenTip.top + '%' }}>{trenTip.text}</div>}
+                {trenTip && <div className="tren-tip" role="status" style={{ left: `clamp(112px, ${trenTip.left}%, calc(100% - 112px))`, top: trenTip.top + '%' }}>{trenTip.text}</div>}
               </div>)}
           </> : <>
             <p className="hint">{t('Hijau lunas, oranye belum, per titik tren. Klik buat invoicenya.')}</p>
@@ -368,10 +379,12 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
               <div className="chart-wrap paybar-wrap">
                 <div className="paybar" role="img" aria-label={`${t('Status pembayaran')}: ${rp(paid)} (${pctTxt(paid)}), ${rp(unpaid)} (${pctTxt(unpaid)})`}>
                   {paid > 0 && <div className="payseg paid" style={{ width: pct(paid) + '%' }} tabIndex={0} role="button"
-                    title={`${rp(paid)} · ${pctTxt(paid)} · ${cnt(lunasRows)} invoice`}
+                    aria-label={`${rp(paid)} · ${pctTxt(paid)} · ${cnt(lunasRows)} invoice`}
+                    onPointerEnter={e => setFloatTip(tipAt(e, `${rp(paid)} · ${pctTxt(paid)} · ${cnt(lunasRows)} invoice`))} onPointerMove={e => setFloatTip(tipAt(e, `${rp(paid)} · ${pctTxt(paid)} · ${cnt(lunasRows)} invoice`))} onPointerLeave={() => setFloatTip(null)}
                     onClick={() => openStatus(true)} onKeyDown={e => { if (e.key === 'Enter') openStatus(true) }}>{pct(paid) >= 18 ? pctTxt(paid) : ''}</div>}
                   {unpaid > 0 && <div className="payseg unpaid" style={{ width: pct(unpaid) + '%' }} tabIndex={0} role="button"
-                    title={`${rp(unpaid)} · ${pctTxt(unpaid)} · ${cnt(belumRows)} invoice`}
+                    aria-label={`${rp(unpaid)} · ${pctTxt(unpaid)} · ${cnt(belumRows)} invoice`}
+                    onPointerEnter={e => setFloatTip(tipAt(e, `${rp(unpaid)} · ${pctTxt(unpaid)} · ${cnt(belumRows)} invoice`))} onPointerMove={e => setFloatTip(tipAt(e, `${rp(unpaid)} · ${pctTxt(unpaid)} · ${cnt(belumRows)} invoice`))} onPointerLeave={() => setFloatTip(null)}
                     onClick={() => openStatus(false)} onKeyDown={e => { if (e.key === 'Enter') openStatus(false) }}>{pct(unpaid) >= 18 ? pctTxt(unpaid) : ''}</div>}
                 </div>
                 <div className="pay-legend">
@@ -506,15 +519,21 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
               <div className="chart-wrap pie-wrap">
                 <svg className="pie-svg" viewBox="0 0 200 200" role="img" aria-label={t('Pie chart pendapatan cleaner')}>
                   {slices.map(s => s.path
-                    ? <path key={s.i} className="pie-slice" d={s.path} fill={PIE[s.i % PIE.length]} stroke="var(--surface)" strokeWidth="2"
-                        onClick={() => openCleaner(s.d.nama)}><title>{s.tip}</title></path>
-                    : <circle key={s.i} className="pie-slice" cx="100" cy="100" r="92" fill={PIE[s.i % PIE.length]}
-                        onClick={() => openCleaner(s.d.nama)}><title>{s.tip}</title></circle>)}
+                    ? <path key={s.i} className="pie-slice" d={s.path} fill={PIE[s.i % PIE.length]} stroke="var(--surface)" strokeWidth="2" tabIndex={0} role="button" aria-label={s.tip}
+                        onPointerEnter={e => setFloatTip(tipAt(e, s.tip))} onPointerMove={e => setFloatTip(tipAt(e, s.tip))} onPointerLeave={() => setFloatTip(null)}
+                        onFocus={e => { const r = e.currentTarget.getBoundingClientRect(); setFloatTip({ x: r.left + r.width / 2, y: r.top, text: s.tip }) }} onBlur={() => setFloatTip(null)}
+                        onClick={() => openCleaner(s.d.nama)} onKeyDown={e => { if (e.key === 'Enter') openCleaner(s.d.nama) }} />
+                    : <circle key={s.i} className="pie-slice" cx="100" cy="100" r="92" fill={PIE[s.i % PIE.length]} tabIndex={0} role="button" aria-label={s.tip}
+                        onPointerEnter={e => setFloatTip(tipAt(e, s.tip))} onPointerMove={e => setFloatTip(tipAt(e, s.tip))} onPointerLeave={() => setFloatTip(null)}
+                        onFocus={e => { const r = e.currentTarget.getBoundingClientRect(); setFloatTip({ x: r.left + r.width / 2, y: r.top, text: s.tip }) }} onBlur={() => setFloatTip(null)}
+                        onClick={() => openCleaner(s.d.nama)} onKeyDown={e => { if (e.key === 'Enter') openCleaner(s.d.nama) }} />)}
                 </svg>
                 <div className="pie-legend">
                   {slices.map(s => {
                     const pctv = (Number(s.d.total || 0) * 100 / pieSum).toFixed(1).replace('.', ',')
-                    return <div key={s.i} className="row" tabIndex={0} role="button" title={s.tip}
+                    return <div key={s.i} className="row" tabIndex={0} role="button" aria-label={s.tip}
+                      onPointerEnter={e => setFloatTip(tipAt(e, s.tip))} onPointerMove={e => setFloatTip(tipAt(e, s.tip))} onPointerLeave={() => setFloatTip(null)}
+                      onFocus={e => { const r = e.currentTarget.getBoundingClientRect(); setFloatTip({ x: r.left + r.width / 2, y: r.top, text: s.tip }) }} onBlur={() => setFloatTip(null)}
                       onClick={() => openCleaner(s.d.nama)} onKeyDown={e => { if (e.key === 'Enter') openCleaner(s.d.nama) }}>
                       <span className="dot" style={{ background: PIE[s.i % PIE.length] }} />
                       <span className="nm">{tc(s.d.nama)}</span>
@@ -529,6 +548,7 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
         </div>
       </section>}
     </div>
+    <FloatTip tip={floatTip} />
   </>
 }
 

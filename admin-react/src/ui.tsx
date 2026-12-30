@@ -74,13 +74,15 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     {children}
     {stack.length > 0 && (
       <div className="overlay" id="modalRoot" onClick={e => { if (e.target === e.currentTarget) close() }}>
-        {stack.map((m, i) => (
-          <section key={m.id} role="dialog" aria-modal="true" style={{ zIndex: i + 1 }}
-            className={'modal' + (m.wide ? ' wide' : '') + (stack.length > 1 ? ' stacked' : '') + (stack.length > 1 && i < stack.length - 1 ? ' under-left' : '') + (stack.length > 1 && i === stack.length - 1 ? ' top-right' : '')}>
-            <button className="iconbtn x" onClick={close} aria-label={t('Tutup')}><Icon name="x" size={18} /></button>
+        {stack.map((m, i) => {
+          const top = i === stack.length - 1
+          return <section key={m.id} role="dialog" aria-modal={top} aria-hidden={!top}
+            style={{ zIndex: i + 1, pointerEvents: top ? 'auto' : 'none' }}
+            className={'modal' + (m.wide ? ' wide' : '') + (top ? ' modal-top' : ' modal-under')}>
+            {top && <button className="iconbtn x" onClick={close} aria-label={t('Tutup')}><Icon name="x" size={18} /></button>}
             {m.node}
           </section>
-        ))}
+        })}
       </div>
     )}
   </ModalCtx.Provider>
@@ -193,7 +195,7 @@ export function ChartTip({ children, tip, className, style }: { children: ReactN
     if (!wrap) return
     const wr = wrap.getBoundingClientRect(), r = (e.currentTarget as HTMLElement).getBoundingClientRect()
     const px = (e.clientX || r.left + r.width / 2) - wr.left
-    setPos({ left: Math.min(Math.max(px, 74), Math.max(74, wr.width - 74)), top: Math.max(r.top - wr.top, 34) })
+    const half = Math.min(170, wr.width * .44); setPos({ left: Math.min(Math.max(px, half + 4), Math.max(half + 4, wr.width - half - 4)), top: Math.max(r.top - wr.top, 34) })
     setShow(true)
   }
   return <div ref={ref} className={className} style={style} onPointerEnter={move} onPointerMove={move} onPointerLeave={() => setShow(false)}>
