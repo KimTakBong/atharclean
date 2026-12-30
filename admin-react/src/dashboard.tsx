@@ -103,6 +103,7 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
   const [trendTab, setTrendTab] = useState<'income' | 'status'>('income')
   const [orderTab, setOrderTab] = useState<'hari' | 'jam'>('hari')
   const [topMode, setTopMode] = useState<'total' | 'qty' | 'orders'>('total')
+  const [trenTip, setTrenTip] = useState<{ left: number; top: number; text: string } | null>(null)
   const [rekap, setRekap] = useState<Rekap | null>(null)
   const [rows, setRows] = useState<Invoice[]>([])
   const [services, setServices] = useState<Service[]>([])
@@ -318,9 +319,12 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
                   <polygon points={`${padL},${H - padB} ${pts} ${W - padR},${H - padB}`} fill="var(--blue)" opacity="0.14" />
                   <polyline className="tren-line" points={pts} fill="none" stroke="var(--blue)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
                   {tren.map((d, i) => (
-                    <g key={d.tanggal + i} className="tren-pt" tabIndex={0} role="button" aria-label={t('Invoice') + ' ' + fmtTgl(d.tanggal)}
+                    <g key={d.tanggal + i} className="tren-pt" tabIndex={0} role="button" aria-label={fmtTgl(d.tanggal) + ' · ' + rp(d.total) + ' · ' + d.n + ' invoice'}
+                      onPointerEnter={() => setTrenTip({ left: tx(i) * 100 / W, top: ty(d.total) * 100 / H, text: fmtTgl(d.tanggal) + ' · ' + rp(d.total) + ' · ' + d.n + ' invoice' })}
+                      onPointerLeave={() => setTrenTip(null)}
+                      onFocus={() => setTrenTip({ left: tx(i) * 100 / W, top: ty(d.total) * 100 / H, text: fmtTgl(d.tanggal) + ' · ' + rp(d.total) + ' · ' + d.n + ' invoice' })}
+                      onBlur={() => setTrenTip(null)}
                       onClick={() => openTren(d.tanggal)} onKeyDown={e => { if (e.key === 'Enter') openTren(d.tanggal) }}>
-                      <title>{fmtTgl(d.tanggal)} · {rp(d.total)} · {d.n} invoice</title>
                       <circle className="halo" cx={tx(i)} cy={ty(d.total)} r="11" fill="var(--blue)" />
                       <circle cx={tx(i)} cy={ty(d.total)} r="3.5" fill="var(--blue)" />
                       <circle cx={tx(i)} cy={ty(d.total)} r="16" fill="transparent" />
@@ -329,6 +333,7 @@ export function Dashboard({ me, refreshKey, onChanged }: { me: User; refreshKey:
                   {tren.map((d, i) => (i % step === 0 || i === tren.length - 1)
                     ? <text key={'l' + i} x={tx(i)} y={H - 8} fontSize="11" fill="var(--muted)" textAnchor="middle">{fmtTglShort(d.tanggal)}</text> : null)}
                 </svg>
+                {trenTip && <div className="tren-tip" role="status" style={{ left: trenTip.left + '%', top: trenTip.top + '%' }}>{trenTip.text}</div>}
               </div>)}
           </> : <>
             <p className="hint">{t('Hijau lunas, oranye belum, per titik tren. Klik buat invoicenya.')}</p>
