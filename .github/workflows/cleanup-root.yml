@@ -1,0 +1,21 @@
+name: cleanup-root
+on:
+  push:
+    paths: ['.github/workflows/cleanup-root.yml']
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "AtharClean cleanup"
+          git config user.email "cleanup@atharclean.id"
+          mkdir -p docs
+          for f in CHECKLIST-SEO-GEO.md CLEAN-URL.md audit-seo-2026-12-16.md go-live-checklist.md redirect-map.md rencana-backlink.md rules.md; do [ -f "$f" ] && git mv "$f" "docs/$f" || true; done
+          git rm -r --ignore-unmatch .htaccess 403.html 404.html 500.html 78e783cbffd86ce2f68910da47faabc2.txt _redirects antibacterial-spray.html artikel.html artikel hydrovakum.html img index.html jasa-cuci-sofa.html jasa-vakum-karpet.html kebijakan-privasi.html kontak.html kota layanan-2.html layanan-3.html layanan-4.html layanan-5.html layanan.html llms.txt nav_index.html redirect-map.md robots.txt sitemap.xml sterilisasi-ruangan.html syarat-layanan.html tentang.html ultimate-wash.html uv-c-ozone.html vercel.json
+          git rm .github/workflows/cleanup-root.yml
+          git add -A
+          git commit -m "Rapikan repo: root bersih, public/admin/android/shared/docs"
+          git push
