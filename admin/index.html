@@ -43,11 +43,11 @@ html[data-theme="dark"] .auth-logo{filter:brightness(0) invert(1)}
 .auth .apk{margin-top:18px;text-align:center;font-size:14px;color:var(--muted)}
 .auth .theme-row{display:flex;justify-content:flex-end;margin-bottom:6px}
 .shell{display:grid;grid-template-columns:224px 1fr;min-height:100dvh}
-.sidebar{position:sticky;top:0;height:100dvh;padding:18px 12px;background:linear-gradient(180deg,var(--blue-d),#0a2f5e);color:#fff;display:flex;flex-direction:column;gap:6px;z-index:30}
+.sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;scrollbar-width:none;padding:18px 12px;background:linear-gradient(180deg,var(--blue-d),#0a2f5e);color:#fff;display:flex;flex-direction:column;gap:6px;z-index:30}
 .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
 .brand img{height:40px;width:auto;filter:brightness(0) invert(1)}
 .brand b{font-size:17px;line-height:1.2}.brand small{display:block;font-weight:500;opacity:.75;font-size:12px}
-.navitem{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:12px 14px;border:0;border-radius:14px;background:transparent;color:#dbeafe;font-weight:600;text-align:left;transition:.18s}
+.navitem{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;flex:none;padding:12px 14px;border:0;border-radius:14px;background:transparent;color:#dbeafe;font-weight:600;text-align:left;transition:.18s}
 .navitem:hover{background:rgba(255,255,255,.12);color:#fff}
 .navitem.active{background:#fff;color:var(--blue-d);box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .side-foot{margin-top:auto;display:grid;gap:8px}
@@ -700,8 +700,6 @@ function render(){
     <button class="collapse-btn" onclick="toggleSidebar()" aria-label="Collapse / buka sidebar" title="Collapse / buka sidebar">⇤</button></div>
    ${menus.map(m=>`<button class="navitem ${view===m.id?'active':''}" data-tip="${m.label}" aria-label="${m.label}" onclick="go('${m.id}')">${ICONS[m.id]}<span class="navlbl">${m.label}</span></button>`).join('')}
    <div class="side-foot">
-    <a class="btn wa" href="public/cleaner_atharclean.apk" download>Unduh Aplikasi</a>
-    <div class="side-user"><b>${esc(me.nama)}</b><span><span class="no-cap">${esc(me.username)}</span> · ${esc(me.role)}</span></div>
     <button class="navitem" data-tip="Keluar" aria-label="Keluar" onclick="logout()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><span class="navlbl">Keluar</span></button>
    </div>
   </aside>
