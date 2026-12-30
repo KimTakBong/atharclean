@@ -468,3 +468,53 @@ body{font-size:14px}
 .pie-svg{animation:piein .8s cubic-bezier(.22,1,.36,1)}
 @keyframes piein{from{opacity:0;transform:scale(.85) rotate(-8deg)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tren-line,.pie-svg{animation:none;stroke-dashoffset:0}}
+
+/* Compact content all pages, readable 13 inch */
+body{font-size:13.5px;line-height:1.42}
+.main{padding:12px 14px 28px}
+.topbar{gap:8px;margin-bottom:10px}.topbar h1{font-size:19px}.topbar .sub{font-size:12.5px;margin-top:-4px}
+.card,.chart-card{padding:12px 14px;margin-bottom:10px;border-radius:12px}
+.card h2,.chart-card h2{font-size:14.5px;margin-bottom:2px}
+.card .hint,.chart-card .hint{font-size:12.5px;margin-bottom:9px}
+.card-head{gap:8px;margin-bottom:4px}
+.stats{gap:10px;margin-bottom:10px}.stat{padding:11px 13px;border-radius:12px}
+.stat .val{font-size:20px;margin:3px 0 1px}.stat .cnt,.stat .go{font-size:12.5px}.stat .go{padding-top:5px}
+.chart-grid{gap:10px;margin-bottom:10px}
+.filters{gap:8px;margin-bottom:10px}
+.filters input,.filters select,.searchbox input,.combo input,select,input[type="date"]{min-height:38px;padding-top:7px;padding-bottom:7px;font-size:13.5px;border-radius:10px}
+.searchbox input{padding-left:36px}.searchbox svg{left:11px}
+.btn{min-height:38px;padding:7px 16px;font-size:13.5px;border-radius:10px}
+.btn.sm{min-height:34px;padding:5px 12px;font-size:12.5px}
+.iconbtn{min-height:36px;min-width:36px;padding:0 10px}
+th,td{padding:7px 10px;font-size:13px}
+th{font-size:11.5px}
+.tblwrap{border-radius:10px;max-height:78dvh}
+.badge{padding:2px 8px;font-size:12px}
+.muted{font-size:12.5px}.empty{padding:22px 12px}
+.seg{padding:3px;gap:2px}.seg button{min-height:34px;padding:6px 13px;font-size:13px}
+.tabs{padding:3px;gap:2px;margin-bottom:10px}.tabs button{min-height:36px;padding:6px 14px;font-size:13px}
+.field{margin-bottom:9px}.field label{font-size:12.5px;margin-bottom:4px}
+.field input,.field select,.field textarea{min-height:40px;padding:8px 11px;border-radius:10px}
+.formgrid{gap:0 10px}
+.modal{padding:16px 18px;border-radius:16px}.modal h2{font-size:17px}
+.kv{gap:5px 12px;margin:10px 0}.kv dt{font-size:12.5px}
+.total-big{font-size:22px}.modal-actions{gap:8px;margin-top:12px;padding-top:9px}
+.hbar{font-size:13px;padding:3px 0}.hbar-top{margin-bottom:4px;gap:8px}.hbar .track{height:9px}
+.hbar.clickable{padding:5px 7px}
+.pie-legend{font-size:13px;gap:4px}.pie-legend .vl{font-size:12px}
+.vbars{min-height:170px}.vbar .vplot{min-height:95px}
+#trenPane,#statusTrenPane{height:320px}#trenBody .tren-svg{max-height:262px}#statusTrenBody .vbars{height:238px}
+#hariPane,#jamPane{height:260px}.avg-order #hariPane,.avg-order #jamPane{min-height:210px}
+.split-body{min-height:200px}#topLayananBody,#baruBody{min-height:170px}
+.paybar{height:28px}.pay-legend{gap:8px;margin-top:8px;font-size:13px}.pay-legend b{font-size:14px}
+.unpaid-head{margin-top:11px;padding-top:10px;font-size:14px}.unpaid-row{padding:7px 9px}
+.periode-seg button{min-height:42px;padding:8px 14px;font-size:14.5px}
+.dateinput{min-height:38px;padding:7px 11px;font-size:13px}
+.burger-btn{width:36px;height:36px;border-radius:10px;font-size:17px}
+.burger-menu{min-width:165px;padding:5px}.burger-menu button{min-height:38px;padding:7px 10px;font-size:13px}
+.combo-opt{min-height:38px;padding:7px 10px;font-size:13px}
+.switch{width:46px;height:27px}.switch i::after{width:19px;height:19px}.switch input:checked+i::after{transform:translateX(19px)}
+.wa-badge{font-size:12px;margin-top:2px}
+.chart-more{min-height:34px;margin-top:7px;padding:5px 2px;font-size:13px}
+.err{padding:9px 12px;font-size:13px;margin-bottom:10px}
+@media(max-width:760px){body{font-size:14px}.main{padding:12px 10px calc(var(--nav-h) + 22px)}th,td{padding:8px 9px}.btn{min-height:42px}.filters input,.filters select,.searchbox input,.combo input{min-height:42px}}
