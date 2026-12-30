@@ -1,9 +1,9 @@
 {
-  "versionCode": 40,
-  "versionName": "v1.6.0",
+  "versionCode": 41,
+  "versionName": "v1.7.0",
   "min_version_code": 24,
   "force": false,
   "apk_url": "https://app.atharclean.id/public/cleaner_atharclean.apk",
-  "catatan": "v1.6.0, tambah tombol Test Push Notification di Setting khusus admin.",
+  "catatan": "v1.7.0, push notification dari admin ke HP cleaner.",
   "catatan_force": ""
 }
