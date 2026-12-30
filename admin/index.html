@@ -387,15 +387,15 @@ input[type="date"]:focus{border-color:var(--blue)!important;outline:none;box-sha
 #trenBody,#statusTrenBody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
 #hariPane,#jamPane{height:320px;display:flex;flex-direction:column}
 #hariBody,#jamBody{flex:1;min-height:0}
-.split-main-side{display:grid;grid-template-columns:minmax(0,10fr) minmax(168px,2fr);gap:18px;align-items:stretch;flex:1;min-height:0}
+.split-main-side{display:grid;grid-template-columns:minmax(0,10fr) minmax(196px,2fr);gap:18px;align-items:stretch;flex:1;min-height:0}
 .split-main-side>.split-side{display:flex;flex-direction:column;min-width:0}
 .split-body{flex:1;min-height:250px;display:flex;flex-direction:column}
 #katBody,#custTopBody{flex:1}
 #topLayananBody,#baruBody{flex:1;min-height:210px}
 #topLayananBody .vbar{min-width:0}
-#topLayananBody .vval{font-size:11px}
+#topLayananBody .vbars{gap:2px;overflow:hidden}#topLayananBody .vval{font-size:10px;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:23px;display:flex;align-items:flex-end;justify-content:center}#topLayananBody .vlbl{font-size:10.5px;line-height:1.2;height:30px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#baruBody .vbars{gap:10px;overflow:hidden}#baruBody .vbar{min-width:0}#baruBody .vval{font-size:11px;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:break-word;max-width:100%}#baruBody .vlbl{white-space:normal}
 .top-side-seg{display:flex;width:100%;margin:2px 0 8px}
-.top-side-seg button{flex:1;padding:6px 4px;min-height:36px;font-size:12.5px}
+.top-side-seg{gap:2px;padding:3px}.top-side-seg button{flex:1 1 0;min-width:0;padding:6px 2px;min-height:36px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #statusTrenBody .vbars{height:215px;align-items:stretch;overflow:hidden}
 #statusTrenBody .vbar{height:100%;justify-content:flex-end}
 #statusTrenBody .vplot{flex:1;min-height:0;align-items:flex-end}
