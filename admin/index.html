@@ -425,6 +425,21 @@ select.native-hidden{display:none!important}
 #trenBody .tren-svg{max-height:330px}
 #statusTrenBody .vbars{height:300px}
 @media(max-width:900px){.split-8-4,.split-6-6{grid-template-columns:1fr}.split-6-6>.split-col{padding:0}.split-6-6>.split-col+.split-col{border-left:0;border-top:1px solid var(--border);padding:14px 0 0}}
+
+/* 30 Des: modal tabel scroll tanpa scrollbar, select layer atas, avg+order 6/6, cleaner 8/4 */
+.modal{display:flex;flex-direction:column;overflow:hidden}
+.modal>.tblwrap{flex:1 1 auto;min-height:0;max-height:none;overflow-x:auto;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.modal>.tblwrap::-webkit-scrollbar{width:0;height:0;display:none}
+.modal .kv{overflow-y:auto;min-height:0;scrollbar-width:none}
+.modal .kv::-webkit-scrollbar{width:0;display:none}
+.modal>form{min-height:0}
+.modal .modal-actions{flex:none}
+.combo-list.portal{position:fixed;z-index:200;right:auto}
+.avg-order .split-col{min-height:0}
+.avg-order #hariPane,.avg-order #jamPane{height:auto;flex:1;min-height:260px}
+.avg-order #avgBody{flex:1}
+.split-8-4>.split-side{display:flex;flex-direction:column;min-width:0}
+@media(max-width:900px){.split-8-4>.split-side{border-left:0;border-top:1px solid var(--border);padding:14px 0 0}}
 </style>
 </head>
 <body>
@@ -548,8 +563,8 @@ function enhanceSelect(sel){
  const input=document.createElement('input');input.type='search';input.autocomplete='off';
  input.setAttribute('aria-label',sel.getAttribute('aria-label')||'Pilih');input.setAttribute('aria-haspopup','listbox');
  const chev=document.createElement('span');chev.className='combo-chev';chev.textContent='▾';chev.setAttribute('aria-hidden','true');
- const list=document.createElement('div');list.className='combo-list hidden';list.setAttribute('role','listbox');
- wrap.append(input,chev,list);
+ const list=document.createElement('div');list.className='combo-list portal hidden';list.setAttribute('role','listbox');
+ wrap.append(input,chev);document.body.appendChild(list);
  const label=()=>{const o=sel.options[sel.selectedIndex];return o?tc(trText(o.textContent.trim())):'';};
  const sync=()=>{input.value=label();};
  const draw=(all=false)=>{
@@ -561,9 +576,14 @@ function enhanceSelect(sel){
    sel.value=b.dataset.val;sync();list.classList.add('hidden');
    sel.dispatchEvent(new Event('change',{bubbles:true}));});
  };
- input.onfocus=()=>{input.select();draw(true);list.classList.remove('hidden');};
- input.onclick=()=>{input.select();draw(true);list.classList.remove('hidden');};
- input.oninput=()=>{draw();list.classList.remove('hidden');};
+ const place=()=>{const r=input.getBoundingClientRect();list.style.left=r.left+'px';list.style.width=r.width+'px';
+  const below=innerHeight-r.bottom-12,above=r.top-12;
+  if(below>=180||below>=above){list.style.top=(r.bottom+8)+'px';list.style.bottom='auto';list.style.maxHeight=Math.min(320,Math.max(120,below))+'px';}
+  else{list.style.top='auto';list.style.bottom=(innerHeight-r.top+8)+'px';list.style.maxHeight=Math.min(320,Math.max(120,above))+'px';}};
+ const open=(all)=>{draw(all);list.classList.remove('hidden');place();};
+ input.onfocus=()=>{input.select();open(true);};
+ input.onclick=()=>{input.select();open(true);};
+ input.oninput=()=>open(false);
  input.onblur=()=>setTimeout(()=>{list.classList.add('hidden');sync();},140);
  input.onkeydown=e=>{if(e.key==='Escape'){list.classList.add('hidden');sync();input.blur();}
   if(e.key==='Enter'){e.preventDefault();const f=list.querySelector('.combo-opt');if(f)f.dispatchEvent(new Event('mousedown'));}};
@@ -1238,16 +1258,20 @@ async function viewReport(){
       <div class="split-side"><h2>Customer baru vs repeat</h2><p class="hint">Repeat = order lebih dari sekali. Baru = pertama kali, baru sekali.</p><div id="baruBody"></div></div>
      </div>
     </section>
-    <section class="chart-card"><h2>Rata-rata nilai invoice</h2><p class="hint" id="avgHint"></p><div id="avgBody"></div></section>
-    <section class="chart-card">
-     <div class="seg sm card-tabs" role="group" aria-label="Tab order">
-      <button data-ordertab="hari" class="${orderTab==='hari'?'active':''}" onclick="setOrderTab('hari')">Order per hari</button>
-      <button data-ordertab="jam" class="${orderTab==='jam'?'active':''}" onclick="setOrderTab('jam')">Jam order</button></div>
-     <div id="hariPane" class="${orderTab==='hari'?'':'hidden'}"><p class="hint">Hari tersibuk periode ini. Klik batang buat invoicenya.</p><div id="hariBody"></div></div>
-     <div id="jamPane" class="${orderTab==='jam'?'':'hidden'}"><p class="hint">Kapan customer order. Klik batang buat invoicenya.</p><div id="jamBody"></div></div>
+    <section class="chart-card chart-half avg-order">
+     <div class="split-6-6">
+      <div class="split-col"><h2>Rata-rata nilai invoice</h2><p class="hint" id="avgHint"></p><div id="avgBody"></div></div>
+      <div class="split-col">
+       <div class="seg sm card-tabs" role="group" aria-label="Tab order">
+        <button data-ordertab="hari" class="${orderTab==='hari'?'active':''}" onclick="setOrderTab('hari')">Order per hari</button>
+        <button data-ordertab="jam" class="${orderTab==='jam'?'active':''}" onclick="setOrderTab('jam')">Jam order</button></div>
+       <div id="hariPane" class="${orderTab==='hari'?'':'hidden'}"><p class="hint">Hari tersibuk periode ini. Klik batang buat invoicenya.</p><div id="hariBody"></div></div>
+       <div id="jamPane" class="${orderTab==='jam'?'':'hidden'}"><p class="hint">Kapan customer order. Klik batang buat invoicenya.</p><div id="jamBody"></div></div>
+      </div>
+     </div>
     </section>
     ${me.role==='admin'?`<section class="chart-card chart-wide">
-     <div class="split-10-2"><div><h2>Load vs income cleaner</h2><p class="hint">Batang = jumlah order, angka = income. Klik buat invoicenya.</p><div id="loadBody"></div></div>
+     <div class="split-8-4"><div><h2>Load vs income cleaner</h2><p class="hint">Batang = jumlah order, angka = income. Klik buat invoicenya.</p><div id="loadBody"></div></div>
      <div class="split-side"><h2>Cleaner teratas</h2><p class="hint" id="cleanerHint"></p>
       <div id="cleanerBody" style="flex:1;display:flex;flex-direction:column"></div>
       <button class="chart-more" id="cleanerMore" onclick="openCleanerList()">Lihat semua cleaner ›</button></div></div>
@@ -1322,7 +1346,7 @@ function drawTopLayanan(){
 function topLayananDetail(){
  topSort={key:'qty',dir:-1};
  modal(`<h2>Detail layanan</h2><p class="muted">Klik header Qty dipesan / Invoice / Total income buat urutkan naik-turun. Periode terpilih.</p>
-  <div class="tblwrap" id="topDetailTbl" style="max-height:60vh;overflow:auto"></div>
+  <div class="tblwrap no-scrollbar" id="topDetailTbl"></div>
   <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Tutup</button></div>`,true);
  drawTopLayanan();
 }
@@ -1361,7 +1385,7 @@ function flipRect(panel,row,reverse,done){
   {duration:reverse?320:380,easing:reverse?'cubic-bezier(.32,0,.67,0)':'cubic-bezier(.22,1,.36,1)',fill:reverse?'forwards':'none'});
  if(done){let fired=false;const f=()=>{if(!fired){fired=true;done();}};anim.onfinish=f;setTimeout(f,400);}
 }
-function closeModal(){
+function closeModal(){document.querySelectorAll('.combo-list.portal').forEach(l=>l.classList.add('hidden'));
  const top=modalStack.pop();if(!top)return;
  const root=$('#modalRoot');layoutModals();
  let done=false;const finish=()=>{if(done)return;done=true;top.el.remove();
