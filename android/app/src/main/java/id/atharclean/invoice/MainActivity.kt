@@ -2,6 +2,12 @@ package id.atharclean.invoice
 
 import android.app.Activity
 import android.app.Dialog
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.content.Intent
 import android.content.res.Configuration
 import android.provider.Settings
@@ -358,6 +364,12 @@ class MainActivity : Activity() {
         "Info rekening aktif, tampil di invoice Transfer." to "Account info is active and shown on Transfer invoices.",
         "Belum diisi. Invoice Transfer menampilkan placeholder, bukan nomor karangan." to "Not filled in yet. Transfer invoices show a placeholder, not a made-up number.",
         "Cek Update aplikasi" to "Check for app updates",
+        "Test Push Notification" to "Test Push Notification",
+        "Kirim notifikasi test ke HP ini. Khusus admin." to "Send a test notification to this phone. Admin only.",
+        "Notifikasi test terkirim. Cek panel notifikasi HP ya." to "Test notification sent. Check your phone notification panel.",
+        "Izinkan notifikasi dulu ya, biar test-nya muncul." to "Please allow notifications first so the test can appear.",
+        "AtharClean Test" to "AtharClean Test",
+        "Push notification jalan. Ini notifikasi test dari AtharClean." to "Push notifications work. This is a test notification from AtharClean.",
         "Install Update" to "Install Update",
         "Langkah 3 dari 3 • Installer dibuka. Tap Install di layar berikutnya, aplikasi restart jadi versi baru." to "Step 3 of 3 • Installer opened. Tap Install on the next screen and the app restarts as the new version.",
         "Installer tidak bisa dibuka. Izinkan install dari aplikasi ini di Setting HP, lalu tap Install Update lagi." to "The installer could not be opened. Allow installs from this app in phone Settings, then tap Install Update again.",
@@ -3628,6 +3640,34 @@ masuk.isEnabled = true; masuk.text = tr("Masuk")
     val VERSION_NAME: String get() = try {
         packageManager.getPackageInfo(packageName, 0).versionName ?: ""
     } catch (e: Exception) { "" }
+    // Test push notification lokal (admin): channel + izin Android 13+.
+    fun testPushNotification() {
+        if (!isAdmin()) return
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"), 77)
+            toast("Izinkan notifikasi dulu ya, biar test-nya muncul.")
+            return
+        }
+        val nm = getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= 26) {
+            nm.createNotificationChannel(NotificationChannel("atharclean_test", "AtharClean", NotificationManager.IMPORTANCE_HIGH))
+        }
+        val open = PendingIntent.getActivity(this, 0,
+            Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "atharclean_test") else Notification.Builder(this)
+        val notif = builder.setSmallIcon(android.R.drawable.stat_notify_chat)
+            .setContentTitle(tr("AtharClean Test"))
+            .setContentText(tr("Push notification jalan. Ini notifikasi test dari AtharClean."))
+            .setContentIntent(open).setAutoCancel(true).build()
+        nm.notify(1001, notif)
+        toast("Notifikasi test terkirim. Cek panel notifikasi HP ya.")
+    }
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 77 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) testPushNotification()
+    }
     fun viewSetting(): View {
         val (scroll, col) = pageScroll(110) {
             invalidateCache("pay"); switchTab("setting")
@@ -3759,6 +3799,16 @@ masuk.isEnabled = true; masuk.text = tr("Masuk")
                     "Info rekening aktif, tampil di invoice Transfer."
                 else "Belum diisi. Invoice Transfer menampilkan placeholder, bukan nomor karangan.")
             }
+        }
+        // ---- Test Push Notification (admin only) ----
+        if (isAdmin()) {
+            val pushCard = card()
+            pushCard.addView(tv("Test Push Notification", 16f, INK, true))
+            pushCard.addView(tv("Kirim notifikasi test ke HP ini. Khusus admin.", 13f, MUTED))
+            val pushBtn = btn("Test Push Notification", BLUE)
+            pushBtn.layoutParams = LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(12) }
+            pushBtn.setOnClickListener { testPushNotification() }
+            pushCard.addView(pushBtn); col.addView(pushCard)
         }
         // ---- Penyimpanan: cleaner file update lama + cache PDF ----
         if (canRaw("setting")) {

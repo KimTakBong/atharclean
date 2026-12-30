@@ -10,7 +10,7 @@ ANDROID_JAR="$ANDROID_SDK_ROOT/platforms/android-34/android.jar"
 KOTLIN_LIB="$HOME/workspace/tools/kotlinc/lib/kotlin-stdlib.jar"
 rm -rf build; mkdir -p build/gen build/classes build/dex
 "$BT/aapt2" compile --dir app/src/main/res -o build/compiled_res.zip
-"$BT/aapt2" link -o build/unsigned.apk -I "$ANDROID_JAR" --manifest app/src/main/AndroidManifest.xml --java build/gen --min-sdk-version 24 --target-sdk-version 34 --version-code 39 --version-name v1.5.1 build/compiled_res.zip
+"$BT/aapt2" link -o build/unsigned.apk -I "$ANDROID_JAR" --manifest app/src/main/AndroidManifest.xml --java build/gen --min-sdk-version 24 --target-sdk-version 34 --version-code 40 --version-name v1.6.0 build/compiled_res.zip
 javac -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -cp "$ANDROID_JAR" -d build/classes \
   app/src/main/java/id/atharclean/invoice/ShareProvider.java build/gen/id/atharclean/invoice/R.java
 kotlinc -classpath "$ANDROID_JAR:build/classes" -d build/classes \
