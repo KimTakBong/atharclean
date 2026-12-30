@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { fmtWa, t, tc, tr, waHref } from './lib'
 
 /* Icon SVG sama persis ICONS vanilla */
@@ -121,19 +122,28 @@ export function ComboSelect({ value, options, onChange, ariaLabel, placeholder }
   const [query, setQuery] = useState<string | null>(null) // null = tampilkan semua
   const [pos, setPos] = useState<React.CSSProperties>({})
   const inputRef = useRef<HTMLInputElement>(null)
-  const sel = options.find(o => o.value === value)
-  const label = sel ? tc(tr(sel.label)) : ''
+  const uniq = [...new Map(options.map(o => [o.value, o])).values()]
+  const sel = uniq.find(o => o.value === value)
+  const label = sel ? tc(tr(sel.label)) : (value ? tc(value) : '')
   const place = () => {
     const el = inputRef.current; if (!el) return
     const r = el.getBoundingClientRect()
     const below = innerHeight - r.bottom - 12, above = r.top - 12
-    if (below >= 180 || below >= above) setPos({ left: r.left, width: r.width, top: r.bottom + 8, bottom: 'auto', maxHeight: Math.min(320, Math.max(120, below)) })
-    else setPos({ left: r.left, width: r.width, top: 'auto', bottom: innerHeight - r.top + 8, maxHeight: Math.min(320, Math.max(120, above)) })
+    const left = Math.min(Math.max(8, r.left), Math.max(8, innerWidth - r.width - 8))
+    if (below >= 180 || below >= above) setPos({ left, width: r.width, top: r.bottom + 8, bottom: 'auto', maxHeight: Math.min(320, Math.max(120, below)) })
+    else setPos({ left, width: r.width, top: 'auto', bottom: innerHeight - r.top + 8, maxHeight: Math.min(320, Math.max(120, above)) })
   }
   const openAll = () => { setQuery(null); setOpen(true); place(); inputRef.current?.select() }
   const q = (query ?? '').trim().toLowerCase()
-  const opts = options.filter(o => !q || tc(tr(o.label)).toLowerCase().includes(q) || o.label.toLowerCase().includes(q))
+  const opts = uniq.filter(o => !q || tc(tr(o.label)).toLowerCase().includes(q) || o.label.toLowerCase().includes(q))
   const pick = (v: string) => { onChange(v); setOpen(false); setQuery(null) }
+  useEffect(() => {
+    if (!open) return
+    const re = () => place()
+    addEventListener('resize', re); document.addEventListener('scroll', re, true)
+    return () => { removeEventListener('resize', re); document.removeEventListener('scroll', re, true) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
   return <div className="combo combo-select">
     <input ref={inputRef} type="search" autoComplete="off" aria-label={t(ariaLabel)} aria-haspopup="listbox" aria-expanded={open}
       placeholder={placeholder ? t(placeholder) : undefined}
@@ -146,7 +156,7 @@ export function ComboSelect({ value, options, onChange, ariaLabel, placeholder }
         if (e.key === 'Enter') { e.preventDefault(); if (opts[0]) pick(opts[0].value) }
       }} />
     <span className="combo-chev" aria-hidden="true">▾</span>
-    {open && <div className="combo-list portal" role="listbox" style={pos}>
+    {open && createPortal(<div className="combo-list portal" role="listbox" style={pos}>
       {opts.length ? opts.map(o => (
         <button key={o.value} type="button" role="option" aria-selected={o.value === value}
           className={'combo-opt' + (o.value === value ? ' sel' : '')}
@@ -154,13 +164,19 @@ export function ComboSelect({ value, options, onChange, ariaLabel, placeholder }
           {tc(tr(o.label))}{o.value === value ? ' ✓' : ''}
         </button>
       )) : <div className="combo-empty">{t('Tidak ketemu.')}</div>}
-    </div>}
+    </div>, document.body)}
   </div>
 }
 
 export function SearchBox({ value, onChange, placeholder, ariaLabel }: { value: string; onChange: (v: string) => void; placeholder: string; ariaLabel: string }) {
+  const ref = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    // load halaman/tab: langsung bisa ngetik, desktop saja (pointer fine), jangan rebut fokus modal
+    if (matchMedia('(pointer:fine)').matches && !document.querySelector('.overlay'))
+      ref.current?.focus({ preventScroll: true })
+  }, [])
   return <div className="searchbox"><Icon name="search" size={18} />
-    <input type="search" value={value} placeholder={t(placeholder)} aria-label={t(ariaLabel)} onChange={e => onChange(e.target.value)} /></div>
+    <input ref={ref} type="search" value={value} placeholder={t(placeholder)} aria-label={t(ariaLabel)} onChange={e => onChange(e.target.value)} /></div>
 }
 
 export function SortHead({ k, label, cur, onSort, num }: { k: string; label: string; cur: { key: string; dir: number }; onSort: (k: string) => void; num?: boolean }) {

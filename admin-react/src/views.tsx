@@ -38,7 +38,6 @@ export function InvoiceView({ me, refreshKey, onChanged }: P) {
   if (periode) { const [a, b] = periodeRange(periode); list = list.filter(x => inRange(x, a, b)) }
   const total = list.reduce((a, x) => a + Number(x.total || 0), 0)
   return <section className="card">
-    <div className="card-head"><h2>{t('Daftar invoice')}</h2></div>
     <div className="filters">
       <SearchBox value={q} onChange={setQ} placeholder="Cari nomor, customer, WA, cleaner…" ariaLabel="Cari invoice" />
       <ComboSelect value={periode} onChange={setPeriode} ariaLabel="Filter periode"
@@ -95,9 +94,8 @@ export function CustomerView({ me, refreshKey, onChanged }: P) {
     return (va - vb) * sort.dir
   })
   return <section className="card">
-    <div className="card-head"><h2>{t('Daftar customer')}</h2>
+    <div className="page-row"><p className="hint">{rows.length} {t('customer pernah diinput. Klik baris buat lihat riwayat invoice customer itu.')}</p>
       <button type="button" className="btn sm" onClick={() => formCustomer()}><Icon name="plus" size={18} />{t('Tambah Customer')}</button></div>
-    <p className="hint">{rows.length} {t('customer pernah diinput. Klik baris buat lihat riwayat invoice customer itu.')}</p>
     <div className="filters cust-filters">
       <SearchBox value={q} onChange={setQ} placeholder="Cari nama, nomor, alamat, tanggal, total belanja…" ariaLabel="Cari customer" />
       <ComboSelect value={sortMode} onChange={setSortMode} ariaLabel="Urutan customer" options={[
@@ -222,7 +220,6 @@ export function CleanerView({ me, refreshKey, onChanged }: P) {
   const open = (nama: string) => openList(t('Invoice') + ' ' + tc(nama), t('Semua invoice'),
     rows.filter(x => (x.cleaner_nama || x.cleaner) === nama))
   return <section className="card">
-    <div className="card-head"><h2>{t('Daftar cleaner')}</h2></div>
     <p className="hint">{agg.length} cleaner · {t('dari')} {rows.length} {t('invoice terakhir. Klik cleaner buat daftar invoicenya, buat seimbangkan load kerja.')}</p>
     <div className="filters" style={{ gridTemplateColumns: '2fr 1fr' }}>
       <SearchBox value={q} onChange={setQ} placeholder="Cari cleaner…" ariaLabel="Cari cleaner" />
@@ -312,19 +309,18 @@ export function PricelistView({ me, refreshKey, onChanged }: P) {
   const onKatSort = (k: string) => setKatSort(s => s.key === k ? { key: k, dir: -s.dir } : { key: k, dir: 1 })
 
   return <section className="card">
-    <div className="card-head"><h2>Pricelist</h2></div>
-    <p className="hint">{tab === 'kategori'
-      ? t('Kategori dan item pricelist dipisah biar jelas. Ini daftar kategorinya saja.')
-      : <>{t('Kategori dan item pricelist dipisah biar jelas. Ini daftar item layanannya saja.')}<br />
-        *{t('Matras divakum sisi atas + 4 sisi samping. Vakum bolak balik tambah setengah harga normal.')}</>}</p>
-    <div className="seg" role="group" aria-label={t('Tab pricelist')} style={{ marginBottom: 16 }}>
-      <button type="button" className={tab === 'item' ? 'active' : ''} onClick={() => setTab('item')}>{t('Item Pricelist')}</button>
-      <button type="button" className={tab === 'kategori' ? 'active' : ''} onClick={() => setTab('kategori')}>{t('Kategori')}</button>
+    <div className="page-row">
+      <div className="seg" role="group" aria-label={t('Tab pricelist')}>
+        <button type="button" className={tab === 'item' ? 'active' : ''} onClick={() => setTab('item')}>{t('Item')}</button>
+        <button type="button" className={tab === 'kategori' ? 'active' : ''} onClick={() => setTab('kategori')}>{t('Kategori')}</button>
+      </div>
+      <span style={{ flex: 1 }} />
+      {tab === 'kategori'
+        ? <button type="button" className="btn sm" onClick={() => formCategory()}><Icon name="plus" size={18} />{t('Tambah Kategori')}</button>
+        : <button type="button" className="btn sm" onClick={() => formService()}><Icon name="plus" size={18} />{t('Tambah Layanan')}</button>}
     </div>
 
     {tab === 'kategori' ? <>
-      <div className="card-head"><h2>{t('Kategori')}</h2>
-        <button type="button" className="btn sm" onClick={() => formCategory()}><Icon name="plus" size={18} />{t('Tambah Kategori')}</button></div>
       <p className="hint">{katList.length} {t('kategori')} · {cats.filter(c => Number(c.aktif)).length} {t('aktif. Kategori nonaktif hilang dari filter Buat.')}</p>
       <div className="filters" style={{ gridTemplateColumns: '2fr 1fr 1fr' }}>
         <SearchBox value={katQ} onChange={setKatQ} placeholder="Cari kategori…" ariaLabel="Cari kategori" />
@@ -353,9 +349,7 @@ export function PricelistView({ me, refreshKey, onChanged }: P) {
             ]} /></td></tr>)}</tbody>
         </table></div>}
     </> : <>
-      <div className="card-head"><h2>{t('Item Pricelist')}</h2>
-        <button type="button" className="btn sm" onClick={() => formService()}><Icon name="plus" size={18} />{t('Tambah Layanan')}</button></div>
-      <p className="hint">{svcList.length} {t('layanan')} · {rows.filter(r => Number(r.aktif)).length} {t('aktif. Perubahan langsung dilihat cleaner.')}</p>
+      <p className="hint">{svcList.length} {t('layanan')} · {rows.filter(r => Number(r.aktif)).length} {t('aktif. Perubahan langsung dilihat cleaner.')} *{t('Matras divakum sisi atas + 4 sisi samping. Vakum bolak balik tambah setengah harga normal.')}</p>
       <div className="filters" style={{ gridTemplateColumns: '2fr 1fr' }}>
         <SearchBox value={q} onChange={setQ} placeholder="Cari nama, kategori, treatment…" ariaLabel="Cari item pricelist" />
         <ComboSelect value={kat} onChange={setKat} ariaLabel="Filter kategori" placeholder="Pilih kategori"
@@ -387,13 +381,19 @@ export function PricelistView({ me, refreshKey, onChanged }: P) {
 
 function ServiceForm({ r, cats, rows, onDone }: { r?: Service; cats: Category[]; rows: Service[]; onDone: () => void }) {
   const modal = useModal(); const toast = useToast()
-  const kats = cats.length ? cats.filter(c => Number(c.aktif)).map(c => c.nama) : [...new Set(rows.map(x => x.kategori))]
+  const aktifKats = cats.length ? cats.filter(c => Number(c.aktif)).map(c => c.nama) : [...new Set(rows.map(x => x.kategori))]
+  const kats = [...new Map(aktifKats.map(k => [k.trim().toLowerCase(), k])).values()]
+  // edit: kategori item bisa nonaktif/sudah tidak ada di daftar aktif, tetap tampilkan biar tidak kosong
+  const katOpts = r?.kategori && !kats.some(k => k.trim().toLowerCase() === r.kategori.trim().toLowerCase())
+    ? [{ value: r.kategori, label: r.kategori + ' (' + t('nonaktif') + ')' }, ...kats.map(k => ({ value: k, label: k }))]
+    : kats.map(k => ({ value: k, label: k }))
   const [kategori, setKategori] = useState(r?.kategori || '')
   const [nama, setNama] = useState(r?.nama || '')
   const [treatment, setTreatment] = useState(r?.treatment || 'Hydrovakum')
   const [harga, setHarga] = useState(r?.harga ? Number(r.harga).toLocaleString('id-ID') : '')
   const submit = async (e: FormEvent) => {
     e.preventDefault()
+    if (!kategori.trim()) { toast(t('Pilih kategori dulu.'), true); return }
     const b = { kategori: kategori.trim(), nama: nama.trim(), treatment: treatment.trim(), harga: Number(harga.replace(/\D/g, '')) }
     try { if (r) await post('update_service', { id: r.id, ...b }); else await post('create_service', b); onDone() }
     catch (err) { toast((err as Error).message, true) }
@@ -404,7 +404,7 @@ function ServiceForm({ r, cats, rows, onDone }: { r?: Service; cats: Category[];
     <form onSubmit={submit}><div className="formgrid">
       <div className="field"><label>{t('Kategori')}</label>
         <ComboSelect value={kategori} onChange={setKategori} ariaLabel="Kategori" placeholder="Pilih kategori"
-          options={[{ value: '', label: 'Pilih kategori' }, ...kats.map(k => ({ value: k, label: k }))]} /></div>
+          options={katOpts} /></div>
       <div className="field"><label>{t('Nama layanan')}</label>
         <input required value={nama} onChange={e => setNama(e.target.value)} /></div>
       <div className="field"><label>Treatment</label>
@@ -489,12 +489,16 @@ export function AkunView({ me, refreshKey, onChanged }: P) {
       return a.nama.localeCompare(b.nama)
     })
   return <section className="card">
-    <div className="tabs" role="tablist" aria-label={t('Tab akun')}>
-      <button type="button" role="tab" aria-selected={tab === 'list'} className={tab === 'list' ? 'active' : ''} onClick={() => setTab('list')}>{t('Daftar Akun')}</button>
-      <button type="button" role="tab" aria-selected={tab === 'access'} className={tab === 'access' ? 'active' : ''} onClick={() => setTab('access')}>{t('Hak Akses')}</button>
+    <div className="page-row">
+      <div className="tabs" role="tablist" aria-label={t('Tab akun')}>
+        <button type="button" role="tab" aria-selected={tab === 'list'} className={tab === 'list' ? 'active' : ''} onClick={() => setTab('list')}>{t('Daftar Akun')}</button>
+        <button type="button" role="tab" aria-selected={tab === 'access'} className={tab === 'access' ? 'active' : ''} onClick={() => setTab('access')}>{t('Hak Akses')}</button>
+      </div>
+      <span style={{ flex: 1 }} />
+      {tab === 'list' && <button type="button" className="btn sm" onClick={() => modal.open(<UserForm onDone={() => { modal.close(); reload(); toast('Akun dibuat.') }} />)}>
+        <Icon name="plus" size={18} />{t('Tambah Akun')}</button>}
     </div>
     {tab === 'access' ? <>
-      <h2>{t('Hak akses per group')}</h2>
       <p className="hint">{t('Menu yang dimatikan hilang dari aplikasi dan dashboard group itu. Berlaku langsung di server.')}</p>
       <div className="tblwrap"><table style={{ minWidth: 480 }}>
         <thead><tr><th>Menu</th><th>Admin</th><th>Cleaner</th></tr></thead>
@@ -511,9 +515,6 @@ export function AkunView({ me, refreshKey, onChanged }: P) {
         </tr>)}</tbody>
       </table></div>
     </> : <>
-      <div className="card-head"><h2>{t('Daftar akun')}</h2>
-        <button type="button" className="btn sm" onClick={() => modal.open(<UserForm onDone={() => { modal.close(); reload(); toast('Akun dibuat.') }} />)}>
-          <Icon name="plus" size={18} />{t('Tambah Akun')}</button></div>
       <p className="hint">{t('Admin lihat semua data. Cleaner cuma invoice dan rekap punya sendiri.')}</p>
       <div className="filters" style={{ gridTemplateColumns: '2fr 1fr' }}>
         <SearchBox value={q} onChange={setQ} placeholder="Cari nama, user, role…" ariaLabel="Cari akun" />
