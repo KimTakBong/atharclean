@@ -572,3 +572,5 @@ html[data-theme="dark"] .float-tip{background:#f5f5f5;color:#111}
 }
 .vbar .vval,.vbar .vlbl{overflow-wrap:break-word;word-break:normal}
 .hbar .lbl{white-space:normal;overflow-wrap:break-word}
+
+.modal h2{margin-right:0}

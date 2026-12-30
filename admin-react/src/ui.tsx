@@ -79,7 +79,6 @@ export function ModalProvider({ children }: { children: ReactNode }) {
           return <section key={m.id} role="dialog" aria-modal={top} aria-hidden={!top}
             style={{ zIndex: i + 1, pointerEvents: top ? 'auto' : 'none' }}
             className={'modal' + (m.wide ? ' wide' : '') + (top ? ' modal-top' : ' modal-under')}>
-            {top && <button className="iconbtn x" onClick={close} aria-label={t('Tutup')}><Icon name="x" size={18} /></button>}
             {m.node}
           </section>
         })}
