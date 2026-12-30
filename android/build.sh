@@ -9,11 +9,30 @@ export PATH="$JAVA_HOME/bin:$HOME/workspace/tools/kotlinc/bin:$PATH"
 BT="$ANDROID_SDK_ROOT/build-tools/34.0.0"
 ANDROID_JAR="$ANDROID_SDK_ROOT/platforms/android-34/android.jar"
 KOTLIN_LIB="$HOME/workspace/tools/kotlinc/lib/kotlin-stdlib.jar"
-python3 fetch-fcm.py
 rm -rf build; mkdir -p build/gen build/classes build/dex build/res
+python3 fetch-fcm.py
+# Inject config Firebase dari file lokal (tidak masuk repo, biar tidak secret alert).
+# Nama resource di APK tetap standar Firebase, sumbernya saja yang lokal.
+python3 - <<'PYEOF'
+import json, pathlib
+src = pathlib.Path("google-services.local.json")
+if not src.exists():
+    src = pathlib.Path.home() / "workspace/user/files/google-services.json"
+d = json.load(open(src)); c = d["client"][0]
+out = pathlib.Path("build/gen-res/values"); out.mkdir(parents=True, exist_ok=True)
+(out / "firebase.xml").write_text(
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+    f'    <string name="google_app_id" translatable="false">{c["client_info"]["mobilesdk_app_id"]}</string>\n'
+    f'    <string name="gcm_defaultSenderId" translatable="false">{d["project_info"]["project_number"]}</string>\n'
+    f'    <string name="google_api_key" translatable="false">{c["api_key"][0]["current_key"]}</string>\n'
+    f'    <string name="project_id" translatable="false">{d["project_info"]["project_id"]}</string>\n'
+    f'    <string name="google_storage_bucket" translatable="false">{d["project_info"]["storage_bucket"]}</string>\n'
+    '</resources>\n')
+PYEOF
 # Compile res aplikasi + semua library AAR
 "$BT/aapt2" compile --dir app/src/main/res -o build/res/app.zip
-RES_ZIPS=(build/res/app.zip)
+"$BT/aapt2" compile --dir build/gen-res -o build/res/firebase.zip
+RES_ZIPS=(build/res/app.zip build/res/firebase.zip)
 for d in libs/extracted/*/; do
   if [ -d "$d/res" ]; then
     name="$(basename "$d")"

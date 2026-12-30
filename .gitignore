@@ -9,3 +9,4 @@ android/app/google-services.json.local
 
 android/libs/
 android/cleaner_atharclean.apk*
+android/google-services.local.json
