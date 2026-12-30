@@ -561,3 +561,14 @@ html[data-theme="dark"] .float-tip{background:#f5f5f5;color:#111}
 
 /* tooltip tidak offside */
 .float-tip,.tren-tip,.chart-tip{max-width:min(320px,86vw)}
+/* 30 Des malam: grid 13 inci proporsional, card kanan tidak sempit */
+@media(min-width:901px) and (max-width:1399px){
+ .chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chart-wide,.chart-half{grid-column:span 2}
+ .split-main-side{grid-template-columns:minmax(0,7fr) minmax(260px,5fr)}
+ .split-8-4{grid-template-columns:minmax(0,7fr) minmax(280px,5fr)}
+ .split-6-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pie-svg{width:min(34%,150px)}
+}
+.vbar .vval,.vbar .vlbl{overflow-wrap:break-word;word-break:normal}
+.hbar .lbl{white-space:normal;overflow-wrap:break-word}
