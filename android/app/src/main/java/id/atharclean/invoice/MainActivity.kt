@@ -305,11 +305,11 @@ class MainActivity : Activity() {
         "Kelola akun" to "Manage accounts",
         "Kelola akun user dan hak akses menu per group." to "Manage user accounts and menu access per group.",
         "Pengaturan saja: rekening, bahasa, tema, penyimpanan, dan update." to "Settings only: payment account, language, theme, storage, and updates.",
-        "Tambah cleaner atau admin, ubah role, nonaktifkan, reset PIN." to "Add cleaners or admins, change roles, deactivate, reset PINs.",
+        "Tambah cleaner atau admin, ubah role, nonaktifkan, reset password." to "Add cleaners or admins, change roles, deactivate, reset passwords.",
         "+ Tambah akun" to "+ Add account",
         "Nama" to "Name",
         "User (username)" to "User (username)",
-        "PIN (min. 4 digit)" to "PIN (min. 4 digits)",
+        "Password (min. 4 karakter)" to "Password (min. 4 characters)",
         "Tambah akun" to "Add account",
         "Simpan" to "Save",
         "Gagal" to "Failed",
@@ -320,9 +320,9 @@ class MainActivity : Activity() {
         "Role diganti" to "Role changed",
         "Nonaktifkan" to "Deactivate",
         "Aktifkan" to "Activate",
-        "Reset PIN" to "Reset PIN",
-        "PIN baru (min. 4 digit)" to "New PIN (min. 4 digits)",
-        "PIN diganti" to "PIN changed",
+        "Reset Password" to "Reset Password",
+        "Password baru (min. 4 karakter)" to "New password (min. 4 characters)",
+        "Password diganti" to "Password changed",
         "Hak akses per group" to "Access rights per group",
         "Atur menu mana yang boleh dibuka group Admin dan Cleaner. Menu yang dimatikan tidak muncul di aplikasi mereka. Berlaku saat mereka login berikutnya." to "Choose which menus the Admin and Cleaner groups can open. Disabled menus do not appear in their app. Takes effect at their next sign-in.",
         "Memuat hak akses…" to "Loading access rights…",
@@ -391,14 +391,14 @@ class MainActivity : Activity() {
         "Belum login." to "Not signed in.",
         "Tidak ada hak akses ke menu ini." to "You do not have access to this menu.",
         "Hanya admin." to "Admins only.",
-        "User atau PIN salah." to "Wrong user or PIN.",
-        "Terlalu banyak PIN salah. Coba lagi 15 menit." to "Too many wrong PINs. Try again in 15 minutes.",
-        "Nama, user, dan PIN minimal 4 digit wajib diisi." to "Name, user, and a PIN of at least 4 digits are required.",
+        "Email atau password salah." to "Wrong email or password.",
+        "Terlalu banyak password salah. Coba lagi 15 menit." to "Too many wrong passwords. Try again in 15 minutes.",
+        "Nama, email, dan password minimal 4 karakter wajib diisi." to "Name, email, and a password of at least 4 characters are required.",
         "User itu sudah dipakai." to "That user is already taken.",
         "User tidak ditemukan." to "User not found.",
         "Kamu tidak bisa menonaktifkan atau menurunkan admin kamu sendiri." to "You cannot deactivate or demote your own admin account.",
         "Harus ada minimal 1 admin aktif." to "There must be at least 1 active admin.",
-        "PIN minimal 4 digit." to "PIN must be at least 4 digits.",
+        "Password minimal 4 karakter." to "Password must be at least 4 characters.",
         "Kategori, nama, treatment, harga wajib valid." to "Category, name, treatment, and price must be valid.",
         "Layanan tidak ditemukan." to "Service not found.",
         "Customer tidak ditemukan." to "Customer not found.",
@@ -1147,8 +1147,8 @@ class MainActivity : Activity() {
         val c = card()
         c.addView(tv("Masuk", 20f, INK, true))
         c.addView(Space(this).apply { layoutParams = LinearLayout.LayoutParams(-1, dp(12)) })
-        val user = input("User (username atau email)")
-        val pin = input("PIN", InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD)
+        val user = input("Email")
+        val pin = input("Password", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
         val remember = CheckBox(this); remember.text = tr("Ingat saya di HP ini"); remember.textSize = 15f; remember.setTextColor(INK); remember.isChecked = true
         val err = tv("", 14f, ERR)
         val masuk = btn("Masuk", BLUE)
@@ -3267,13 +3267,13 @@ masuk.isEnabled = true; masuk.text = tr("Masuk")
         fun render() {
             wrap.removeAllViews()
             wrap.addView(tv("Kelola akun", 16f, INK, true))
-            wrap.addView(tv("Tambah cleaner atau admin, ubah role, nonaktifkan, reset PIN.", 13f, MUTED))
+            wrap.addView(tv("Tambah cleaner atau admin, ubah role, nonaktifkan, reset password.", 13f, MUTED))
             wrap.addView(Space(this).apply { layoutParams = LinearLayout.LayoutParams(-1, dp(10)) })
             val tambah = btn("+ Tambah akun", BLUE)
             tambah.setOnClickListener {
                 val form = LinearLayout(this); form.orientation = LinearLayout.VERTICAL
                 val nama = input("Nama"); val user = input("User (username)")
-                val pin = input("PIN (min. 4 digit)", InputType.TYPE_CLASS_NUMBER)
+                val pin = input("Password (min. 4 karakter)", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
                 val role = spinner(listOf("Cleaner", "Admin"))
                 form.addView(nama); form.addView(user); form.addView(pin)
                 form.addView(tv("Role", 13f, MUTED)); form.addView(role)
@@ -3324,14 +3324,14 @@ masuk.isEnabled = true; masuk.text = tr("Masuk")
                         }
                         row.addView(toggle)
                     }
-                    val reset = btn("Reset PIN", SOFT, BLUE)
+                    val reset = btn("Reset Password", SOFT, BLUE)
                     reset.textSize = 14f; reset.layoutParams = LinearLayout.LayoutParams(-1, dp(52))
                     reset.setOnClickListener {
-                        val pin = input("PIN baru (min. 4 digit)", InputType.TYPE_CLASS_NUMBER)
+                        val pin = input("Password baru (min. 4 karakter)", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
                         val wrap = LinearLayout(this); wrap.orientation = LinearLayout.VERTICAL; wrap.addView(pin)
-                        roundedDialog("Reset PIN ${u.optString("nama")}", wrap, "Simpan", {
+                        roundedDialog("Reset Password ${u.optString("nama")}", wrap, "Simpan", {
                             api("POST", "update_user", JSONObject().put("id", u.optInt("id")).put("pin", pin.text.toString())) { _, jj ->
-                                toast(if (jj.has("error")) errOf(jj, "Gagal") else "PIN diganti")
+                                toast(if (jj.has("error")) errOf(jj, "Gagal") else "Password diganti")
                             }
                         })
                     }

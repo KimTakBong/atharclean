@@ -343,7 +343,7 @@ function ip_geo($pdo,$ip){
 }
 function log_activity($pdo,$u,$action,$detail=''){
   try{
-    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','update_customer'=>'Ubah customer','update_whatsapp'=>'Ubah nomor WhatsApp website','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset PIN','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi','send_push'=>'Kirim push notification','register_push_token'=>'Daftar token push notification'];
+    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','update_customer'=>'Ubah customer','update_whatsapp'=>'Ubah nomor WhatsApp website','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset password','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi','send_push'=>'Kirim push notification','register_push_token'=>'Daftar token push notification'];
     $ua=substr($_SERVER['HTTP_USER_AGENT']??'',0,255);
     $ip=client_ip(); $geo=ip_geo($pdo,$ip);
     $pdo->prepare("INSERT INTO activity_logs(user_id,user_nama,user_role,source,action,detail,ip,user_agent,browser,device,location,lat,lon) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)")
@@ -553,7 +553,7 @@ try{
     $st=$pdo->prepare("SELECT * FROM users WHERE username=?"); $st->execute([$user]); $u=$st->fetch();
     if($u && $u['locked_until'] && strtotime($u['locked_until'])>time()){
       log_activity($pdo,$u,'login_failed','Percobaan login saat akun terkunci: '.$user);
-      http_response_code(429); out(['error'=>'Terlalu banyak PIN salah. Coba lagi 15 menit.']);
+      http_response_code(429); out(['error'=>'Terlalu banyak password salah. Coba lagi 15 menit.']);
     }
     if(!$u || !(int)$u['aktif'] || !password_verify($pin,$u['password_hash']??'')){
       if($u){
@@ -562,7 +562,7 @@ try{
         $pdo->prepare("UPDATE users SET failed_attempts=?,locked_until=? WHERE id=?")->execute([$n>=5?0:$n,$lock,$u['id']]);
       }
       log_activity($pdo,$u?:['nama'=>$user,'role'=>''],'login_failed','Percobaan login gagal: '.$user);
-      http_response_code(401); out(['error'=>'User atau PIN salah.']);
+      http_response_code(401); out(['error'=>'Email atau password salah.']);
     }
     $pdo->prepare("UPDATE users SET failed_attempts=0,locked_until=NULL WHERE id=?")->execute([$u['id']]);
     start_sess(); session_regenerate_id(true); $_SESSION['uid']=(int)$u['id'];
@@ -644,7 +644,7 @@ try{
     require_perm($pdo,'akun'); $in=body();
     $nama=trim($in['nama']??''); $user=trim($in['user']??''); $pin=(string)($in['pin']??'');
     $role=in_array($in['role']??'cleaner',['admin','cleaner'],true)?$in['role']:'cleaner';
-    if(!$nama||!$user||strlen($pin)<4) out(['error'=>'Nama, user, dan PIN minimal 4 digit wajib diisi.']);
+    if(!$nama||!$user||strlen($pin)<4) out(['error'=>'Nama, email, dan password minimal 4 karakter wajib diisi.']);
     try{
       $pdo->prepare("INSERT INTO users(nama,username,password_hash,role,aktif) VALUES(?,?,?,?,1)")
         ->execute([$nama,$user,password_hash($pin,PASSWORD_DEFAULT),$role]);
@@ -666,7 +666,7 @@ try{
     if(isset($in['role'])||isset($in['aktif']))
       $pdo->prepare("UPDATE users SET role=?,aktif=? WHERE id=?")->execute([$newRole,$newAktif,$id]);
     if(!empty($in['pin'])){
-      if(strlen((string)$in['pin'])<4) out(['error'=>'PIN minimal 4 digit.']);
+      if(strlen((string)$in['pin'])<4) out(['error'=>'Password minimal 4 karakter.']);
       $pdo->prepare("UPDATE users SET password_hash=?,failed_attempts=0,locked_until=NULL,remember_token_hash=NULL,remember_expires=NULL WHERE id=?")
         ->execute([password_hash((string)$in['pin'],PASSWORD_DEFAULT),$id]);
     }
