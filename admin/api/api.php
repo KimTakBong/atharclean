@@ -75,6 +75,7 @@ function migrate($pdo){
   $pdo->exec("CREATE TABLE IF NOT EXISTS categories(id ".(is_mysql($pdo)?'INT AUTO_INCREMENT':'INTEGER')." PRIMARY KEY".(is_mysql($pdo)?'':' AUTOINCREMENT').",nama VARCHAR(120) NOT NULL UNIQUE,aktif $vi DEFAULT 1)");
   $insCat=is_mysql($pdo)?'INSERT IGNORE':'INSERT OR IGNORE';
   $pdo->exec("$insCat INTO categories(nama,aktif) SELECT DISTINCT kategori,1 FROM services WHERE kategori IS NOT NULL AND kategori<>''");
+  $pdo->exec("CREATE TABLE IF NOT EXISTS activity_logs(id ".(is_mysql($pdo)?'INT AUTO_INCREMENT':'INTEGER')." PRIMARY KEY".(is_mysql($pdo)?'':' AUTOINCREMENT').",user_id $vi,user_nama VARCHAR(120),user_role VARCHAR(32),source VARCHAR(16) NOT NULL,action VARCHAR(64) NOT NULL,detail VARCHAR(255),created_at ".(is_mysql($pdo)?'TIMESTAMP DEFAULT CURRENT_TIMESTAMP':'TEXT DEFAULT CURRENT_TIMESTAMP').")");
   $pdo->exec("CREATE TABLE IF NOT EXISTS group_permissions(role VARCHAR(32) NOT NULL,menu VARCHAR(32) NOT NULL,allowed $vi DEFAULT 0,PRIMARY KEY(role,menu))");
   $ins=is_mysql($pdo)?'INSERT IGNORE':'INSERT OR IGNORE';
   // Migrasi hak lama riwayat+rekap -> report (boleh kalau salah satu boleh).
@@ -267,11 +268,11 @@ function migrate($pdo){
   }
 }
 // Hak akses per user group, dinamis dari server. Admin selalu bisa menu Akun (anti terkunci).
-function perm_menus(){ return ['buat','report','customer','cleaner','pricelist','akun','setting']; }
+function perm_menus(){ return ['buat','report','customer','cleaner','pricelist','hapus_kategori','akun','log','setting']; }
 function perm_defaults(){
   return [
-    'admin'=>['buat'=>true,'report'=>true,'customer'=>true,'cleaner'=>true,'akun'=>true,'pricelist'=>true,'setting'=>true],
-    'cleaner'=>['buat'=>true,'report'=>true,'customer'=>false,'cleaner'=>false,'akun'=>false,'pricelist'=>false,'setting'=>true],
+    'admin'=>['buat'=>true,'report'=>true,'customer'=>true,'cleaner'=>true,'akun'=>true,'pricelist'=>true,'hapus_kategori'=>true,'log'=>true,'setting'=>true],
+    'cleaner'=>['buat'=>true,'report'=>true,'customer'=>false,'cleaner'=>false,'akun'=>false,'pricelist'=>false,'hapus_kategori'=>false,'log'=>false,'setting'=>true],
   ];
 }
 function permissions_for($pdo,$role){
@@ -292,6 +293,17 @@ function permissions_for($pdo,$role){
   return $perms;
 }
 function can($pdo,$u,$menu){ $p=permissions_for($pdo,$u['role']); return !empty($p[$menu]); }
+function log_source(){
+  $ua=$_SERVER['HTTP_USER_AGENT']??'';
+  return (str_contains($ua,'AtharCleanInvoice')||str_contains($ua,'Dalvik'))?'app':'dashboard';
+}
+function log_activity($pdo,$u,$action,$detail=''){
+  try{
+    $labels=['login'=>'Login','logout'=>'Logout','me'=>'Buka sesi','list'=>'Lihat daftar invoice','chart'=>'Lihat dashboard','rekap'=>'Lihat rekap','customers'=>'Lihat customer','customer_detail'=>'Lihat detail customer','cari_customer'=>'Cari customer','services'=>'Lihat pricelist aplikasi','services_all'=>'Lihat pricelist','categories'=>'Lihat kategori','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','invoice_detail'=>'Lihat detail invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / unduh PDF invoice','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','users'=>'Lihat akun','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset PIN','delete_user'=>'Hapus akun','permissions'=>'Lihat hak akses','update_permissions'=>'Ubah hak akses','pembayaran_info'=>'Lihat rekening pembayaran','update_pembayaran'=>'Ubah rekening pembayaran','logs'=>'Lihat log','clients'=>'Lihat daftar customer'];
+    $pdo->prepare("INSERT INTO activity_logs(user_id,user_nama,user_role,source,action,detail) VALUES(?,?,?,?,?,?)")
+      ->execute([$u?(int)$u['id']:null,$u['nama']??'Tidak dikenal',$u['role']??'',log_source(),$action,mb_substr($detail!==''?$detail:($labels[$action]??$action),0,255)]);
+  }catch(Throwable $e){}
+}
 // Info rekening pembayaran, diatur admin, tersimpan server. Kosong = belum diisi, jangan karang.
 function pembayaran_info($pdo){
   $r=['bank'=>'','nomor'=>'','nama'=>''];
@@ -364,6 +376,7 @@ function in_periode($created_at,$periode){
 $action=$_GET['action']??'';
 try{
   $pdo=db(); migrate($pdo);
+  if($action!==''&&!in_array($action,['login','logout','me'],true)){ $actor=current_user($pdo); if($actor) log_activity($pdo,$actor,$action); }
 
   if($action==='login' && $_SERVER['REQUEST_METHOD']==='POST'){
     $in=body(); $user=trim($in['user']??''); $pin=(string)($in['pin']??'');
@@ -388,10 +401,12 @@ try{
       $https=(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||(($_SERVER['HTTP_X_FORWARDED_PROTO']??'')==='https');
       setcookie('ac_remember',$tok,['expires'=>time()+30*86400,'path'=>'/','secure'=>$https,'httponly'=>true,'samesite'=>'Lax']);
     }
+    log_activity($pdo,$u,'login','Login berhasil');
     out(['user'=>pub_user($u,$pdo)]);
   }
   if($action==='logout' && $_SERVER['REQUEST_METHOD']==='POST'){
     $u=current_user($pdo);
+    if($u) log_activity($pdo,$u,'logout','Logout');
     if($u) $pdo->prepare("UPDATE users SET remember_token_hash=NULL,remember_expires=NULL WHERE id=?")->execute([$u['id']]);
     start_sess(); $_SESSION=[]; session_destroy();
     setcookie('ac_remember','',['expires'=>time()-3600,'path'=>'/','httponly'=>true,'samesite'=>'Lax']);
@@ -503,6 +518,25 @@ try{
     $pdo->prepare("DELETE FROM clients WHERE id=?")->execute([$id]);
     $pdo->commit();
     out(['ok'=>true,'deleted_invoices'=>count($invIds)]);
+  }
+  if($action==='logs'){
+    $u=require_admin($pdo);
+    if(!can($pdo,$u,'log')){ http_response_code(403); out(['error'=>'Tidak ada hak akses ke menu ini.']); }
+    $source=($_GET['source']??'dashboard')==='app'?'app':'dashboard';
+    $st=$pdo->prepare("SELECT id,user_nama,user_role,source,action,detail,created_at FROM activity_logs WHERE source=? ORDER BY id DESC LIMIT 500");
+    $st->execute([$source]);
+    out(['logs'=>$st->fetchAll(),'source'=>$source]);
+  }
+  if($action==='delete_category' && $_SERVER['REQUEST_METHOD']==='POST'){
+    $u=require_admin($pdo);
+    if(!can($pdo,$u,'hapus_kategori')){ http_response_code(403); out(['error'=>'Tidak ada hak akses hapus kategori.']); }
+    $in=body(); $id=(int)($in['id']??0);
+    $st=$pdo->prepare("SELECT * FROM categories WHERE id=?"); $st->execute([$id]); $cat=$st->fetch();
+    if(!$cat){ http_response_code(404); out(['error'=>'Kategori tidak ditemukan.']); }
+    $st=$pdo->prepare("SELECT COUNT(*) c FROM services WHERE kategori=?"); $st->execute([$cat['nama']]);
+    if((int)$st->fetch()['c']>0) out(['error'=>'Kategori masih dipakai layanan. Pindahkan atau hapus layanannya dulu.']);
+    $pdo->prepare("DELETE FROM categories WHERE id=?")->execute([$id]);
+    out(['ok'=>true]);
   }
   // Kategori pricelist: daftar buat filter Buat + pilihan tambah item.
   if($action==='categories'){

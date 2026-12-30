@@ -348,6 +348,18 @@ html[data-theme="dark"] .tabs button.active{color:#0b1c2c}
 input[type="date"]{appearance:none;-webkit-appearance:none;min-height:48px;padding:10px 15px;border:1.5px solid var(--border)!important;border-radius:14px!important;background-color:var(--surface2);font-weight:700;cursor:pointer}
 input[type="date"]:hover{border-color:var(--blue)!important}
 input[type="date"]:focus{border-color:var(--blue)!important;outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+
+/* 30 Des malam: filter Top Service terkunci, tren status full tanpa side-scroll, log, select invoice custom */
+.top-service-head{align-items:flex-start;flex-wrap:nowrap}
+.top-service-head>div{flex:1;min-width:0}
+.top-service-head .hint{min-height:42px}
+.top-service-head .seg{flex:none;align-self:flex-start;margin-top:2px}
+#statusTrenBody .vbars{overflow:hidden;gap:2px}
+#statusTrenBody .vbar{min-width:0;flex:1 1 0}
+#statusTrenBody .vlbl{font-size:10px;height:24px}
+.filters select#fperiode,.filters select#fstatus,.filters select#fcleaner{appearance:none;-webkit-appearance:none;border-radius:14px;padding-right:44px;font-weight:700}
+.log-tabs{margin-bottom:14px}
+@media(max-width:560px){.top-service-head{flex-wrap:wrap}.top-service-head .hint{min-height:0}}
 </style>
 </head>
 <body>
@@ -369,7 +381,7 @@ const tgl=s=>{const d=new Date(String(s).replace(' ','T'));return isNaN(d)?esc(s
 
 /* ---------- Bahasa / Language (ID sumber, EN kamus UI) ---------- */
 let lang=localStorage.getItem('ac-lang')==='en'?'en':'id';
-const I18N_EN={"Memuat dashboard…": "Loading dashboard…", "Dashboard Penjualan": "Sales Dashboard", "Akun": "Account", "Setting": "Settings", "Keluar": "Log out", "Muat ulang": "Refresh", "Muat ulang data": "Refresh data", "Menu utama": "Main menu", "Unduh Aplikasi": "Download App", "Unduh Aplikasi Cleaner": "Download Cleaner App", "Unduh aplikasi cleaner (APK)": "Download cleaner app (APK)", "Collapse / buka sidebar": "Collapse / expand sidebar", "Terang": "Light", "Gelap": "Dark", "Ganti mode terang": "Switch to light mode", "Ganti mode gelap": "Switch to dark mode", "Login dulu ya. Admin lihat semua penjualan, cleaner lihat punya sendiri.": "Please log in. Admins see all sales, cleaners see their own.", "Username atau email": "Username or email", "PIN kamu": "Your PIN", "Lihat": "Show", "Sembunyi": "Hide", "Ingat saya di perangkat ini": "Remember me on this device", "Masuk": "Log in", "Memeriksa…": "Checking…", "Belum punya aplikasi cleaner?": "Don't have the cleaner app yet?", "Halo": "Hello", "Dashboard web ini khusus admin. Akun cleaner pakai aplikasi Android ya, semua invoice dan rekap kamu ada di sana.": "This web dashboard is for admins only. Cleaner accounts use the Android app, where all your invoices and summaries are.", "Akun kamu belum dikasih hak akses menu apa pun. Minta admin menyalakan hak aksesnya ya.": "Your account has not been given access to any menu yet. Ask an admin to enable your access.", "Memuat data…": "Loading data…", "Data dimuat ulang.": "Data refreshed.", "Coba lagi": "Try again", "Gagal memuat, coba lagi.": "Failed to load, please try again.", "Belum login.": "Not logged in.", "Ringkasan periode, chart penjualan, dan semua invoice dalam satu halaman.": "Period summary, sales charts, and all invoices on one page.", "Ringkasan, chart, dan invoice kamu sendiri dalam satu halaman.": "Summary, charts, and your own invoices on one page.", "Semua customer yang pernah diinput, klik buat riwayat invoicenya.": "All customers ever entered, click for their invoice history.", "Customer yang pernah kamu invoice, klik buat riwayat invoicenya.": "Customers you have invoiced, click for their invoice history.", "Load kerja tiap cleaner: order, income, dan invoice-nya. Klik cleaner buat daftar invoicenya.": "Each cleaner's workload: orders, income, and invoices. Click a cleaner for their invoice list.", "Harga dan kategori dinamis, cleaner langsung lihat yang terbaru.": "Dynamic prices and categories, cleaners instantly see the latest.", "Kelola akun user dan hak akses menu per group.": "Manage user accounts and menu access per group.", "Pengaturan saja: rekening pembayaran, bahasa, tampilan, dan keluar.": "Settings only: payment account, appearance, language, and log out.", "Hari ini": "Today", "Minggu ini": "This week", "Bulan ini": "This month", "Tahun ini": "This year", "Mingguan": "Weekly", "Bulanan": "Monthly", "Tahunan": "Yearly", "Rentang tanggal": "Date range", "Rentang tanggal…": "Date range…", "Semua periode": "All periods", "Semua status": "All statuses", "Semua cleaner": "All cleaners", "Semua tanggal": "All dates", "Filter periode": "Period filter", "Filter status": "Status filter", "Filter cleaner": "Cleaner filter", "Filter tanggal order": "Order date filter", "Periode income": "Income period", "Filter top layanan": "Top services filter", "Dari tanggal": "From date", "Sampai tanggal": "To date", "Pilih tanggal": "Pick a date", "Pilih tanggal mulai": "Pick a start date", "Pilih rentang tanggal": "Pick a date range", "Bulan sebelumnya": "Previous month", "Bulan berikutnya": "Next month", "Terapkan": "Apply", "s/d": "to", "Pilih tanggal dari dan sampai dulu ya.": "Pick the from and to dates first.", "Filter aktif ✓": "Active filter ✓", "Pakai filter ini ›": "Use this filter ›", "semua chart & daftar di bawah ikut filter ini.": "all charts & lists below follow this filter.", "klik buat daftar invoicenya": "click for the invoice list", "Klik buat daftar invoicenya.": "Click for the invoice list.", "Klik buat invoicenya.": "Click for its invoices.", "klik batang buat daftar invoicenya": "click a bar for the invoice list", "Klik batang buat invoicenya.": "Click a bar for its invoices.", "klik cleaner buat daftar invoicenya": "click a cleaner for the invoice list", "klik buat invoicenya": "click for its invoices", "Klik invoice buat detail.": "Click an invoice for details.", "Klik invoice buat detail & tandai lunas.": "Click an invoice for details & mark it paid.", "Sen": "Mon", "Sel": "Tue", "Rab": "Wed", "Kam": "Thu", "Jum": "Fri", "Sab": "Sat", "Min": "Sun", "Tren pendapatan": "Income trend", "Pendapatan": "Income", "bulanan": "monthly", "harian": "daily", "semua cleaner": "all cleaners", "kamu sendiri": "your own", "Hover titik buat angka pasti, klik buat daftar invoice tanggal itu.": "Hover a point for exact figures, click for that date's invoice list.", "Grafik tren pendapatan": "Income trend chart", "hari, arahkan kursor ke titik untuk angka pasti": "days, hover a point for exact figures", "klik buat daftar invoice": "click for the invoice list", "Maks": "Max", "Status pembayaran": "Payment status", "Kiri sudah bayar, kanan belum lunas. Klik buat daftar invoicenya.": "Left is paid, right is unpaid. Click for the invoice list.", "Sudah bayar": "Paid", "Belum lunas": "Unpaid", "Belum Bayar": "Unpaid", "Lunas": "Paid", "invoice lunas": "paid invoices", "Semua invoice periode ini sudah lunas.": "All invoices in this period are paid.", "Top layanan": "Top services", "Berdasarkan income": "By income", "Berdasarkan qty dipesan": "By quantity ordered", "Berdasarkan banyak invoice": "By number of invoices", "dipesan": "ordered", "Lihat detail semua layanan ›": "See all service details ›", "Cleaner teratas": "Top cleaners", "Pendapatan + jumlah invoice": "Income + invoice count", "buat seimbangkan load kerja": "to balance workloads", "Lihat semua cleaner ›": "See all cleaners ›", "Pie chart pendapatan cleaner": "Cleaner income pie chart", "Bar chart top layanan": "Top services bar chart", "Invoice layanan": "Service invoices", "Lainnya": "Others", "Rata-rata nilai invoice": "Average invoice value", "klik buat semua invoice periode ini": "click for all invoices in this period", "Lihat semua invoice periode ini": "See all invoices in this period", "rata-rata per invoice": "average per invoice", "Invoice tertinggi": "Highest invoice", "Invoice terendah": "Lowest invoice", "Customer baru vs repeat": "New vs repeat customers", "Repeat = customer order lebih dari sekali, semua invoice periodenya dihitung repeat. Baru = pertama kali order dan baru sekali. Klik buat daftar invoicenya.": "Repeat = customer ordered more than once, all their invoices this period count as repeat. New = first order and only once. Click for the invoice list.", "Customer baru": "New customers", "Customer repeat": "Repeat customers", "Invoice customer baru": "New customer invoices", "Invoice customer repeat": "Repeat customer invoices", "Baru": "New", "Belanja terbesar periode ini. Klik buat invoicenya.": "Biggest spenders this period. Click for their invoices.", "Lihat semua customer ›": "See all customers ›", "Layanan per kategori": "Services by category", "Income per kategori layanan. Klik buat invoicenya.": "Income by service category. Click for its invoices.", "Lihat semua kategori ›": "See all categories ›", "Order per hari": "Orders by day", "Hari tersibuk periode ini. Klik batang buat invoicenya.": "Busiest days this period. Click a bar for its invoices.", "Jam order": "Order hours", "Kapan customer order. Klik batang buat invoicenya.": "When customers order. Click a bar for its invoices.", "Tren status pembayaran": "Payment status trend", "Hijau lunas, oranye belum, per titik tren. Klik buat invoicenya.": "Green paid, orange unpaid, per trend point. Click for its invoices.", "Load vs income cleaner": "Cleaner load vs income", "Batang = jumlah order, angka = income. Klik buat invoicenya.": "Bars = order count, figures = income. Click for their invoices.", "belum lunas": "unpaid", "lunas": "paid", "Order hari": "Orders on", "Order jam": "Orders at", "Jam": "Hour", "Daftar invoice": "Invoice list", "Cari nomor, customer, WA, cleaner…": "Search number, customer, WA, cleaner…", "Cari invoice": "Search invoices", "Belum ada invoice di sini.": "No invoices here yet.", "Belum ada data penjualan.": "No sales data yet.", "Belum ada data cleaner.": "No cleaner data yet.", "Belum ada invoice.": "No invoices yet.", "Belum ada layanan terjual.": "No services sold yet.", "Belum ada data periode ini.": "No data for this period yet.", "Belum ada invoice periode ini.": "No invoices in this period yet.", "Belum ada customer periode ini.": "No customers in this period yet.", "Belum ada layanan terjual di periode ini.": "No services sold in this period yet.", "Semua invoice": "All invoices", "Invoice sudah bayar": "Paid invoices", "Invoice belum lunas": "Unpaid invoices", "Invoice periode ini": "Invoices in this period", "Semua customer": "All customers", "Semua kategori layanan": "All service categories", "Semua kategori": "All categories", "kategori": "categories", "Layanan": "Services", "Total belanja": "Total spend", "Lihat detail": "View details", "Detail layanan": "Service details", "Klik header Qty dipesan / Invoice / Total income buat urutkan naik-turun. Periode terpilih.": "Click the Qty ordered / Invoices / Total income headers to sort ascending/descending. Selected period.", "Qty dipesan": "Qty ordered", "Urutkan berdasarkan": "Sort by", "qty dipesan": "qty ordered", "total income": "total income", "Tandai lunas?": "Mark as paid?", "yang sama diubah statusnya jadi": "will have its status changed to", "Bukan invoice baru. Perubahan tercatat di history. Bukti TF tidak disimpan.": "Not a new invoice. The change is recorded in history. Transfer proof is not stored.", "Ya, Tandai Lunas": "Yes, Mark Paid", "Tandai Lunas": "Mark Paid", "Menyimpan…": "Saving…", "Invoice ditandai lunas. Kirim ulang PDF-nya ya.": "Invoice marked paid. Resend the PDF.", "Alamat": "Address", "Catatan": "Notes", "History status": "Status history", "oleh": "by", "Harga": "Price", "Diskon": "Discount", "Total diskon item": "Total item discount", "Diskon invoice": "Invoice discount", "Lihat / Kirim Ulang PDF": "View / Resend PDF", "Unduh PDF": "Download PDF", "Hapus Invoice": "Delete Invoice", "Membuat PDF…": "Creating PDF…", "PDF dibuat langsung dari data invoice, tidak disimpan di server.": "The PDF is generated directly from invoice data, not stored on the server.", "PDF gagal dibuat, coba lagi.": "PDF failed to generate, please try again.", "PDF diunduh.": "PDF downloaded.", "Memuat detail invoice…": "Loading invoice details…", "Pembayaran via Transfer": "Payment via Transfer", "Pembayaran": "Payment", "Info rekening belum diisi admin. Admin isi di menu Setting, Rekening pembayaran.": "Payment account info has not been filled in by admin. Admin fills it in Settings, Payment account.", "Maksimal pembayaran H+1, paling lambat": "Payment due H+1 at the latest, by", "Hapus invoice ini?": "Delete this invoice?", "senilai": "worth", "akan dihapus permanen dari riwayat dan rekap. Data customer tidak ikut terhapus.": "will be permanently deleted from history and summaries. Customer data is not deleted.", "Ya, Hapus Permanen": "Yes, Delete Permanently", "Menghapus…": "Deleting…", "Invoice terhapus, rekap bersih.": "Invoice deleted, summaries cleaned.", "Tutup": "Close", "Batal": "Cancel", "Daftar cleaner": "Cleaner list", "dari": "of", "invoice terakhir. Klik cleaner buat daftar invoicenya, buat seimbangkan load kerja.": "latest invoices. Click a cleaner for their invoice list, to balance workloads.", "Daftar customer": "Customer list", "customer pernah diinput. Klik baris buat lihat riwayat invoice customer itu.": "customers entered. Click a row to see that customer's invoice history.", "Cari nama atau nomor customer…": "Search customer name or number…", "Cari customer": "Search customers", "Urutan customer": "Customer order", "Order terakhir": "Last order", "Pembayaran terbesar": "Largest payment", "Pembayaran terkecil": "Smallest payment", "Memuat…": "Loading…", "Customer tidak ketemu.": "Customer not found.", "Jumlah order": "Order count", "Riwayat invoice": "Invoice history", "Belum ada invoice customer ini.": "No invoices for this customer yet.", "Memuat detail customer…": "Loading customer details…", "Hard delete customer ini?": "Hard delete this customer?", "dan": "and", "invoice terkait akan dihapus permanen dari customer, riwayat, dashboard, dan rekap. Tidak bisa dibatalkan. Pakai ini buat hapus data demo saja.": "related invoices will be permanently deleted from customers, history, dashboard, and summaries. This cannot be undone. Use this only to delete demo data.", "Customer dan invoice terkait terhapus permanen.": "Customer and related invoices permanently deleted.", "Hard Delete Customer": "Hard Delete Customer", "Aksi": "Action", "Item Pricelist": "Pricelist Items", "Kategori": "Category", "Kategori dan item pricelist dipisah biar jelas. Ini daftar kategorinya saja.": "Pricelist categories and items are separated for clarity. This is the category list only.", "Kategori dan item pricelist dipisah biar jelas. Ini daftar item layanannya saja.": "Pricelist categories and items are separated for clarity. This is the service item list only.", "*Matras divakum sisi atas + 4 sisi samping. Vakum bolak balik tambah setengah harga normal.": "*Mattresses are vacuumed on top + 4 sides. Double-sided vacuuming adds half the normal price.", "+ Tambah Kategori": "+ Add Category", "+ Tambah Layanan": "+ Add Service", "aktif. Kategori nonaktif hilang dari filter Buat.": "active. Inactive categories disappear from the Create filter.", "layanan": "services", "aktif. Perubahan langsung dilihat cleaner.": "active. Changes are seen by cleaners immediately.", "Belum ada kategori.": "No categories yet.", "Status": "Status", "Aktif": "Active", "Nonaktif": "Inactive", "Ubah Nama": "Rename", "Nonaktifkan": "Deactivate", "Aktifkan": "Activate", "Cari nama, kategori, treatment…": "Search name, category, treatment…", "Cari item pricelist": "Search pricelist items", "Filter kategori": "Category filter", "Item tidak ditemukan.": "Item not found.", "Tab pricelist": "Pricelist tab", "Ubah": "Edit", "Tambah": "Add", "Harga langsung berlaku buat cleaner.": "The price applies to cleaners immediately.", "Nama layanan": "Service name", "Harga (Rp)": "Price (Rp)", "Simpan": "Save", "Pricelist tersimpan.": "Pricelist saved.", "Layanan diaktifkan.": "Service activated.", "Layanan dinonaktifkan, hilang dari daftar cleaner.": "Service deactivated, removed from the cleaner list.", "Kategori baru langsung muncul di filter menu Buat dan pilihan tambah layanan.": "New categories instantly appear in the Create menu filter and add-service options.", "Nama kategori": "Category name", "Kategori tersimpan.": "Category saved.", "Kategori diaktifkan.": "Category activated.", "Kategori dinonaktifkan, hilang dari filter Buat.": "Category deactivated, removed from the Create filter.", "Daftar akun": "Account list", "+ Tambah Akun": "+ Add Account", "Admin lihat semua data. Cleaner cuma invoice dan rekap punya sendiri.": "Admins see all data. Cleaners only see their own invoices and summaries.", "Nama": "Name", "Kamu": "You", "Jadikan": "Make", "Hak akses per group": "Access rights per group", "Menu yang dimatikan hilang dari aplikasi dan dashboard group itu. Berlaku langsung di server.": "Disabled menus disappear from that group's app and dashboard. Applies immediately on the server.", "Menu": "Menu", "selalu aktif": "always active", "Hak": "Access", "untuk": "for", "Buat Invoice": "Create Invoice", "Tambah Akun": "Add Account", "Cleaner login pakai user dan PIN ini di aplikasi.": "Cleaners log in with this user and PIN in the app.", "username atau email": "username or email", "Buat Akun": "Create Account", "Akun dibuat.": "Account created.", "Role diubah jadi": "Role changed to", "Akun diaktifkan.": "Account activated.", "Akun dinonaktifkan.": "Account deactivated.", "PIN lama langsung tidak berlaku.": "The old PIN stops working immediately.", "PIN baru": "New PIN", "PIN direset.": "PIN reset.", "Hard delete akun ini?": "Hard delete this account?", "dihapus permanen dan tidak bisa login lagi. Invoice yang pernah dibuat tetap ada di riwayat/rekap dengan nama cleaner-nya. Tidak bisa dibatalkan.": "will be permanently deleted and can no longer log in. Invoices already created remain in history/summaries with the cleaner's name. This cannot be undone.", "Akun terhapus permanen.": "Account permanently deleted.", "dinyalakan": "enabled", "dimatikan": "disabled", "Rekening pembayaran": "Payment account", "Tampil di invoice kalau metode bayarnya Transfer, plus catatan maksimal pembayaran H+1. Kosongkan semua kalau belum mau ditampilkan, invoice menampilkan placeholder, bukan nomor karangan.": "Shown on invoices when the payment method is Transfer, plus the H+1 payment deadline note. Leave all blank if you don't want it shown; invoices show a placeholder, not a made-up number.", "Nama bank": "Bank name", "mis. BCA": "e.g. BCA", "Nomor rekening": "Account number", "Nama rekening (a.n.)": "Account name", "Simpan Rekening": "Save Account", "Info rekening aktif, tampil di invoice Transfer.": "Payment account info active, shown on Transfer invoices.", "Belum diisi.": "Not filled in yet.", "Rekening pembayaran tersimpan.": "Payment account saved.", "Tampilan": "Appearance", "Tema terang/gelap bisa diganti tombol di atas.": "Light/dark theme can be changed with the button above.", "Akun masuk": "Logged-in account", "Masuk sebagai": "Logged in as", "Bahasa": "Language", "Pilih bahasa dashboard. Pilihan tersimpan di perangkat ini dan berlaku buat semua halaman, modal, dan tooltip.": "Choose the dashboard language. Your choice is saved on this device and applies to all pages, modals, and tooltips.", "Bahasa tersimpan.": "Language saved.", "Cari cleaner…": "Search cleaners…", "Cari cleaner": "Search cleaners", "Urutan cleaner": "Cleaner order", "Nama A-Z": "Name A-Z", "Nama Z-A": "Name Z-A", "Order terbanyak": "Most orders", "Income terbesar": "Highest income", "Belum lunas terbanyak": "Most unpaid", "Cleaner tidak ketemu.": "Cleaner not found.", "Chat WhatsApp": "Chat on WhatsApp", "Klik buat chat WhatsApp": "Click to chat on WhatsApp", "Cari kategori…": "Search categories…", "Pilih kategori": "Pick a category", "Kategori tidak ketemu.": "Category not found.", "Cari nama, user, role…": "Search name, user, role…", "Cari akun": "Search accounts", "Urutan akun": "Account order", "Akun tidak ketemu.": "Account not found.", "Hak Akses": "Access Right", "Role A-Z": "Role A-Z", "Status aktif dulu": "Active first", "Hanya admin yang bisa mengedit rekening ini.": "Only admins can edit this payment account.", "Rekening pembayaran hanya bisa diedit admin.": "The payment account can only be edited by an admin.", "Load terbesar": "Highest load", "Harga terbesar": "Highest price", "Harga terkecil": "Lowest price"};
+const I18N_EN={"Memuat dashboard…": "Loading dashboard…", "Dashboard Penjualan": "Sales Dashboard", "Akun": "Account", "Setting": "Settings", "Keluar": "Log out", "Muat ulang": "Refresh", "Muat ulang data": "Refresh data", "Menu utama": "Main menu", "Unduh Aplikasi": "Download App", "Unduh Aplikasi Cleaner": "Download Cleaner App", "Unduh aplikasi cleaner (APK)": "Download cleaner app (APK)", "Collapse / buka sidebar": "Collapse / expand sidebar", "Terang": "Light", "Gelap": "Dark", "Ganti mode terang": "Switch to light mode", "Ganti mode gelap": "Switch to dark mode", "Login dulu ya. Admin lihat semua penjualan, cleaner lihat punya sendiri.": "Please log in. Admins see all sales, cleaners see their own.", "Username atau email": "Username or email", "PIN kamu": "Your PIN", "Lihat": "Show", "Sembunyi": "Hide", "Ingat saya di perangkat ini": "Remember me on this device", "Masuk": "Log in", "Memeriksa…": "Checking…", "Belum punya aplikasi cleaner?": "Don't have the cleaner app yet?", "Halo": "Hello", "Dashboard web ini khusus admin. Akun cleaner pakai aplikasi Android ya, semua invoice dan rekap kamu ada di sana.": "This web dashboard is for admins only. Cleaner accounts use the Android app, where all your invoices and summaries are.", "Akun kamu belum dikasih hak akses menu apa pun. Minta admin menyalakan hak aksesnya ya.": "Your account has not been given access to any menu yet. Ask an admin to enable your access.", "Memuat data…": "Loading data…", "Data dimuat ulang.": "Data refreshed.", "Coba lagi": "Try again", "Gagal memuat, coba lagi.": "Failed to load, please try again.", "Belum login.": "Not logged in.", "Ringkasan periode, chart penjualan, dan semua invoice dalam satu halaman.": "Period summary, sales charts, and all invoices on one page.", "Ringkasan, chart, dan invoice kamu sendiri dalam satu halaman.": "Summary, charts, and your own invoices on one page.", "Semua customer yang pernah diinput, klik buat riwayat invoicenya.": "All customers ever entered, click for their invoice history.", "Customer yang pernah kamu invoice, klik buat riwayat invoicenya.": "Customers you have invoiced, click for their invoice history.", "Load kerja tiap cleaner: order, income, dan invoice-nya. Klik cleaner buat daftar invoicenya.": "Each cleaner's workload: orders, income, and invoices. Click a cleaner for their invoice list.", "Harga dan kategori dinamis, cleaner langsung lihat yang terbaru.": "Dynamic prices and categories, cleaners instantly see the latest.", "Kelola akun user dan hak akses menu per group.": "Manage user accounts and menu access per group.", "Pengaturan saja: rekening pembayaran, bahasa, tampilan, dan keluar.": "Settings only: payment account, appearance, language, and log out.", "Hari ini": "Today", "Minggu ini": "This week", "Bulan ini": "This month", "Tahun ini": "This year", "Mingguan": "Weekly", "Bulanan": "Monthly", "Tahunan": "Yearly", "Rentang tanggal": "Date range", "Rentang tanggal…": "Date range…", "Semua periode": "All periods", "Semua status": "All statuses", "Semua cleaner": "All cleaners", "Semua tanggal": "All dates", "Filter periode": "Period filter", "Filter status": "Status filter", "Filter cleaner": "Cleaner filter", "Filter tanggal order": "Order date filter", "Periode income": "Income period", "Filter top layanan": "Top services filter", "Dari tanggal": "From date", "Sampai tanggal": "To date", "Pilih tanggal": "Pick a date", "Pilih tanggal mulai": "Pick a start date", "Pilih rentang tanggal": "Pick a date range", "Bulan sebelumnya": "Previous month", "Bulan berikutnya": "Next month", "Terapkan": "Apply", "s/d": "to", "Pilih tanggal dari dan sampai dulu ya.": "Pick the from and to dates first.", "Filter aktif ✓": "Active filter ✓", "Pakai filter ini ›": "Use this filter ›", "semua chart & daftar di bawah ikut filter ini.": "all charts & lists below follow this filter.", "klik buat daftar invoicenya": "click for the invoice list", "Klik buat daftar invoicenya.": "Click for the invoice list.", "Klik buat invoicenya.": "Click for its invoices.", "klik batang buat daftar invoicenya": "click a bar for the invoice list", "Klik batang buat invoicenya.": "Click a bar for its invoices.", "klik cleaner buat daftar invoicenya": "click a cleaner for the invoice list", "klik buat invoicenya": "click for its invoices", "Klik invoice buat detail.": "Click an invoice for details.", "Klik invoice buat detail & tandai lunas.": "Click an invoice for details & mark it paid.", "Sen": "Mon", "Sel": "Tue", "Rab": "Wed", "Kam": "Thu", "Jum": "Fri", "Sab": "Sat", "Min": "Sun", "Tren pendapatan": "Income trend", "Pendapatan": "Income", "bulanan": "monthly", "harian": "daily", "semua cleaner": "all cleaners", "kamu sendiri": "your own", "Hover titik buat angka pasti, klik buat daftar invoice tanggal itu.": "Hover a point for exact figures, click for that date's invoice list.", "Grafik tren pendapatan": "Income trend chart", "hari, arahkan kursor ke titik untuk angka pasti": "days, hover a point for exact figures", "klik buat daftar invoice": "click for the invoice list", "Maks": "Max", "Status pembayaran": "Payment status", "Kiri sudah bayar, kanan belum lunas. Klik buat daftar invoicenya.": "Left is paid, right is unpaid. Click for the invoice list.", "Sudah bayar": "Paid", "Belum lunas": "Unpaid", "Belum Bayar": "Unpaid", "Lunas": "Paid", "invoice lunas": "paid invoices", "Semua invoice periode ini sudah lunas.": "All invoices in this period are paid.", "Top layanan": "Top services", "Berdasarkan income": "By income", "Berdasarkan qty dipesan": "By quantity ordered", "Berdasarkan banyak invoice": "By number of invoices", "dipesan": "ordered", "Lihat detail semua layanan ›": "See all service details ›", "Cleaner teratas": "Top cleaners", "Pendapatan + jumlah invoice": "Income + invoice count", "buat seimbangkan load kerja": "to balance workloads", "Lihat semua cleaner ›": "See all cleaners ›", "Pie chart pendapatan cleaner": "Cleaner income pie chart", "Bar chart top layanan": "Top services bar chart", "Invoice layanan": "Service invoices", "Lainnya": "Others", "Rata-rata nilai invoice": "Average invoice value", "klik buat semua invoice periode ini": "click for all invoices in this period", "Lihat semua invoice periode ini": "See all invoices in this period", "rata-rata per invoice": "average per invoice", "Invoice tertinggi": "Highest invoice", "Invoice terendah": "Lowest invoice", "Customer baru vs repeat": "New vs repeat customers", "Repeat = customer order lebih dari sekali, semua invoice periodenya dihitung repeat. Baru = pertama kali order dan baru sekali. Klik buat daftar invoicenya.": "Repeat = customer ordered more than once, all their invoices this period count as repeat. New = first order and only once. Click for the invoice list.", "Customer baru": "New customers", "Customer repeat": "Repeat customers", "Invoice customer baru": "New customer invoices", "Invoice customer repeat": "Repeat customer invoices", "Baru": "New", "Belanja terbesar periode ini. Klik buat invoicenya.": "Biggest spenders this period. Click for their invoices.", "Lihat semua customer ›": "See all customers ›", "Layanan per kategori": "Services by category", "Income per kategori layanan. Klik buat invoicenya.": "Income by service category. Click for its invoices.", "Lihat semua kategori ›": "See all categories ›", "Order per hari": "Orders by day", "Hari tersibuk periode ini. Klik batang buat invoicenya.": "Busiest days this period. Click a bar for its invoices.", "Jam order": "Order hours", "Kapan customer order. Klik batang buat invoicenya.": "When customers order. Click a bar for its invoices.", "Tren status pembayaran": "Payment status trend", "Hijau lunas, oranye belum, per titik tren. Klik buat invoicenya.": "Green paid, orange unpaid, per trend point. Click for its invoices.", "Load vs income cleaner": "Cleaner load vs income", "Batang = jumlah order, angka = income. Klik buat invoicenya.": "Bars = order count, figures = income. Click for their invoices.", "belum lunas": "unpaid", "lunas": "paid", "Order hari": "Orders on", "Order jam": "Orders at", "Jam": "Hour", "Daftar invoice": "Invoice list", "Cari nomor, customer, WA, cleaner…": "Search number, customer, WA, cleaner…", "Cari invoice": "Search invoices", "Belum ada invoice di sini.": "No invoices here yet.", "Belum ada data penjualan.": "No sales data yet.", "Belum ada data cleaner.": "No cleaner data yet.", "Belum ada invoice.": "No invoices yet.", "Belum ada layanan terjual.": "No services sold yet.", "Belum ada data periode ini.": "No data for this period yet.", "Belum ada invoice periode ini.": "No invoices in this period yet.", "Belum ada customer periode ini.": "No customers in this period yet.", "Belum ada layanan terjual di periode ini.": "No services sold in this period yet.", "Semua invoice": "All invoices", "Invoice sudah bayar": "Paid invoices", "Invoice belum lunas": "Unpaid invoices", "Invoice periode ini": "Invoices in this period", "Semua customer": "All customers", "Semua kategori layanan": "All service categories", "Semua kategori": "All categories", "kategori": "categories", "Layanan": "Services", "Total belanja": "Total spend", "Lihat detail": "View details", "Detail layanan": "Service details", "Klik header Qty dipesan / Invoice / Total income buat urutkan naik-turun. Periode terpilih.": "Click the Qty ordered / Invoices / Total income headers to sort ascending/descending. Selected period.", "Qty dipesan": "Qty ordered", "Urutkan berdasarkan": "Sort by", "qty dipesan": "qty ordered", "total income": "total income", "Tandai lunas?": "Mark as paid?", "yang sama diubah statusnya jadi": "will have its status changed to", "Bukan invoice baru. Perubahan tercatat di history. Bukti TF tidak disimpan.": "Not a new invoice. The change is recorded in history. Transfer proof is not stored.", "Ya, Tandai Lunas": "Yes, Mark Paid", "Tandai Lunas": "Mark Paid", "Menyimpan…": "Saving…", "Invoice ditandai lunas. Kirim ulang PDF-nya ya.": "Invoice marked paid. Resend the PDF.", "Alamat": "Address", "Catatan": "Notes", "History status": "Status history", "oleh": "by", "Harga": "Price", "Diskon": "Discount", "Total diskon item": "Total item discount", "Diskon invoice": "Invoice discount", "Lihat / Kirim Ulang PDF": "View / Resend PDF", "Unduh PDF": "Download PDF", "Hapus Invoice": "Delete Invoice", "Membuat PDF…": "Creating PDF…", "PDF dibuat langsung dari data invoice, tidak disimpan di server.": "The PDF is generated directly from invoice data, not stored on the server.", "PDF gagal dibuat, coba lagi.": "PDF failed to generate, please try again.", "PDF diunduh.": "PDF downloaded.", "Memuat detail invoice…": "Loading invoice details…", "Pembayaran via Transfer": "Payment via Transfer", "Pembayaran": "Payment", "Info rekening belum diisi admin. Admin isi di menu Setting, Rekening pembayaran.": "Payment account info has not been filled in by admin. Admin fills it in Settings, Payment account.", "Maksimal pembayaran H+1, paling lambat": "Payment due H+1 at the latest, by", "Hapus invoice ini?": "Delete this invoice?", "senilai": "worth", "akan dihapus permanen dari riwayat dan rekap. Data customer tidak ikut terhapus.": "will be permanently deleted from history and summaries. Customer data is not deleted.", "Ya, Hapus Permanen": "Yes, Delete Permanently", "Menghapus…": "Deleting…", "Invoice terhapus, rekap bersih.": "Invoice deleted, summaries cleaned.", "Tutup": "Close", "Batal": "Cancel", "Daftar cleaner": "Cleaner list", "dari": "of", "invoice terakhir. Klik cleaner buat daftar invoicenya, buat seimbangkan load kerja.": "latest invoices. Click a cleaner for their invoice list, to balance workloads.", "Daftar customer": "Customer list", "customer pernah diinput. Klik baris buat lihat riwayat invoice customer itu.": "customers entered. Click a row to see that customer's invoice history.", "Cari nama atau nomor customer…": "Search customer name or number…", "Cari customer": "Search customers", "Urutan customer": "Customer order", "Order terakhir": "Last order", "Pembayaran terbesar": "Largest payment", "Pembayaran terkecil": "Smallest payment", "Memuat…": "Loading…", "Customer tidak ketemu.": "Customer not found.", "Jumlah order": "Order count", "Riwayat invoice": "Invoice history", "Belum ada invoice customer ini.": "No invoices for this customer yet.", "Memuat detail customer…": "Loading customer details…", "Hard delete customer ini?": "Hard delete this customer?", "dan": "and", "invoice terkait akan dihapus permanen dari customer, riwayat, dashboard, dan rekap. Tidak bisa dibatalkan. Pakai ini buat hapus data demo saja.": "related invoices will be permanently deleted from customers, history, dashboard, and summaries. This cannot be undone. Use this only to delete demo data.", "Customer dan invoice terkait terhapus permanen.": "Customer and related invoices permanently deleted.", "Hard Delete Customer": "Hard Delete Customer", "Aksi": "Action", "Item Pricelist": "Pricelist Items", "Kategori": "Category", "Kategori dan item pricelist dipisah biar jelas. Ini daftar kategorinya saja.": "Pricelist categories and items are separated for clarity. This is the category list only.", "Kategori dan item pricelist dipisah biar jelas. Ini daftar item layanannya saja.": "Pricelist categories and items are separated for clarity. This is the service item list only.", "*Matras divakum sisi atas + 4 sisi samping. Vakum bolak balik tambah setengah harga normal.": "*Mattresses are vacuumed on top + 4 sides. Double-sided vacuuming adds half the normal price.", "+ Tambah Kategori": "+ Add Category", "+ Tambah Layanan": "+ Add Service", "aktif. Kategori nonaktif hilang dari filter Buat.": "active. Inactive categories disappear from the Create filter.", "layanan": "services", "aktif. Perubahan langsung dilihat cleaner.": "active. Changes are seen by cleaners immediately.", "Belum ada kategori.": "No categories yet.", "Status": "Status", "Aktif": "Active", "Nonaktif": "Inactive", "Ubah Nama": "Rename", "Nonaktifkan": "Deactivate", "Aktifkan": "Activate", "Cari nama, kategori, treatment…": "Search name, category, treatment…", "Cari item pricelist": "Search pricelist items", "Filter kategori": "Category filter", "Item tidak ditemukan.": "Item not found.", "Tab pricelist": "Pricelist tab", "Ubah": "Edit", "Tambah": "Add", "Harga langsung berlaku buat cleaner.": "The price applies to cleaners immediately.", "Nama layanan": "Service name", "Harga (Rp)": "Price (Rp)", "Simpan": "Save", "Pricelist tersimpan.": "Pricelist saved.", "Layanan diaktifkan.": "Service activated.", "Layanan dinonaktifkan, hilang dari daftar cleaner.": "Service deactivated, removed from the cleaner list.", "Kategori baru langsung muncul di filter menu Buat dan pilihan tambah layanan.": "New categories instantly appear in the Create menu filter and add-service options.", "Nama kategori": "Category name", "Kategori tersimpan.": "Category saved.", "Kategori diaktifkan.": "Category activated.", "Kategori dinonaktifkan, hilang dari filter Buat.": "Category deactivated, removed from the Create filter.", "Daftar akun": "Account list", "+ Tambah Akun": "+ Add Account", "Admin lihat semua data. Cleaner cuma invoice dan rekap punya sendiri.": "Admins see all data. Cleaners only see their own invoices and summaries.", "Nama": "Name", "Kamu": "You", "Jadikan": "Make", "Hak akses per group": "Access rights per group", "Menu yang dimatikan hilang dari aplikasi dan dashboard group itu. Berlaku langsung di server.": "Disabled menus disappear from that group's app and dashboard. Applies immediately on the server.", "Menu": "Menu", "selalu aktif": "always active", "Hak": "Access", "untuk": "for", "Buat Invoice": "Create Invoice", "Tambah Akun": "Add Account", "Cleaner login pakai user dan PIN ini di aplikasi.": "Cleaners log in with this user and PIN in the app.", "username atau email": "username or email", "Buat Akun": "Create Account", "Akun dibuat.": "Account created.", "Role diubah jadi": "Role changed to", "Akun diaktifkan.": "Account activated.", "Akun dinonaktifkan.": "Account deactivated.", "PIN lama langsung tidak berlaku.": "The old PIN stops working immediately.", "PIN baru": "New PIN", "PIN direset.": "PIN reset.", "Hard delete akun ini?": "Hard delete this account?", "dihapus permanen dan tidak bisa login lagi. Invoice yang pernah dibuat tetap ada di riwayat/rekap dengan nama cleaner-nya. Tidak bisa dibatalkan.": "will be permanently deleted and can no longer log in. Invoices already created remain in history/summaries with the cleaner's name. This cannot be undone.", "Akun terhapus permanen.": "Account permanently deleted.", "dinyalakan": "enabled", "dimatikan": "disabled", "Rekening pembayaran": "Payment account", "Tampil di invoice kalau metode bayarnya Transfer, plus catatan maksimal pembayaran H+1. Kosongkan semua kalau belum mau ditampilkan, invoice menampilkan placeholder, bukan nomor karangan.": "Shown on invoices when the payment method is Transfer, plus the H+1 payment deadline note. Leave all blank if you don't want it shown; invoices show a placeholder, not a made-up number.", "Nama bank": "Bank name", "mis. BCA": "e.g. BCA", "Nomor rekening": "Account number", "Nama rekening (a.n.)": "Account name", "Simpan Rekening": "Save Account", "Info rekening aktif, tampil di invoice Transfer.": "Payment account info active, shown on Transfer invoices.", "Belum diisi.": "Not filled in yet.", "Rekening pembayaran tersimpan.": "Payment account saved.", "Tampilan": "Appearance", "Tema terang/gelap bisa diganti tombol di atas.": "Light/dark theme can be changed with the button above.", "Akun masuk": "Logged-in account", "Masuk sebagai": "Logged in as", "Bahasa": "Language", "Pilih bahasa dashboard. Pilihan tersimpan di perangkat ini dan berlaku buat semua halaman, modal, dan tooltip.": "Choose the dashboard language. Your choice is saved on this device and applies to all pages, modals, and tooltips.", "Bahasa tersimpan.": "Language saved.", "Cari cleaner…": "Search cleaners…", "Cari cleaner": "Search cleaners", "Urutan cleaner": "Cleaner order", "Nama A-Z": "Name A-Z", "Nama Z-A": "Name Z-A", "Order terbanyak": "Most orders", "Income terbesar": "Highest income", "Belum lunas terbanyak": "Most unpaid", "Cleaner tidak ketemu.": "Cleaner not found.", "Chat WhatsApp": "Chat on WhatsApp", "Klik buat chat WhatsApp": "Click to chat on WhatsApp", "Cari kategori…": "Search categories…", "Pilih kategori": "Pick a category", "Kategori tidak ketemu.": "Category not found.", "Cari nama, user, role…": "Search name, user, role…", "Cari akun": "Search accounts", "Urutan akun": "Account order", "Akun tidak ketemu.": "Account not found.", "Hak Akses": "Access Right", "Role A-Z": "Role A-Z", "Status aktif dulu": "Active first", "Hanya admin yang bisa mengedit rekening ini.": "Only admins can edit this payment account.", "Rekening pembayaran hanya bisa diedit admin.": "The payment account can only be edited by an admin.", "Load terbesar": "Highest load", "Harga terbesar": "Highest price", "Harga terkecil": "Lowest price", "Log": "Log", "Log Dashboard": "Dashboard Log", "Log Aplikasi": "App Log", "Semua aktivitas user tercatat di sini. Log hanya bisa dilihat, tidak bisa diedit atau dihapus.": "All user activity is recorded here. Logs are read-only and cannot be edited or deleted.", "Waktu": "Time", "User": "User", "Aktivitas": "Activity", "Detail": "Detail", "Belum ada log.": "No logs yet.", "Cari log…": "Search logs…", "Cari log": "Search logs", "Hapus Kategori": "Delete Category", "Hapus kategori ini?": "Delete this category?", "Kategori kosong saja yang bisa dihapus. Layanan di dalamnya tidak ikut terhapus.": "Only empty categories can be deleted. Services inside are not deleted.", "Ya, Hapus Kategori": "Yes, Delete Category", "Kategori terhapus.": "Category deleted.", "Semua status kategori": "All category statuses", "Filter status kategori": "Category status filter", "Urutan kategori": "Category order", "Layanan terbanyak": "Most services", "Layanan tersedikit": "Fewest services", "Delete Customer": "Delete Customer", "Hapus customer ini?": "Delete this customer?"};
 const I18N_KEYS=Object.keys(I18N_EN).sort((a,b)=>b.length-a.length);
 const I18N_RE=I18N_KEYS.map(k=>new RegExp('(?<![A-Za-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','g'));
 function trText(s){if(lang!=='en'||!s)return s;let out=s;
@@ -433,6 +445,8 @@ let invFilter={q:'',periode:'',status:'',cleaner:''};
 let svcQ='';let priceTab='item';let svcKat='';let svcSort={key:'kategori',dir:1};
 let cleanerQ='',cleanerSortMode='order_desc';
 let akunTab='list',akunQ='',akunSortMode='nama_asc';
+let logTab='dashboard',logQ='';let katQ='',katFilter='',katSort={key:'nama',dir:1};
+function sortKat(k){if(katSort.key===k)katSort.dir*=-1;else katSort={key:k,dir:1};if(window.__katDraw)window.__katDraw();}
 let custQ='',custFilter={periode:'',from:'',to:'',sort:'terakhir'};
 let custSort={key:'terakhir_order',dir:-1};
 function sortCustomer(k){if(custSort.key===k)custSort.dir*=-1;else custSort={key:k,dir:-1};if(window.__custDraw)window.__custDraw();}
@@ -458,10 +472,11 @@ const ICONS={
  akun:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.3c1.7.7 2.7 2.2 3.1 4.7"/></svg>',
  sun:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
  moon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>',
+ log:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
  download:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>'};
-const MENUS=[{id:'report',label:'Dashboard',perm:'report'},{id:'customer',label:'Customer',perm:'customer'},{id:'cleaner',label:'Cleaner',perm:'cleaner'},{id:'pricelist',label:'Pricelist',perm:'pricelist'},{id:'akun',label:'Akun',perm:'akun'},{id:'setting',label:'Setting',perm:'setting'}];
+const MENUS=[{id:'report',label:'Dashboard',perm:'report'},{id:'customer',label:'Customer',perm:'customer'},{id:'cleaner',label:'Cleaner',perm:'cleaner'},{id:'pricelist',label:'Pricelist',perm:'pricelist'},{id:'akun',label:'Akun',perm:'akun'},{id:'log',label:'Log',perm:'log'},{id:'setting',label:'Setting',perm:'setting'}];
 const PERIODE=[['hari_ini','Hari ini'],['minggu_ini','Minggu ini'],['bulan_ini','Bulan ini'],['tahun_ini','Tahun ini']];
-const PERM_LABEL={buat:'Buat Invoice',report:'Report',customer:'Customer',cleaner:'Cleaner',akun:'Akun',pricelist:'Pricelist',setting:'Setting'};
+const PERM_LABEL={buat:'Buat Invoice',report:'Report',customer:'Customer',cleaner:'Cleaner',akun:'Akun',pricelist:'Pricelist',hapus_kategori:'Hapus Kategori',log:'Log',setting:'Setting'};
 function toast(msg,bad){const t=$('#toast');t.textContent=msg;t.className='toast show'+(bad?' bad':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',3400);}
 function safeErr(m){const s=String(m||'');return(!s||s.length>140||/SQLSTATE|\bSQL\b|PDO|MariaDB|MySQL|SQLite|Exception|syntax|:\/\//i.test(s))?'Gagal memuat, coba lagi.':s;}
 async function api(action,opts={}){
@@ -481,6 +496,7 @@ function canEnter(u){return !!u;} // admin & cleaner masuk, isi sesuai role/hak 
 function allowedMenus(){const p=me.permissions;
  return MENUS.filter(m=>{
   if(!p)return me.role==='admin'||m.perm==='report'||m.perm==='setting';
+  if(m.perm==='log')return me.role==='admin'&&!!p.log;
   if(m.perm==='cleaner'&&p.cleaner===undefined)return me.role==='admin';
   if(m.perm==='report')return !!(p.report??(p.riwayat||p.rekap));
   return !!p[m.perm];
@@ -537,14 +553,15 @@ function render(){
   cleaner:'Load kerja tiap cleaner: order, income, dan invoice-nya. Klik cleaner buat daftar invoicenya.',
   pricelist:'Harga dan kategori dinamis, cleaner langsung lihat yang terbaru.',
   akun:'Kelola akun user dan hak akses menu per group.',
-  setting:'Pengaturan saja: rekening pembayaran, bahasa, tampilan, dan keluar.'};
+  log:'Semua aktivitas user tercatat di sini. Log hanya bisa dilihat, tidak bisa diedit atau dihapus.',
+  setting:'Pengaturan saja: rekening pembayaran dan bahasa.'};
  $('#app').innerHTML=`<div class="shell${localStorage.getItem('ac-sidebar')==='collapsed'?' collapsed':''}" id="shell">
   <aside class="sidebar">
    <div class="brand"><img src="public/icons/logo-header.png" alt=""><div><b>AtharClean</b><small>Dashboard Penjualan</small></div>
     <button class="collapse-btn" onclick="toggleSidebar()" aria-label="Collapse / buka sidebar" title="Collapse / buka sidebar">⇤</button></div>
    ${menus.map(m=>`<button class="navitem ${view===m.id?'active':''}" data-tip="${m.label}" aria-label="${m.label}" onclick="go('${m.id}')">${ICONS[m.id]}<span class="navlbl">${m.label}</span></button>`).join('')}
    <div class="side-foot">
-    <a class="btn wa" href="public/cleaner_atharclean.apk" download>Unduh Aplikasi Cleaner</a>
+    <a class="btn wa" href="public/cleaner_atharclean.apk" download>Unduh Aplikasi</a>
     <div class="side-user"><b>${esc(me.nama)}</b><span><span class="no-cap">${esc(me.username)}</span> · ${esc(me.role)}</span></div>
     <button class="navitem" data-tip="Keluar" aria-label="Keluar" onclick="logout()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><span class="navlbl">Keluar</span></button>
    </div>
@@ -560,7 +577,7 @@ function render(){
    <a class="dl" href="public/cleaner_atharclean.apk" download aria-label="Unduh aplikasi cleaner (APK)">${ICONS.download}<span>Unduh Aplikasi</span></a>
   </nav>
  </div>`;
- ({report:viewReport,customer:viewCustomer,cleaner:viewCleaner,pricelist:viewPricelist,akun:viewAkun,setting:viewSetting}[view])();
+ ({report:viewReport,customer:viewCustomer,cleaner:viewCleaner,pricelist:viewPricelist,akun:viewAkun,log:viewLog,setting:viewSetting}[view])();
 }
 function toggleSidebar(){const sh=$('#shell');if(!sh)return;const c=sh.classList.toggle('collapsed');
  localStorage.setItem('ac-sidebar',c?'collapsed':'open');
@@ -1087,7 +1104,7 @@ async function viewReport(){
     <section class="chart-card"><h2>Status pembayaran</h2><p class="hint" id="statusHint"></p>
      <div id="statusBody"></div>
     </section>
-    <section class="chart-card"><div class="card-head"><div><h2>Top layanan</h2>
+    <section class="chart-card"><div class="card-head top-service-head"><div><h2>Top layanan</h2>
      <p class="hint" id="topLayananHint">Berdasarkan income · klik batang buat daftar invoicenya.</p></div>
      <span class="seg sm" role="group" aria-label="Filter top layanan">
       ${[['total','Income'],['qty','Qty'],['orders','Invoice']].map(([k,l])=>`<button data-topmode="${k}" class="${topMode===k?'active':''}" onclick="setTopMode('${k}')">${l}</button>`).join('')}
@@ -1456,7 +1473,7 @@ async function viewCustomer(){
      <td class="addr" title="${esc(tc(r.alamat||'-'))}"><span>${esc(r.alamat||'-')}</span></td><td class="num">${r.jumlah_order}x</td>
      <td class="nowrap">${r.terakhir_order?tgl(r.terakhir_order):'-'}</td>
      <td class="num"><b>${rp(r.total_belanja)}</b></td>
-     ${me.role==='admin'?`<td><button class="btn danger sm" onclick="event.stopPropagation();hardDeleteCustomer(${r.id},${qstr(r.nama)},${r.jumlah_order})">Hard Delete</button></td>`:''}</tr>`).join('')}
+     ${me.role==='admin'?`<td><button class="btn danger sm" onclick="event.stopPropagation();hardDeleteCustomer(${r.id},${qstr(r.nama)},${r.jumlah_order})">Delete</button></td>`:''}</tr>`).join('')}
     </tbody></table></div>`;
   };
   if(custFilter.periode||custFilter.sort!=='terakhir') load(); else draw(rows);
@@ -1481,12 +1498,12 @@ async function openCustomer(id){
    </dl>
    <h3>Riwayat invoice</h3>
    ${rows.length?invTable(rows,0,true):'<div class="empty">Belum ada invoice customer ini.</div>'}
-   <div class="modal-actions">${me.role==='admin'?`<button class="btn danger" onclick="hardDeleteCustomer(${c.id},${qstr(c.nama)},${c.jumlah_order})">Hard Delete Customer</button>`:''}
+   <div class="modal-actions">${me.role==='admin'?`<button class="btn danger" onclick="hardDeleteCustomer(${c.id},${qstr(c.nama)},${c.jumlah_order})">Delete Customer</button>`:''}
    <button class="btn ghost" onclick="closeModal()">Tutup</button></div>`,true);
  }catch(e){modal(`<div class="err">${esc(e.message)}</div>`);}
 }
 function hardDeleteCustomer(id,nama,n){
- modal(`<h2>Hard delete customer ini?</h2>
+ modal(`<h2>Hapus customer ini?</h2>
   <p><b>${esc(nama)}</b> dan <b>${n} invoice</b> terkait akan dihapus permanen dari customer, riwayat, dashboard, dan rekap. Tidak bisa dibatalkan. Pakai ini buat hapus data demo saja.</p>
   <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Batal</button>
   <button class="btn danger" id="delCustBtn" onclick="doHardDeleteCustomer(${id})">Ya, Hapus Permanen</button></div>`);
@@ -1499,84 +1516,129 @@ async function doHardDeleteCustomer(id){
  }catch(e){toast(e.message,true);b.disabled=false;b.textContent='Ya, Hapus Permanen';}
 }
 
-/* ---------- Pricelist ---------- */
+/* ---------- Pricelist: card tetap, tab hanya ganti konten ---------- */
 async function viewPricelist(){
  try{
   const rows=await cached('services',async()=>(await api('services_all')).services);
   const cats=await cached('categories',async()=>(await api('categories&all=1')).categories);
-  const seg=`<div class="seg" role="group" aria-label="Tab pricelist" style="margin-bottom:16px">
-    <button class="${priceTab==='item'?'active':''}" onclick="priceTab='item';render()">Item Pricelist</button>
-    <button class="${priceTab==='kategori'?'active':''}" onclick="priceTab='kategori';render()">Kategori</button></div>`;
-  if(priceTab==='kategori'){
-   $('#view').innerHTML=`<section class="card">
-    <div class="card-head"><h2>Pricelist</h2></div>
-    <p class="hint">Kategori dan item pricelist dipisah biar jelas. Ini daftar kategorinya saja.</p>
-    ${seg}
-    <div class="card-head"><h2>Kategori</h2>
-     <button class="btn sm" onclick="formCategory()">+ Tambah Kategori</button></div>
-    <p class="hint">${cats.length} kategori · ${cats.filter(c=>Number(c.aktif)).length} aktif. Kategori nonaktif hilang dari filter Buat.</p>
-    ${!cats.length?'<div class="empty">Belum ada kategori.</div>':
-    `<div class="tblwrap"><table style="min-width:480px"><thead><tr><th>Kategori</th><th class="num">Layanan</th><th>Status</th><th></th></tr></thead><tbody>
-    ${cats.map(c=>`<tr><td><b>${esc(c.nama)}</b></td><td class="num">${c.jumlah_layanan}</td>
+  $('#view').innerHTML=`<section class="card">
+   <div class="card-head"><h2>Pricelist</h2></div>
+   <p class="hint" id="priceHint"></p>
+   <div class="seg" role="group" aria-label="Tab pricelist" style="margin-bottom:16px">
+    <button data-pricetab="item" onclick="setPriceTab('item')">Item Pricelist</button>
+    <button data-pricetab="kategori" onclick="setPriceTab('kategori')">Kategori</button></div>
+   <div id="priceContent"></div></section>`;
+  window.__priceDraw=()=>drawPriceContent(rows,cats);
+  drawPriceContent(rows,cats);
+ }catch(e){fail(e);}
+}
+function setPriceTab(t){priceTab=t;if(window.__priceDraw)window.__priceDraw();}
+function drawPriceContent(rows,cats){
+ document.querySelectorAll('[data-pricetab]').forEach(b=>b.classList.toggle('active',b.dataset.pricetab===priceTab));
+ const hint=$('#priceHint'),box=$('#priceContent');if(!box)return;
+ if(priceTab==='kategori'){
+  if(hint)hint.textContent='Kategori dan item pricelist dipisah biar jelas. Ini daftar kategorinya saja.';
+  box.innerHTML=`
+   <div class="card-head"><h2>Kategori</h2>
+    <button class="btn sm" onclick="formCategory()">+ Tambah Kategori</button></div>
+   <p class="hint" id="katHint"></p>
+   <div class="filters" style="grid-template-columns:2fr 1fr 1fr">
+    <div class="searchbox">${SEARCH_ICON}<input id="kq" type="search" placeholder="Cari kategori…" value="${esc(katQ)}" aria-label="Cari kategori"></div>
+    <select id="kfilter" aria-label="Filter status kategori">
+     <option value="" ${katFilter===''?'selected':''}>Semua status kategori</option>
+     <option value="1" ${katFilter==='1'?'selected':''}>Aktif</option>
+     <option value="0" ${katFilter==='0'?'selected':''}>Nonaktif</option></select>
+    <select id="ksort" aria-label="Urutan kategori">
+     <option value="nama_asc">Nama A-Z</option><option value="nama_desc">Nama Z-A</option>
+     <option value="layanan_desc">Layanan terbanyak</option><option value="layanan_asc">Layanan tersedikit</option></select></div>
+   <div id="katResult"></div>`;
+  const draw=()=>{window.__katDraw=draw;
+   const q=katQ.trim().toLowerCase();
+   const list=cats.filter(c=>(!q||String(c.nama).toLowerCase().includes(q))&&(katFilter===''||String(Number(c.aktif))===katFilter))
+    .slice().sort((a,b)=>{const k=katSort.key;
+     const va=k==='nama'?String(a.nama).toLowerCase():Number(a[k]||0);
+     const vb=k==='nama'?String(b.nama).toLowerCase():Number(b[k]||0);
+     return (va<vb?-1:va>vb?1:0)*katSort.dir;});
+   const kh=$('#katHint');if(kh)kh.textContent=list.length+' kategori · '+cats.filter(c=>Number(c.aktif)).length+' aktif. Kategori nonaktif hilang dari filter Buat.';
+   const canDelete=me.role==='admin'&&me.permissions&&me.permissions.hapus_kategori;
+   $('#katResult').innerHTML=!list.length?'<div class="empty">Kategori tidak ketemu.</div>':
+   `<div class="tblwrap no-scrollbar"><table style="min-width:560px"><thead><tr>${sortHead('nama','Kategori',katSort,'sortKat')}${sortHead('jumlah_layanan','Layanan',katSort,'sortKat',1)}${sortHead('aktif','Status',katSort,'sortKat')}<th></th></tr></thead><tbody>
+    ${list.map(c=>`<tr><td><b>${esc(c.nama)}</b></td><td class="num">${c.jumlah_layanan}</td>
      <td>${Number(c.aktif)?'<span class="badge ok">Aktif</span>':'<span class="badge off">Nonaktif</span>'}</td>
      <td><div class="rowbtns">
       <button class="btn ghost sm" onclick="formCategory(${c.id})">Ubah Nama</button>
       <button class="btn ghost sm" onclick="toggleCategory(${c.id},${Number(c.aktif)?0:1})">${Number(c.aktif)?'Nonaktifkan':'Aktifkan'}</button>
+      ${canDelete?`<button class="btn danger sm" onclick="deleteCategory(${c.id},${qstr(c.nama)},${c.jumlah_layanan})">Delete</button>`:''}
      </div></td></tr>`).join('')}
-    </tbody></table></div>`}</section>`;
-   return;
-  }
-  const katOpts=[...new Set([...cats.map(c=>c.nama),...rows.map(r=>r.kategori)])].sort();
-  $('#view').innerHTML=`<section class="card">
-   <div class="card-head"><h2>Pricelist</h2></div>
-   <p class="hint">Kategori dan item pricelist dipisah biar jelas. Ini daftar item layanannya saja.</p><p class="hint">*Matras divakum sisi atas + 4 sisi samping. Vakum bolak balik tambah setengah harga normal.</p>
-   ${seg}
-   <div class="card-head"><h2>Item Pricelist</h2>
-    <button class="btn sm" onclick="formService()">+ Tambah Layanan</button></div>
-   <p class="hint">${rows.length} layanan · ${rows.filter(r=>Number(r.aktif)).length} aktif. Perubahan langsung dilihat cleaner.</p>
-   <div class="filters" style="grid-template-columns:2fr 1fr">
-    <div class="searchbox search">${SEARCH_ICON}<input id="sq" type="search" placeholder="Cari nama, kategori, treatment…" value="${esc(svcQ)}" aria-label="Cari item pricelist"></div>
-    <div class="combo" id="skatWrap">
-     <input id="skat" type="search" autocomplete="off" placeholder="Pilih kategori" value="${esc(svcKat?tc(svcKat):'')}" aria-label="Filter kategori" aria-haspopup="listbox">
-     <span class="combo-chev" aria-hidden="true">▾</span>
-     <div class="combo-list hidden" id="skatList" role="listbox"></div></div></div>
-   <div id="svcResult"></div></section>`;
-  const draw=()=>{window.__svcDraw=draw;
-   const q=svcQ.toLowerCase();
-   const list=rows.filter(r=>(!svcKat||r.kategori===svcKat)&&(!q||(r.kategori+' '+r.nama+' '+r.treatment).toLowerCase().includes(q)))
-    .slice().sort((a,b)=>{const k=svcSort.key;
-     const va=k==='harga'||k==='aktif'?Number(a[k]||0):String(a[k]||'').toLowerCase();
-     const vb=k==='harga'||k==='aktif'?Number(b[k]||0):String(b[k]||'').toLowerCase();
-     return (va<vb?-1:va>vb?1:0)*svcSort.dir;});
-   $('#svcResult').innerHTML=!list.length?'<div class="empty">Item tidak ditemukan.</div>':
-   `<p class="muted">${list.length} layanan</p>
-    <div class="tblwrap no-scrollbar"><table><thead><tr>${sortHead('kategori','Kategori',svcSort,'sortSvc')}${sortHead('nama','Layanan',svcSort,'sortSvc')}${sortHead('treatment','Treatment',svcSort,'sortSvc')}${sortHead('harga','Harga',svcSort,'sortSvc',1)}${sortHead('aktif','Aktif',svcSort,'sortSvc')}<th></th></tr></thead><tbody>
-    ${list.map(r=>`<tr><td><span class="badge">${esc(r.kategori)}</span></td><td><b>${esc(r.nama)}</b></td>
-     <td>${esc(r.treatment)}</td><td class="num"><b>${rp(r.harga)}</b></td>
-     <td><label class="switch"><input type="checkbox" ${Number(r.aktif)?'checked':''}
-       onchange="toggleService(${r.id},this.checked)" aria-label="Aktifkan ${esc(r.nama)}"><i></i></label></td>
-     <td><button class="btn ghost sm" onclick="formService(${r.id})">Ubah</button></td></tr>`).join('')}
     </tbody></table></div>`;
   };
-  draw();focusSearch('sq');
-  $('#sq').oninput=e=>{svcQ=e.target.value;draw();};
-  /* Combobox kategori: klik buka daftar, ketik buat search kategori */
-  const katInput=$('#skat'),katList=$('#skatList');
-  const katDraw=()=>{
-   const q=katInput.value.trim().toLowerCase();
-   const opts=['',...katOpts].filter(k=>!q||tc(k||'Semua kategori').toLowerCase().includes(q)||String(k).toLowerCase().includes(q));
-   katList.innerHTML=opts.length?opts.map(k=>`<button type="button" class="combo-opt ${svcKat===k?'sel':''}" role="option" data-kat="${esc(k)}">${k?esc(tc(k)):'Semua kategori'}${svcKat===k?' ✓':''}</button>`).join('')
-    :'<div class="combo-empty">Kategori tidak ketemu.</div>';
-   katList.querySelectorAll('.combo-opt').forEach(b=>b.onmousedown=e=>{e.preventDefault();
-    svcKat=b.dataset.kat;katInput.value=svcKat?tc(svcKat):'';katList.classList.add('hidden');draw();});
-  };
-  katInput.onfocus=()=>{katInput.select();katDraw();katList.classList.remove('hidden');};
-  katInput.onclick=()=>{katDraw();katList.classList.remove('hidden');};
-  katInput.oninput=()=>{katDraw();katList.classList.remove('hidden');};
-  katInput.onblur=()=>setTimeout(()=>{katList.classList.add('hidden');katInput.value=svcKat?tc(svcKat):'';},120);
-  katInput.onkeydown=e=>{if(e.key==='Escape'){katList.classList.add('hidden');katInput.blur();}
-   if(e.key==='Enter'){const first=katList.querySelector('.combo-opt');if(first)first.dispatchEvent(new Event('mousedown'));}};
- }catch(e){fail(e);}
+  draw();focusSearch('kq');
+  $('#kq').oninput=e=>{katQ=e.target.value;draw();};
+  $('#kfilter').onchange=e=>{katFilter=e.target.value;draw();};
+  const ks=$('#ksort');
+  ks.value=katSort.key==='nama'?(katSort.dir<0?'nama_desc':'nama_asc'):(katSort.dir<0?'layanan_desc':'layanan_asc');
+  ks.onchange=e=>{const v=e.target.value;
+   katSort=v.startsWith('nama')?{key:'nama',dir:v.endsWith('desc')?-1:1}:{key:'jumlah_layanan',dir:v.endsWith('desc')?-1:1};draw();};
+  return;
+ }
+ if(hint)hint.innerHTML='Kategori dan item pricelist dipisah biar jelas. Ini daftar item layanannya saja.<br>*Matras divakum sisi atas + 4 sisi samping. Vakum bolak balik tambah setengah harga normal.';
+ const katOpts=[...new Set([...cats.map(c=>c.nama),...rows.map(r=>r.kategori)])].sort();
+ box.innerHTML=`
+  <div class="card-head"><h2>Item Pricelist</h2>
+   <button class="btn sm" onclick="formService()">+ Tambah Layanan</button></div>
+  <p class="hint" id="svcHint"></p>
+  <div class="filters" style="grid-template-columns:2fr 1fr">
+   <div class="searchbox search">${SEARCH_ICON}<input id="sq" type="search" placeholder="Cari nama, kategori, treatment…" value="${esc(svcQ)}" aria-label="Cari item pricelist"></div>
+   <div class="combo" id="skatWrap">
+    <input id="skat" type="search" autocomplete="off" placeholder="Pilih kategori" value="${esc(svcKat?tc(svcKat):'')}" aria-label="Filter kategori" aria-haspopup="listbox">
+    <span class="combo-chev" aria-hidden="true">▾</span>
+    <div class="combo-list hidden" id="skatList" role="listbox"></div></div></div>
+  <div id="svcResult"></div>`;
+ const draw=()=>{window.__svcDraw=draw;
+  const q=svcQ.toLowerCase();
+  const list=rows.filter(r=>(!svcKat||r.kategori===svcKat)&&(!q||(r.kategori+' '+r.nama+' '+r.treatment).toLowerCase().includes(q)))
+   .slice().sort((a,b)=>{const k=svcSort.key;
+    const va=k==='harga'||k==='aktif'?Number(a[k]||0):String(a[k]||'').toLowerCase();
+    const vb=k==='harga'||k==='aktif'?Number(b[k]||0):String(b[k]||'').toLowerCase();
+    return (va<vb?-1:va>vb?1:0)*svcSort.dir;});
+  const sh=$('#svcHint');if(sh)sh.textContent=list.length+' layanan · '+rows.filter(r=>Number(r.aktif)).length+' aktif. Perubahan langsung dilihat cleaner.';
+  $('#svcResult').innerHTML=!list.length?'<div class="empty">Item tidak ditemukan.</div>':
+  `<div class="tblwrap no-scrollbar"><table><thead><tr>${sortHead('kategori','Kategori',svcSort,'sortSvc')}${sortHead('nama','Layanan',svcSort,'sortSvc')}${sortHead('treatment','Treatment',svcSort,'sortSvc')}${sortHead('harga','Harga',svcSort,'sortSvc',1)}${sortHead('aktif','Aktif',svcSort,'sortSvc')}<th></th></tr></thead><tbody>
+   ${list.map(r=>`<tr><td><span class="badge">${esc(r.kategori)}</span></td><td><b>${esc(r.nama)}</b></td>
+    <td>${esc(r.treatment)}</td><td class="num"><b>${rp(r.harga)}</b></td>
+    <td><label class="switch"><input type="checkbox" ${Number(r.aktif)?'checked':''}
+      onchange="toggleService(${r.id},this.checked)" aria-label="Aktifkan ${esc(r.nama)}"><i></i></label></td>
+    <td><button class="btn ghost sm" onclick="formService(${r.id})">Ubah</button></td></tr>`).join('')}
+   </tbody></table></div>`;
+ };
+ draw();focusSearch('sq');
+ $('#sq').oninput=e=>{svcQ=e.target.value;draw();};
+ const katInput=$('#skat'),katList=$('#skatList');
+ const katDraw=()=>{
+  const q=katInput.value.trim().toLowerCase();
+  const opts=['',...katOpts].filter(k=>!q||tc(k||'Semua kategori').toLowerCase().includes(q)||String(k).toLowerCase().includes(q));
+  katList.innerHTML=opts.length?opts.map(k=>`<button type="button" class="combo-opt ${svcKat===k?'sel':''}" role="option" data-kat="${esc(k)}">${k?esc(tc(k)):'Semua kategori'}${svcKat===k?' ✓':''}</button>`).join('')
+   :'<div class="combo-empty">Kategori tidak ketemu.</div>';
+  katList.querySelectorAll('.combo-opt').forEach(b=>b.onmousedown=e=>{e.preventDefault();
+   svcKat=b.dataset.kat;katInput.value=svcKat?tc(svcKat):'';katList.classList.add('hidden');draw();});
+ };
+ katInput.onfocus=()=>{katInput.select();katDraw();katList.classList.remove('hidden');};
+ katInput.onclick=()=>{katDraw();katList.classList.remove('hidden');};
+ katInput.oninput=()=>{katDraw();katList.classList.remove('hidden');};
+ katInput.onblur=()=>setTimeout(()=>{katList.classList.add('hidden');katInput.value=svcKat?tc(svcKat):'';},120);
+ katInput.onkeydown=e=>{if(e.key==='Escape'){katList.classList.add('hidden');katInput.blur();}
+  if(e.key==='Enter'){const first=katList.querySelector('.combo-opt');if(first)first.dispatchEvent(new Event('mousedown'));}};
+}
+function deleteCategory(id,nama,n){
+ modal(`<h2>Hapus kategori ini?</h2>
+  <p>Kategori <b>${esc(nama)}</b> ${n?`masih dipakai <b>${n} layanan</b>, jadi belum bisa dihapus. Pindahkan atau hapus layanannya dulu.`:'akan dihapus permanen. Kategori kosong saja yang bisa dihapus.'}</p>
+  <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Batal</button>
+  ${n?'':`<button class="btn danger" id="delKatBtn" onclick="doDeleteCategory(${id})">Ya, Hapus Kategori</button>`}</div>`);
+}
+async function doDeleteCategory(id){
+ const b=$('#delKatBtn');b.disabled=true;b.textContent='Menghapus…';
+ try{await post('delete_category',{id});invCache('categories','services');closeModal();render();toast('Kategori terhapus.');}
+ catch(e){toast(e.message,true);b.disabled=false;b.textContent='Ya, Hapus Kategori';}
 }
 
 function formService(id){
@@ -1624,65 +1686,110 @@ async function toggleCategory(id,aktif){
  }catch(e){toast(e.message,true);}
 }
 
-/* ---------- Akun: kelola user + hak akses group ---------- */
+/* ---------- Akun: card tetap, tab hanya ganti konten ---------- */
 async function viewAkun(){
  try{
   const users=await cached('users',async()=>(await api('users')).users);
   const p=await cached('perms',()=>api('permissions'));
-  const tabs=`<div class="tabs" role="tablist" aria-label="Tab akun">
-   <button role="tab" aria-selected="${akunTab==='list'}" class="${akunTab==='list'?'active':''}" onclick="akunTab='list';render()">Daftar Akun</button>
-   <button role="tab" aria-selected="${akunTab==='access'}" class="${akunTab==='access'?'active':''}" onclick="akunTab='access';render()">Hak Akses</button></div>`;
-  if(akunTab==='access'){
-   $('#view').innerHTML=`<section class="card">${tabs}
-    <h2>Hak akses per group</h2>
-    <p class="hint">Menu yang dimatikan hilang dari aplikasi dan dashboard group itu. Berlaku langsung di server.</p>
-    <div class="tblwrap"><table style="min-width:480px"><thead><tr><th>Menu</th><th>Admin</th><th>Cleaner</th></tr></thead><tbody>
-    ${p.menus.map(m=>`<tr><td><b>${PERM_LABEL[m]||m}</b></td>
-     ${['admin','cleaner'].map(role=>{const locked=role==='admin'&&m==='akun';
-      return `<td><label class="switch"><input type="checkbox" ${p.permissions[role][m]?'checked':''} ${locked?'disabled':''}
-       onchange="setPerm('${role}','${m}',this.checked)" aria-label="Hak ${PERM_LABEL[m]||m} untuk ${role}"><i></i></label>
-       ${locked?'<span class="muted"> selalu aktif</span>':''}</td>`;}).join('')}
-    </tr>`).join('')}
-    </tbody></table></div></section>`;
-   return;
-  }
-  $('#view').innerHTML=`<section class="card">${tabs}
-   <div class="card-head"><h2>Daftar akun</h2>
-   <button class="btn sm" onclick="formUser()">+ Tambah Akun</button></div>
-   <p class="hint">Admin lihat semua data. Cleaner cuma invoice dan rekap punya sendiri.</p>
-   <div class="filters" style="grid-template-columns:2fr 1fr">
-    <div class="searchbox">${SEARCH_ICON}<input id="aq" type="search" placeholder="Cari nama, user, role…" value="${esc(akunQ)}" aria-label="Cari akun"></div>
-    <select id="asort" aria-label="Urutan akun">
-     <option value="nama_asc" ${akunSortMode==='nama_asc'?'selected':''}>Nama A-Z</option>
-     <option value="nama_desc" ${akunSortMode==='nama_desc'?'selected':''}>Nama Z-A</option>
-     <option value="role_asc" ${akunSortMode==='role_asc'?'selected':''}>Role A-Z</option>
-     <option value="aktif_desc" ${akunSortMode==='aktif_desc'?'selected':''}>Status aktif dulu</option></select></div>
-   <div id="akunResult"></div></section>`;
-  const draw=()=>{
-   const q=akunQ.trim().toLowerCase();
-   const list=users.filter(u=>!q||(u.nama+' '+u.username+' '+u.role).toLowerCase().includes(q)).slice().sort((a,b)=>{
-    if(akunSortMode==='nama_desc')return String(b.nama).localeCompare(String(a.nama));
-    if(akunSortMode==='role_asc')return String(a.role).localeCompare(String(b.role))||String(a.nama).localeCompare(String(b.nama));
-    if(akunSortMode==='aktif_desc')return Number(b.aktif)-Number(a.aktif)||String(a.nama).localeCompare(String(b.nama));
-    return String(a.nama).localeCompare(String(b.nama));});
-   $('#akunResult').innerHTML=!list.length?'<div class="empty">Akun tidak ketemu.</div>':
-   `<p class="muted">${list.length} akun</p>
-    <div class="tblwrap"><table><thead><tr><th>Nama</th><th>User</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
-    ${list.map(u=>`<tr><td><b>${esc(u.nama)}</b>${u.id===me.id?' <span class="badge">Kamu</span>':''}</td>
-     <td class="no-cap">${esc(u.username)}</td><td><span class="badge ${u.role==='admin'?'ok':''}">${esc(u.role)}</span></td>
-     <td>${Number(u.aktif)?'<span class="badge ok">Aktif</span>':'<span class="badge off">Nonaktif</span>'}</td>
-     <td><div class="rowbtns">
-      <button class="btn ghost sm" onclick="ubahRole(${u.id},'${u.role==='admin'?'cleaner':'admin'}')">Jadikan ${u.role==='admin'?'Cleaner':'Admin'}</button>
-      <button class="btn ghost sm" onclick="toggleUser(${u.id},${Number(u.aktif)?0:1})">${Number(u.aktif)?'Nonaktifkan':'Aktifkan'}</button>
-      <button class="btn ghost sm" onclick="resetPin(${u.id},'${esc(u.nama)}')">Reset PIN</button>
-      ${me.role==='admin'&&u.id!==me.id?`<button class="btn danger sm" onclick="hardDeleteUser(${u.id},${qstr(u.nama)})">Hard Delete</button>`:''}
-     </div></td></tr>`).join('')}
+  $('#view').innerHTML=`<section class="card">
+   <div class="tabs" role="tablist" aria-label="Tab akun">
+    <button role="tab" data-akuntab="list" onclick="setAkunTab('list')">Daftar Akun</button>
+    <button role="tab" data-akuntab="access" onclick="setAkunTab('access')">Hak Akses</button></div>
+   <div id="akunContent"></div></section>`;
+  window.__akunDraw=()=>drawAkunContent(users,p);
+  drawAkunContent(users,p);
+ }catch(e){fail(e);}
+}
+function setAkunTab(t){akunTab=t;if(window.__akunDraw)window.__akunDraw();}
+function drawAkunContent(users,p){
+ document.querySelectorAll('[data-akuntab]').forEach(b=>{
+  const on=b.dataset.akuntab===akunTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});
+ const box=$('#akunContent');if(!box)return;
+ if(akunTab==='access'){
+  box.innerHTML=`<h2>Hak akses per group</h2>
+   <p class="hint">Menu yang dimatikan hilang dari aplikasi dan dashboard group itu. Berlaku langsung di server.</p>
+   <div class="tblwrap"><table style="min-width:480px"><thead><tr><th>Menu</th><th>Admin</th><th>Cleaner</th></tr></thead><tbody>
+   ${p.menus.map(m=>`<tr><td><b>${PERM_LABEL[m]||m}</b></td>
+    ${['admin','cleaner'].map(role=>{const locked=role==='admin'&&m==='akun';
+     return `<td><label class="switch"><input type="checkbox" ${p.permissions[role][m]?'checked':''} ${locked?'disabled':''}
+      onchange="setPerm('${role}','${m}',this.checked)" aria-label="Hak ${PERM_LABEL[m]||m} untuk ${role}"><i></i></label>
+      ${locked?'<span class="muted"> selalu aktif</span>':''}</td>`;}).join('')}
+   </tr>`).join('')}
+   </tbody></table></div>`;
+  return;
+ }
+ box.innerHTML=`
+  <div class="card-head"><h2>Daftar akun</h2>
+  <button class="btn sm" onclick="formUser()">+ Tambah Akun</button></div>
+  <p class="hint">Admin lihat semua data. Cleaner cuma invoice dan rekap punya sendiri.</p>
+  <div class="filters" style="grid-template-columns:2fr 1fr">
+   <div class="searchbox">${SEARCH_ICON}<input id="aq" type="search" placeholder="Cari nama, user, role…" value="${esc(akunQ)}" aria-label="Cari akun"></div>
+   <select id="asort" aria-label="Urutan akun">
+    <option value="nama_asc" ${akunSortMode==='nama_asc'?'selected':''}>Nama A-Z</option>
+    <option value="nama_desc" ${akunSortMode==='nama_desc'?'selected':''}>Nama Z-A</option>
+    <option value="role_asc" ${akunSortMode==='role_asc'?'selected':''}>Role A-Z</option>
+    <option value="aktif_desc" ${akunSortMode==='aktif_desc'?'selected':''}>Status aktif dulu</option></select></div>
+  <div id="akunResult"></div>`;
+ const draw=()=>{
+  const q=akunQ.trim().toLowerCase();
+  const list=users.filter(u=>!q||(u.nama+' '+u.username+' '+u.role).toLowerCase().includes(q)).slice().sort((a,b)=>{
+   if(akunSortMode==='nama_desc')return String(b.nama).localeCompare(String(a.nama));
+   if(akunSortMode==='role_asc')return String(a.role).localeCompare(String(b.role))||String(a.nama).localeCompare(String(b.nama));
+   if(akunSortMode==='aktif_desc')return Number(b.aktif)-Number(a.aktif)||String(a.nama).localeCompare(String(b.nama));
+   return String(a.nama).localeCompare(String(b.nama));});
+  $('#akunResult').innerHTML=!list.length?'<div class="empty">Akun tidak ketemu.</div>':
+  `<p class="muted">${list.length} akun</p>
+   <div class="tblwrap"><table><thead><tr><th>Nama</th><th>User</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+   ${list.map(u=>`<tr><td><b>${esc(u.nama)}</b>${u.id===me.id?' <span class="badge">Kamu</span>':''}</td>
+    <td class="no-cap">${esc(u.username)}</td><td><span class="badge ${u.role==='admin'?'ok':''}">${esc(u.role)}</span></td>
+    <td>${Number(u.aktif)?'<span class="badge ok">Aktif</span>':'<span class="badge off">Nonaktif</span>'}</td>
+    <td><div class="rowbtns">
+     <button class="btn ghost sm" onclick="ubahRole(${u.id},'${u.role==='admin'?'cleaner':'admin'}')">Jadikan ${u.role==='admin'?'Cleaner':'Admin'}</button>
+     <button class="btn ghost sm" onclick="toggleUser(${u.id},${Number(u.aktif)?0:1})">${Number(u.aktif)?'Nonaktifkan':'Aktifkan'}</button>
+     <button class="btn ghost sm" onclick="resetPin(${u.id},'${esc(u.nama)}')">Reset PIN</button>
+     ${me.role==='admin'&&u.id!==me.id?`<button class="btn danger sm" onclick="hardDeleteUser(${u.id},${qstr(u.nama)})">Hard Delete</button>`:''}
+    </div></td></tr>`).join('')}
+   </tbody></table></div>`;
+ };
+ draw();focusSearch('aq');
+ $('#aq').oninput=e=>{akunQ=e.target.value;draw();};
+ $('#asort').onchange=e=>{akunSortMode=e.target.value;draw();};
+}
+/* ---------- Log: admin only, read-only, tab dashboard vs aplikasi ---------- */
+async function viewLog(){
+ try{
+  $('#view').innerHTML=`<section class="card">
+   <div class="tabs log-tabs" role="tablist" aria-label="Tab log">
+    <button role="tab" data-logtab="dashboard" onclick="setLogTab('dashboard')">Log Dashboard</button>
+    <button role="tab" data-logtab="app" onclick="setLogTab('app')">Log Aplikasi</button></div>
+   <div class="filters" style="grid-template-columns:1fr">
+    <div class="searchbox">${SEARCH_ICON}<input id="lq" type="search" placeholder="Cari log…" value="${esc(logQ)}" aria-label="Cari log"></div></div>
+   <div id="logContent"><div class="skel">Memuat data…</div></div></section>`;
+  $('#lq').oninput=e=>{logQ=e.target.value;if(window.__logDraw)window.__logDraw();};
+  await drawLogContent();
+ }catch(e){fail(e);}
+}
+function setLogTab(t){logTab=t;drawLogContent();}
+async function drawLogContent(){
+ document.querySelectorAll('[data-logtab]').forEach(b=>{
+  const on=b.dataset.logtab===logTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});
+ const box=$('#logContent');if(!box)return;
+ box.innerHTML='<div class="skel">Memuat data…</div>';
+ try{
+  const d=await api('logs&source='+logTab),rows=d.logs||[];
+  const draw=()=>{window.__logDraw=draw;
+   const q=logQ.trim().toLowerCase();
+   const list=rows.filter(r=>!q||(r.user_nama+' '+r.user_role+' '+r.action+' '+r.detail).toLowerCase().includes(q));
+   box.innerHTML=!list.length?'<div class="empty">Belum ada log.</div>':
+   `<p class="muted">${list.length} log</p>
+    <div class="tblwrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aktivitas</th><th>Detail</th></tr></thead><tbody>
+    ${list.map(r=>`<tr><td class="nowrap">${tgl(r.created_at)}</td>
+     <td><b>${esc(r.user_nama||'-')}</b><br><span class="muted">${esc(r.user_role||'')}</span></td>
+     <td class="no-cap">${esc(r.action)}</td><td>${esc(r.detail||'')}</td></tr>`).join('')}
     </tbody></table></div>`;
   };
-  draw();focusSearch('aq');
-  $('#aq').oninput=e=>{akunQ=e.target.value;draw();};
-  $('#asort').onchange=e=>{akunSortMode=e.target.value;draw();};
- }catch(e){fail(e);}
+  draw();
+ }catch(e){box.innerHTML=`<div class="err" role="alert">${esc(e.message)}</div>`;}
 }
 /* ---------- Setting: rekening + tampilan + keluar ---------- */
 async function viewSetting(){
@@ -1705,12 +1812,7 @@ async function viewSetting(){
     <button type="button" class="${lang==='id'?'active':''}" onclick="setLang('id')">Bahasa Indonesia</button>
     <button type="button" class="${lang==='en'?'active':''}" onclick="setLang('en')">English</button>
    </div></section>
-  <section class="card"><h2>Tampilan</h2>
-   <p class="hint">Tema terang/gelap bisa diganti tombol di atas.</p>
-   <a class="btn wa" href="public/cleaner_atharclean.apk" download>Unduh Aplikasi Cleaner</a></section>
-  <section class="card"><h2>Akun masuk</h2>
-   <p class="hint">Masuk sebagai ${esc(me.nama)} (<span class="no-cap">${esc(me.username)}</span> · ${esc(me.role)}).</p>
-   <button class="btn ghost" onclick="logout()">Keluar</button></section>`;
+`;
   const rf=$('#rekForm');
   if(rf)rf.onsubmit=async e=>{e.preventDefault();
    try{const d=await post('update_pembayaran',{bank:$('#rBank').value.trim(),
