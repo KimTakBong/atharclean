@@ -76,6 +76,10 @@ function migrate($pdo){
   $insCat=is_mysql($pdo)?'INSERT IGNORE':'INSERT OR IGNORE';
   $pdo->exec("$insCat INTO categories(nama,aktif) SELECT DISTINCT kategori,1 FROM services WHERE kategori IS NOT NULL AND kategori<>''");
   $pdo->exec("CREATE TABLE IF NOT EXISTS activity_logs(id ".(is_mysql($pdo)?'INT AUTO_INCREMENT':'INTEGER')." PRIMARY KEY".(is_mysql($pdo)?'':' AUTOINCREMENT').",user_id $vi,user_nama VARCHAR(120),user_role VARCHAR(32),source VARCHAR(16) NOT NULL,action VARCHAR(64) NOT NULL,detail VARCHAR(255),created_at ".(is_mysql($pdo)?'TIMESTAMP DEFAULT CURRENT_TIMESTAMP':'TEXT DEFAULT CURRENT_TIMESTAMP').")");
+  foreach(['ip'=>'VARCHAR(64)','user_agent'=>$vt,'browser'=>'VARCHAR(120)','device'=>'VARCHAR(120)'] as $c=>$def) $add('activity_logs',$c,$def);
+  // Log lama pindah halaman dibersihkan: audit hanya aksi kritikal.
+  try{ $pdo->exec("DELETE FROM activity_logs WHERE action IN ('me','list','chart','rekap','customers','customer_detail','cari_customer','services','services_all','categories','invoice_detail','users','permissions','pembayaran_info','logs','clients')"); }catch(Throwable $e){}
+  $pdo->exec("CREATE TABLE IF NOT EXISTS request_hits(id ".(is_mysql($pdo)?'INT AUTO_INCREMENT':'INTEGER')." PRIMARY KEY".(is_mysql($pdo)?'':' AUTOINCREMENT').",ip VARCHAR(64),action VARCHAR(64),hit_at $vi)");
   $pdo->exec("CREATE TABLE IF NOT EXISTS group_permissions(role VARCHAR(32) NOT NULL,menu VARCHAR(32) NOT NULL,allowed $vi DEFAULT 0,PRIMARY KEY(role,menu))");
   $ins=is_mysql($pdo)?'INSERT IGNORE':'INSERT OR IGNORE';
   // Migrasi hak lama riwayat+rekap -> report (boleh kalau salah satu boleh).
@@ -297,11 +301,38 @@ function log_source(){
   $ua=$_SERVER['HTTP_USER_AGENT']??'';
   return (str_contains($ua,'AtharCleanInvoice')||str_contains($ua,'Dalvik'))?'app':'dashboard';
 }
+function client_ip(){ return substr($_SERVER['REMOTE_ADDR']??'',0,64); }
+function client_browser($ua){
+  foreach([['Edg/','Edge'],['OPR/','Opera'],['Chrome/','Chrome'],['Firefox/','Firefox'],['Safari/','Safari'],['Dalvik','Android App'],['AtharCleanInvoice','AtharClean App']] as $b)
+    if(str_contains($ua,$b[0])) return $b[1];
+  return 'Tidak dikenal';
+}
+function client_device($ua){
+  if(preg_match('/Android ([0-9.]+).*?; ([^;)]+) Build/i',$ua,$m)) return trim($m[2]).' Android '.$m[1];
+  if(str_contains($ua,'iPhone')) return 'iPhone';
+  if(str_contains($ua,'iPad')) return 'iPad';
+  if(str_contains($ua,'Android')) return 'Android';
+  if(str_contains($ua,'Windows')) return 'Windows';
+  if(str_contains($ua,'Macintosh')) return 'Mac';
+  if(str_contains($ua,'Linux')) return 'Linux';
+  return 'Tidak dikenal';
+}
 function log_activity($pdo,$u,$action,$detail=''){
   try{
-    $labels=['login'=>'Login','logout'=>'Logout','me'=>'Buka sesi','list'=>'Lihat daftar invoice','chart'=>'Lihat dashboard','rekap'=>'Lihat rekap','customers'=>'Lihat customer','customer_detail'=>'Lihat detail customer','cari_customer'=>'Cari customer','services'=>'Lihat pricelist aplikasi','services_all'=>'Lihat pricelist','categories'=>'Lihat kategori','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','invoice_detail'=>'Lihat detail invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / unduh PDF invoice','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','users'=>'Lihat akun','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset PIN','delete_user'=>'Hapus akun','permissions'=>'Lihat hak akses','update_permissions'=>'Ubah hak akses','pembayaran_info'=>'Lihat rekening pembayaran','update_pembayaran'=>'Ubah rekening pembayaran','logs'=>'Lihat log','clients'=>'Lihat daftar customer'];
-    $pdo->prepare("INSERT INTO activity_logs(user_id,user_nama,user_role,source,action,detail) VALUES(?,?,?,?,?,?)")
-      ->execute([$u?(int)$u['id']:null,$u['nama']??'Tidak dikenal',$u['role']??'',log_source(),$action,mb_substr($detail!==''?$detail:($labels[$action]??$action),0,255)]);
+    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset PIN','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi'];
+    $ua=substr($_SERVER['HTTP_USER_AGENT']??'',0,255);
+    $pdo->prepare("INSERT INTO activity_logs(user_id,user_nama,user_role,source,action,detail,ip,user_agent,browser,device) VALUES(?,?,?,?,?,?,?,?,?,?)")
+      ->execute([$u&&isset($u['id'])?(int)$u['id']:null,$u['nama']??'Tidak dikenal',$u['role']??'',log_source(),$action,mb_substr($detail!==''?$detail:($labels[$action]??$action),0,255),client_ip(),$ua,client_browser($ua),client_device($ua)]);
+  }catch(Throwable $e){}
+}
+function log_spam_check($pdo,$u,$action){
+  // Pindah halaman tidak dilog. Hanya spam refresh puluhan kali dalam 5 detik.
+  try{
+    $now=time(); $ip=client_ip();
+    $pdo->prepare("DELETE FROM request_hits WHERE hit_at<?")->execute([$now-60]);
+    $pdo->prepare("INSERT INTO request_hits(ip,action,hit_at) VALUES(?,?,?)")->execute([$ip,$action,$now]);
+    $st=$pdo->prepare("SELECT COUNT(*) c FROM request_hits WHERE ip=? AND hit_at>=?"); $st->execute([$ip,$now-5]);
+    if((int)$st->fetch()['c']===31) log_activity($pdo,$u,'spam_refresh','Refresh spam: 31 request/5 detik, aksi '.$action);
   }catch(Throwable $e){}
 }
 // Info rekening pembayaran, diatur admin, tersimpan server. Kosong = belum diisi, jangan karang.
@@ -376,12 +407,23 @@ function in_periode($created_at,$periode){
 $action=$_GET['action']??'';
 try{
   $pdo=db(); migrate($pdo);
-  if($action!==''&&!in_array($action,['login','logout','me'],true)){ $actor=current_user($pdo); if($actor) log_activity($pdo,$actor,$action); }
+  $critical=['create_category','update_category','delete_category','create_service','update_service','create_invoice','update_invoice_status','invoice_pdf','delete_invoice','delete_customer','create_user','update_user','delete_user','update_permissions','update_pembayaran'];
+  if($action!==''&&!in_array($action,['login','logout','me'],true)){
+    $actor=current_user($pdo);
+    if($actor && in_array($action,$critical,true)) log_activity($pdo,$actor,$action);
+    elseif($actor) log_spam_check($pdo,$actor,$action);
+  }
+  if($action==='send_whatsapp' && $_SERVER['REQUEST_METHOD']==='POST'){
+    $u=require_auth($pdo); $in=body();
+    log_activity($pdo,$u,'send_whatsapp','Kirim invoice ke WhatsApp'.(!empty($in['nomor'])?' '.$in['nomor']:''));
+    out(['ok'=>true]);
+  }
 
   if($action==='login' && $_SERVER['REQUEST_METHOD']==='POST'){
     $in=body(); $user=trim($in['user']??''); $pin=(string)($in['pin']??'');
     $st=$pdo->prepare("SELECT * FROM users WHERE username=?"); $st->execute([$user]); $u=$st->fetch();
     if($u && $u['locked_until'] && strtotime($u['locked_until'])>time()){
+      log_activity($pdo,$u,'login_failed','Percobaan login saat akun terkunci: '.$user);
       http_response_code(429); out(['error'=>'Terlalu banyak PIN salah. Coba lagi 15 menit.']);
     }
     if(!$u || !(int)$u['aktif'] || !password_verify($pin,$u['password_hash']??'')){
@@ -390,6 +432,7 @@ try{
         $lock=$n>=5?date('Y-m-d H:i:s',time()+900):null;
         $pdo->prepare("UPDATE users SET failed_attempts=?,locked_until=? WHERE id=?")->execute([$n>=5?0:$n,$lock,$u['id']]);
       }
+      log_activity($pdo,$u?:['nama'=>$user,'role'=>''],'login_failed','Percobaan login gagal: '.$user);
       http_response_code(401); out(['error'=>'User atau PIN salah.']);
     }
     $pdo->prepare("UPDATE users SET failed_attempts=0,locked_until=NULL WHERE id=?")->execute([$u['id']]);
@@ -523,7 +566,7 @@ try{
     $u=require_admin($pdo);
     if(!can($pdo,$u,'log')){ http_response_code(403); out(['error'=>'Tidak ada hak akses ke menu ini.']); }
     $source=($_GET['source']??'dashboard')==='app'?'app':'dashboard';
-    $st=$pdo->prepare("SELECT id,user_nama,user_role,source,action,detail,created_at FROM activity_logs WHERE source=? ORDER BY id DESC LIMIT 500");
+    $st=$pdo->prepare("SELECT id,user_nama,user_role,source,action,detail,ip,user_agent,browser,device,created_at FROM activity_logs WHERE source=? ORDER BY id DESC LIMIT 500");
     $st->execute([$source]);
     out(['logs'=>$st->fetchAll(),'source'=>$source]);
   }
