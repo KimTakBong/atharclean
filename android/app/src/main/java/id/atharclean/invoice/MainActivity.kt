@@ -1008,6 +1008,8 @@ class MainActivity : Activity() {
     fun http(method: String, action: String, body: JSONObject? = null): Pair<Int, ByteArray> {
         val c = URL("$BASE?action=$action").openConnection() as HttpURLConnection
         c.requestMethod = method; c.connectTimeout = 20000; c.readTimeout = 30000
+        // UA eksplisit biar server yakin ini aplikasi (Log Aplikasi), bukan browser.
+        c.setRequestProperty("User-Agent", "AtharCleanInvoice/$VERSION_CODE (Android ${Build.VERSION.RELEASE}; ${Build.MODEL})")
         if (cookies.isNotEmpty()) c.setRequestProperty("Cookie", cookies)
         if (body != null) {
             c.doOutput = true; c.setRequestProperty("Content-Type", "application/json")
@@ -1025,13 +1027,51 @@ class MainActivity : Activity() {
         val bytes = stream?.readBytes() ?: ByteArray(0)
         return code to bytes
     }
+    // Error jaringan tidak boleh hilang: antre di HP, kirim ke Log Aplikasi
+    // begitu ada koneksi lagi (flush sesudah request lain berhasil / app dibuka).
+    @Synchronized fun antreError(aksi: String, e: Exception) {
+        try {
+            val arr = JSONArray(prefs().getString("antre_error", "[]"))
+            val sdf = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
+            arr.put(JSONObject().put("aksi", aksi)
+                .put("pesan", e.javaClass.simpleName + ": " + (e.message ?: ""))
+                .put("versi", VERSION_NAME)
+                .put("user", me?.optString("username") ?: "")
+                .put("waktu", sdf.format(java.util.Date())))
+            while (arr.length() > 20) arr.remove(0)
+            prefs().edit().putString("antre_error", arr.toString()).apply()
+        } catch (x: Exception) {}
+    }
+    @Volatile var flushErrorRunning = false
+    fun flushError() {
+        if (flushErrorRunning) return
+        val raw = prefs().getString("antre_error", "[]") ?: "[]"
+        if (raw == "[]") return
+        flushErrorRunning = true
+        thread {
+            try {
+                val arr = JSONArray(raw); val sisa = JSONArray()
+                for (i in 0 until arr.length()) {
+                    try {
+                        val (code, _) = http("POST", "client_error", arr.getJSONObject(i))
+                        if (code != 200) sisa.put(arr.getJSONObject(i))
+                    } catch (e: Exception) { sisa.put(arr.getJSONObject(i)) }
+                }
+                prefs().edit().putString("antre_error", sisa.toString()).apply()
+            } catch (e: Exception) {} finally { flushErrorRunning = false }
+        }
+    }
     fun api(method: String, action: String, body: JSONObject? = null, cb: (Int, JSONObject) -> Unit) {
         thread {
             try {
                 val (code, bytes) = http(method, action, body)
                 val json = try { JSONObject(String(bytes)) } catch (e: Exception) { JSONObject() }
+                if (code in 200..499) flushError()
                 ui.post { cb(code, json) }
-            } catch (e: Exception) { ui.post { cb(0, JSONObject().put("error", "Gagal memuat, coba lagi.")) } }
+            } catch (e: Exception) {
+                antreError(action, e)
+                ui.post { cb(0, JSONObject().put("error", "Gagal memuat, coba lagi.")) }
+            }
         }
     }
     fun errOf(j: JSONObject, fallback: String): String {
@@ -1060,6 +1100,7 @@ class MainActivity : Activity() {
         } else showLogin()
         bersihStorageOtomatis()
         cekUpdateOtomatis()
+        flushError()
     }
     // Back Android: popup terbuka ditutup dialog sendiri (animasi turun).
     // Di menu selain Buat: balik ke Buat. Di Buat: konfirmasi keluar dulu.

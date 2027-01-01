@@ -343,11 +343,14 @@ function ip_geo($pdo,$ip){
 }
 function log_activity($pdo,$u,$action,$detail=''){
   try{
-    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','update_customer'=>'Ubah customer','update_whatsapp'=>'Ubah nomor WhatsApp website','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset password','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi','send_push'=>'Kirim push notification','delete_push_history'=>'Hapus riwayat notifikasi','register_push_token'=>'Daftar token push notification'];
+    $labels=['login'=>'Login berhasil','login_failed'=>'Percobaan login gagal','logout'=>'Logout','create_category'=>'Tambah kategori','update_category'=>'Ubah kategori','delete_category'=>'Hapus kategori','create_service'=>'Tambah layanan','update_service'=>'Ubah layanan','create_invoice'=>'Buat invoice','update_invoice_status'=>'Ubah status invoice','invoice_pdf'=>'Lihat / kirim PDF invoice','send_whatsapp'=>'Kirim invoice ke WhatsApp','delete_invoice'=>'Hapus invoice','delete_customer'=>'Hapus customer','create_customer'=>'Tambah customer','update_customer'=>'Ubah customer','update_whatsapp'=>'Ubah nomor WhatsApp website','create_user'=>'Tambah akun','update_user'=>'Ubah akun / reset password','delete_user'=>'Hapus akun','update_permissions'=>'Ubah hak akses','update_pembayaran'=>'Ubah rekening pembayaran','spam_refresh'=>'Refresh spam terdeteksi','send_push'=>'Kirim push notification','delete_push_history'=>'Hapus riwayat notifikasi','register_push_token'=>'Daftar token push notification','client_error'=>'Error di aplikasi','server_error'=>'Error di server'];
     $ua=substr($_SERVER['HTTP_USER_AGENT']??'',0,255);
-    $ip=client_ip(); $geo=ip_geo($pdo,$ip);
+    $ip=client_ip();
+    // Lokasi TIDAK dicari di sini: lookup ipwho.is bisa menggantung ~20 detik
+    // (DNS server lambat) dan menahan login + bikin log hilang kalau client
+    // disconnect duluan. Endpoint logs mengisi lokasi belakangan (backfill).
     $pdo->prepare("INSERT INTO activity_logs(user_id,user_nama,user_role,source,action,detail,ip,user_agent,browser,device,location,lat,lon) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)")
-      ->execute([$u&&isset($u['id'])?(int)$u['id']:null,$u['nama']??'Tidak dikenal',$u['role']??'',log_source(),$action,mb_substr($detail!==''?$detail:($labels[$action]??$action),0,255),$ip,$ua,client_browser($ua),client_device($ua),$geo['location'],$geo['lat'],$geo['lon']]);
+      ->execute([$u&&isset($u['id'])?(int)$u['id']:null,$u['nama']??'Tidak dikenal',$u['role']??'',log_source(),$action,mb_substr($detail!==''?$detail:($labels[$action]??$action),0,255),$ip,$ua,client_browser($ua),client_device($ua),null,null,null]);
   }catch(Throwable $e){}
 }
 function log_spam_check($pdo,$u,$action){
@@ -474,7 +477,7 @@ $action=$_GET['action']??'';
 try{
   $pdo=db(); migrate($pdo);
   $critical=['create_customer','update_customer','update_whatsapp','create_category','update_category','delete_category','create_service','update_service','create_invoice','update_invoice_status','invoice_pdf','delete_invoice','delete_customer','create_user','update_user','delete_user','update_permissions','update_pembayaran'];
-  if($action!==''&&!in_array($action,['login','logout','me'],true)){
+  if($action!==''&&!in_array($action,['login','logout','me','client_error'],true)){
     $actor=current_user($pdo);
     if($actor && in_array($action,$critical,true)) log_activity($pdo,$actor,$action);
     elseif($actor) log_spam_check($pdo,$actor,$action);
@@ -557,6 +560,21 @@ try{
     out(['ok'=>true]);
   }
 
+  // Laporan error dari aplikasi (exception jaringan dll). Auth opsional:
+  // error pas login justru terjadi sebelum ada sesi. Antrean di HP dikirim
+  // ulang saat koneksi pulih, jadi detail menyertakan waktu kejadian.
+  if($action==='client_error' && $_SERVER['REQUEST_METHOD']==='POST'){
+    $in=body();
+    $u=current_user($pdo);
+    $aksi=mb_substr(preg_replace('/[^a-z0-9_]/','',strtolower((string)($in['aksi']??''))),0,40);
+    $pesan=mb_substr(trim((string)($in['pesan']??'')),0,160);
+    $versi=mb_substr(trim((string)($in['versi']??'')),0,20);
+    $waktu=mb_substr(trim((string)($in['waktu']??'')),0,30);
+    $detail='Error aplikasi'.($aksi!==''?' saat '.$aksi:'').($pesan!==''?': '.$pesan:'')
+      .($versi!==''?' (versi '.$versi.')':'').($waktu!==''?' kejadian '.$waktu:'');
+    log_activity($pdo,$u?:['nama'=>mb_substr(trim((string)($in['user']??'')),0,60)?:'Tidak dikenal','role'=>''],'client_error',$detail);
+    out(['ok'=>true]);
+  }
   if($action==='login' && $_SERVER['REQUEST_METHOD']==='POST'){
     $in=body(); $user=trim($in['user']??''); $pin=(string)($in['pin']??'');
     $st=$pdo->prepare("SELECT * FROM users WHERE username=?"); $st->execute([$user]); $u=$st->fetch();
@@ -1158,7 +1176,13 @@ try{
          'cleaner_top'=>$me['role']==='admin'?$cleaner:[]]);
   }
   out(['error'=>'Action tidak dikenal.']);
-}catch(Throwable $e){ error_log('AtharClean API: '.$e->getMessage()); http_response_code(500); out(['error'=>'Gagal memuat, coba lagi.']); }
+}catch(Throwable $e){
+  error_log('AtharClean API: '.$e->getMessage());
+  // Error server juga masuk Log Aplikasi/Dashboard, bukan cuma error_log hosting.
+  if(isset($pdo)&&$pdo){ try{ $actor=current_user($pdo); }catch(Throwable $x){ $actor=null; }
+    log_activity($pdo,$actor,'server_error','Error server saat '.($action?:'?').': '.get_class($e).' '.mb_substr($e->getMessage(),0,160)); }
+  http_response_code(500); out(['error'=>'Gagal memuat, coba lagi.']);
+}
 
 function status_history($pdo,$id){
   try{ $st=$pdo->prepare("SELECT user_nama,user_role,status_dari,status_ke,created_at FROM invoice_status_history WHERE invoice_id=? ORDER BY id DESC");

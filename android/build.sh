@@ -43,7 +43,7 @@ done
 EXTRA_PKGS="androidx.arch.core:androidx.core:androidx.lifecycle.runtime:androidx.versionedparcelable:com.google.android.datatransport:com.google.android.datatransport.backend.cct:com.google.android.datatransport.runtime:com.google.android.gms.base:com.google.android.gms.cloudmessaging:com.google.android.gms.common:com.google.android.gms.stats:com.google.android.gms.tasks:com.google.firebase:com.google.firebase.analytics.connector:com.google.firebase.components:com.google.firebase.datatransport:com.google.firebase.encoders.json:com.google.firebase.iid.internal:com.google.firebase.installations:com.google.firebase.installations.interop:com.google.firebase.messaging"
 "$BT/aapt2" link -o build/unsigned.apk -I "$ANDROID_JAR" --manifest app/src/main/AndroidManifest.xml \
   --java build/gen --extra-packages "$EXTRA_PKGS" \
-  --min-sdk-version 24 --target-sdk-version 34 --version-code 42 --version-name v1.7.1 \
+  --min-sdk-version 24 --target-sdk-version 34 --version-code 43 --version-name v1.7.2 \
   "${RES_ZIPS[@]}"
 # Classpath semua JAR library
 LIB_JARS=()
