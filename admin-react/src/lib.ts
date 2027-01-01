@@ -109,17 +109,42 @@ function safeErr(m: unknown): string {
   const s = String(m || '')
   return (!s || s.length > 140 || /SQLSTATE|\bSQL\b|PDO|MariaDB|MySQL|SQLite|Exception|syntax|:\/\//i.test(s)) ? tr('Gagal memuat, coba lagi.') : s
 }
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
+// Error jaringan dashboard juga dilaporkan ke Log (source=dashboard), sama APK.
+function laporError(action: string, pesan: string) {
+  if (action === 'client_error') return
+  fetch(API + '?action=client_error', {
+    method: 'POST', credentials: 'same-origin', keepalive: true,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ aksi: action, pesan, versi: 'dashboard', waktu: new Date().toISOString() }),
+  }).catch(() => {})
+}
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function api(action: string, opts: RequestInit = {}): Promise<any> {
-  let r: Response
-  try { r = await fetch(API + '?action=' + action, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts }) }
-  catch { throw new Error(tr('Gagal memuat, coba lagi.')) }
-  const txt = await r.text()
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let d: any
-  try { d = JSON.parse(txt) } catch { throw new Error(tr('Gagal memuat, coba lagi.')) }
-  if (!r.ok || d.error) throw new Error(safeErr(d.error))
-  return d
+  // Server hosting lambat/putus sesaat: ulangi request yang aman diulang
+  // (GET + login/logout). Mutasi (buat invoice dll) TIDAK diulang, bisa dobel.
+  const amanDiulang = !opts.method || opts.method === 'GET' || ['login', 'logout', 'client_error'].includes(action)
+  const maks = amanDiulang ? 3 : 1
+  for (let coba = 1; ; coba++) {
+    let r: Response
+    try { r = await fetch(API + '?action=' + action, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts }) }
+    catch {
+      if (coba < maks) { await sleep(800 * coba); continue }
+      laporError(action, 'jaringan gagal setelah ' + maks + 'x coba')
+      throw new Error(tr('Gagal memuat, coba lagi.'))
+    }
+    const txt = await r.text()
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let d: any
+    try { d = JSON.parse(txt) } catch {
+      if (coba < maks) { await sleep(800 * coba); continue }
+      laporError(action, 'respon bukan JSON, HTTP ' + r.status)
+      throw new Error(tr('Gagal memuat, coba lagi.'))
+    }
+    if (r.status >= 500 && coba < maks) { await sleep(800 * coba); continue }
+    if (!r.ok || d.error) throw new Error(safeErr(d.error))
+    return d
+  }
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const post = (a: string, b: unknown): Promise<any> => api(a, { method: 'POST', body: JSON.stringify(b) })

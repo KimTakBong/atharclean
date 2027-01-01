@@ -473,9 +473,26 @@ function in_periode($created_at,$periode){
   };
 }
 
+// migrate() berat (~50 query: SHOW COLUMNS, CREATE TABLE, seed). Jangan jalan
+// tiap request: cukup sekali per versi skema. NAIKKAN versi ini tiap mengubah
+// isi migrate(), kalau tidak perubahan skema tidak akan pernah jalan di server.
+define('SCHEMA_VERSION','20270102');
+function migrate_gate($pdo){
+  try{
+    $pdo->exec("CREATE TABLE IF NOT EXISTS app_settings(k VARCHAR(64) NOT NULL PRIMARY KEY,v TEXT)");
+    $st=$pdo->prepare("SELECT v FROM app_settings WHERE k='schema_version'"); $st->execute();
+    if(($st->fetch()['v']??'')===SCHEMA_VERSION) return;
+  }catch(Throwable $e){}
+  migrate($pdo);
+  try{
+    if(is_mysql($pdo)) $pdo->prepare("INSERT INTO app_settings(k,v) VALUES('schema_version',?) ON DUPLICATE KEY UPDATE v=VALUES(v)")->execute([SCHEMA_VERSION]);
+    else $pdo->prepare("INSERT INTO app_settings(k,v) VALUES('schema_version',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v")->execute([SCHEMA_VERSION]);
+  }catch(Throwable $e){}
+}
+
 $action=$_GET['action']??'';
 try{
-  $pdo=db(); migrate($pdo);
+  $pdo=db(); migrate_gate($pdo);
   $critical=['create_customer','update_customer','update_whatsapp','create_category','update_category','delete_category','create_service','update_service','create_invoice','update_invoice_status','invoice_pdf','delete_invoice','delete_customer','create_user','update_user','delete_user','update_permissions','update_pembayaran'];
   if($action!==''&&!in_array($action,['login','logout','me','client_error'],true)){
     $actor=current_user($pdo);
