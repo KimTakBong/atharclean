@@ -1,9 +1,9 @@
 {
-  "versionCode": 42,
-  "versionName": "v1.7.1",
+  "versionCode": 43,
+  "versionName": "v1.7.2",
   "min_version_code": 24,
   "force": false,
   "apk_url": "https://app.atharclean.id/public/cleaner_atharclean.apk",
-  "catatan": "v1.7.1, login Email + Password.",
+  "catatan": "v1.7.2, login tidak menggantung lagi, error aplikasi tercatat di Log Aplikasi.",
   "catatan_force": ""
 }
